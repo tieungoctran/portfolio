@@ -106,7 +106,7 @@ export const profileData: ProfileData = {
   role: "E-commerce Graphic Designer",
   summary: "Thiết kế hình ảnh sản phẩm và quảng cáo cho thương mại điện tử.",
   subRole: "Meta & Google Ad Creatives · Website & Email Design · POD Artwork",
-  tagline: "Gu dẫn lối. AI tiếp sức. Thiết kế có hồn. Taste leads. AI empowers. Design has soul.",
+  tagline: "Đủ đẹp để muốn cầm về. Made to be held and bought.",
   avatarUrl: "/images/avatar.jpg",
   recruiterPitch: "Graphic Designer 4+ năm tại Vani Ecommerce (cross-border Print-on-Demand, US/EU), ứng tuyển vị trí E-commerce Graphic Designer. Ứng dụng AI vào quy trình thiết kế hằng ngày. Thế mạnh: Ad Creatives cho Meta & Google Ads, thiết kế website & email, POD artwork. Nổi bật nhất: dự án D2C 3 thương hiệu, góp vào ~$25K lợi nhuận team Q4/2025. Nhận việc full-time tại TP.HCM sau 2–4 tuần.",
   jobPreferences: {
@@ -130,12 +130,12 @@ export const profileData: ProfileData = {
     "Việc lặp lại thì mình giao cho máy theo cách khác: tự viết Photoshop Actions (.atn) và Scripts (.jsx) để ghép mockup, xuất file in 300 DPI, đặt tên theo SKU. Cả team giảm ~40% thời gian sản xuất và giảm 99% lỗi đặt tên file. Thành tích mình tự hào nhất trong 4 năm là dự án D2C gồm 3 thương hiệu E-commerce: Q3–Q4/2025 mình phụ trách toàn bộ thiết kế, góp vào khoảng $25,000 USD lợi nhuận của team D2C trong Q4/2025.",
     "Mình sinh năm 2000, Song Ngư, tốt nghiệp Thiết kế Đồ họa và Truyền thông ở HCMUTE. Hay nghĩ nhiều thật, nhưng cũng nhờ vậy mà mình soi file rất kỹ trước khi gửi xưởng: tỷ lệ hoàn trả do lỗi in dưới 0.4%."
   ],
-  philosophy: "Gu dẫn lối. AI tiếp sức. Thiết kế có hồn. Taste leads. AI empowers. Design has soul.",
+  philosophy: "Đủ đẹp để muốn cầm về. Made to be held and bought.",
   aiPhilosophy: {
     badge: "Cách mình làm • Con người dẫn dắt, AI tăng tốc",
-    headline: "Gu dẫn lối. AI tiếp sức. Thiết kế có hồn.",
+    headline: "Đủ đẹp để muốn cầm về.",
     coreBelief: "Gu thẩm mỹ cho từng insight khách hàng là của con người. Chỉ con người mới hiểu sâu góc nhìn, tâm tư và sự rung động của con người, hơn bất kỳ thuật toán nào.",
-    ratio: "Human-Crafted, AI-Accelerated • Taste leads. AI empowers. Design has soul.",
+    ratio: "Human-Crafted, AI-Accelerated • Made to be held and bought.",
     pillars: [
       {
         title: "01. AI gom dữ liệu cũ, còn gu là của mình",

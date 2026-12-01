@@ -124,14 +124,9 @@ export const About: React.FC = () => {
 
             {/* Right Column: Bio & Job Search Spec */}
             <Reveal className="lg:col-span-8 space-y-8" delay={80}>
-              <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">
-                  Về Trần Tiểu Ngọc · {keepCompounds(profileData.role)}
-                </p>
-                <h1 className="font-heading font-bold text-3xl sm:text-5xl leading-[1.15] sm:leading-[1.15] tracking-[-0.03em] text-ink dark:text-paper">
-                  Mình dùng AI mỗi ngày. Quyết định cuối vẫn nằm trên bàn Wacom.
-                </h1>
-              </div>
+              <h1 className="font-heading font-bold text-3xl sm:text-5xl leading-[1.15] sm:leading-[1.15] tracking-[-0.03em] text-ink dark:text-paper">
+                Mình dùng AI mỗi ngày. Quyết định cuối vẫn nằm trên bàn Wacom.
+              </h1>
 
               <div className="space-y-4 text-[15px] leading-relaxed text-paper-text dark:text-editorial-textDark max-w-[66ch]">
                 {profileData.bio.map((paragraph, index) => (
@@ -140,9 +135,10 @@ export const About: React.FC = () => {
               </div>
 
               {/* Recruiter Pitch Callout */}
-              <div className="border-l-2 border-brand-500 dark:border-brand-300 pl-5 py-1 space-y-2 bg-paper/60 dark:bg-editorial-dark/60 p-5">
-                <p className="text-[11px] tabular-nums uppercase tracking-wider font-semibold text-brand-600 dark:text-brand-300">
-                  TÓM TẮT NHANH CHO NHÀ TUYỂN DỤNG
+              <div className="border border-paper-line dark:border-editorial-borderDark bg-paper/80 dark:bg-editorial-dark/80 p-5 space-y-2">
+                <p className="inline-flex items-center gap-2 text-[11px] tabular-nums uppercase tracking-wider font-semibold text-brand-600 dark:text-brand-300">
+                  <span aria-hidden="true" className="w-1.5 h-1.5 bg-brand-500 dark:bg-brand-300" />
+                  <span>Tóm tắt nhanh cho nhà tuyển dụng</span>
                 </p>
                 <p className="text-sm leading-relaxed text-ink dark:text-paper">
                   {profileData.recruiterPitch}
@@ -203,46 +199,19 @@ export const About: React.FC = () => {
       {/* Section 2: Core Skills Matrix */}
       <section className={`${sectionShell} py-14 sm:py-24`}>
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10 sm:mb-14">
-          <div className="lg:col-span-7 space-y-2">
-            <p className="text-[11px] tabular-nums uppercase tracking-wider text-brand-600 dark:text-brand-300 font-semibold">
-              01 · NĂNG LỰC CHUYÊN MÔN CỐT LÕI
-            </p>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl leading-[1.2] sm:leading-[1.2] text-ink dark:text-paper">
-              Việc mình làm mỗi ngày, xếp theo thế mạnh
-            </h2>
-          </div>
+          <h2 className="lg:col-span-7 font-heading font-bold text-3xl sm:text-4xl leading-[1.2] sm:leading-[1.2] text-ink dark:text-paper">
+            Việc mình làm mỗi ngày, xếp theo thế mạnh
+          </h2>
           <p className="lg:col-span-5 text-[15px] leading-relaxed text-paper-text dark:text-editorial-textDark">
-            Xếp theo thế mạnh: Ad Creatives cho Meta & Google Ads và hình ảnh E-commerce trước, rồi website và email, POD artwork, sau đó là AI, tự động hóa Photoshop và kiểm soát chất lượng in.
+            Xếp theo thế mạnh: Ad Creatives cho Meta &amp; Google Ads và hình ảnh E-commerce trước, rồi website và email, POD artwork, sau đó là AI, tự động hóa Photoshop và kiểm soát chất lượng in.
           </p>
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 border border-paper-line dark:border-editorial-borderDark divide-y md:divide-y-0 md:divide-x divide-paper-line dark:divide-editorial-borderDark bg-paper dark:bg-editorial-dark">
-          {profileData.skillCategories.slice(0, 2).map((cat, idx) => (
+          {profileData.skillCategories.map((cat, idx) => (
             <Reveal key={cat.title} delay={idx * 80} className="p-6 sm:p-8 space-y-4">
               <div className="flex items-center justify-between text-[11px] tabular-nums text-paper-muted dark:text-editorial-textDark">
                 <span>PILLAR 0{idx + 1}</span>
-                <RegistrationMark className="w-3.5 h-3.5" />
-              </div>
-              <h3 className="font-heading font-bold text-xl leading-snug text-ink dark:text-paper">
-                {keepCompounds(cat.title)}
-              </h3>
-              <ul className="space-y-2.5 pt-1">
-                {cat.skills.map((skill) => (
-                  <li key={skill} className="flex gap-2.5 text-sm leading-relaxed text-paper-text dark:text-editorial-textDark">
-                    <span aria-hidden="true" className="mt-[7px] w-1.5 h-1.5 flex-shrink-0 bg-brand-500 dark:bg-brand-300" />
-                    <span>{skill}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 border-x border-b border-paper-line dark:border-editorial-borderDark divide-y md:divide-y-0 md:divide-x divide-paper-line dark:divide-editorial-borderDark bg-paper dark:bg-editorial-dark">
-          {profileData.skillCategories.slice(2, 4).map((cat, idx) => (
-            <Reveal key={cat.title} delay={idx * 80} className="p-6 sm:p-8 space-y-4">
-              <div className="flex items-center justify-between text-[11px] tabular-nums text-paper-muted dark:text-editorial-textDark">
-                <span>PILLAR 0{idx + 3}</span>
                 <RegistrationMark className="w-3.5 h-3.5" />
               </div>
               <h3 className="font-heading font-bold text-xl leading-snug text-ink dark:text-paper">
@@ -286,14 +255,9 @@ export const About: React.FC = () => {
       <section className="bg-paper-beige dark:bg-editorial-surfaceDark border-y border-paper-line dark:border-editorial-borderDark py-14 sm:py-24">
         <div className={sectionShell}>
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10 sm:mb-14">
-            <div className="lg:col-span-7 space-y-3">
-              <p className="text-[11px] tabular-nums uppercase tracking-wider text-brand-600 dark:text-brand-300 font-semibold">
-                02 · AI TRONG QUY TRÌNH
-              </p>
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl leading-[1.2] sm:leading-[1.2] text-ink dark:text-paper">
-                AI làm phần nào, mình làm phần nào
-              </h2>
-            </div>
+            <h2 className="lg:col-span-7 font-heading font-bold text-3xl sm:text-4xl leading-[1.2] sm:leading-[1.2] text-ink dark:text-paper">
+              AI làm phần nào, mình làm phần nào
+            </h2>
             <p className="lg:col-span-5 text-[15px] leading-relaxed text-paper-text dark:text-editorial-textDark">
               Mình không chia AI theo phần trăm. Mình chia theo khâu: khâu nào cần tốc độ thì giao cho AI, khâu nào cần gu và độ chính xác thì giữ lại cho mình.
             </p>
@@ -324,9 +288,10 @@ export const About: React.FC = () => {
                     {step.aiRole}
                   </p>
                 </div>
-                <div className="md:col-span-4 space-y-1 border-l-2 border-brand-500 dark:border-brand-300 pl-4">
-                  <span className="text-[11px] tabular-nums uppercase tracking-wider font-semibold text-brand-600 dark:text-brand-300 block">
-                    Mình lo
+                <div className="md:col-span-4 space-y-1 md:border-l border-paper-line dark:border-editorial-borderDark md:pl-5">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] tabular-nums uppercase tracking-wider font-semibold text-brand-600 dark:text-brand-300">
+                    <span aria-hidden="true" className="w-1.5 h-1.5 bg-brand-500 dark:bg-brand-300" />
+                    <span>Mình lo</span>
                   </span>
                   <p className="text-sm leading-relaxed font-semibold text-ink dark:text-paper">
                     {step.humanRole}
@@ -349,12 +314,8 @@ export const About: React.FC = () => {
 
       {/* Section 4: Work Experience, Education & Languages */}
       <section className={`${sectionShell} py-14 sm:py-24 space-y-16`}>
-        {/* Work Experience */}
         <div className="space-y-8">
-          <Reveal className="space-y-2">
-            <p className="text-[11px] tabular-nums uppercase tracking-wider text-brand-600 dark:text-brand-300 font-semibold">
-              03 · KINH NGHIỆM THỰC CHIẾN
-            </p>
+          <Reveal>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl leading-[1.2] sm:leading-[1.2] text-ink dark:text-paper">
               4+ năm ở Vani Ecommerce, tính bằng kết quả
             </h2>
@@ -406,14 +367,9 @@ export const About: React.FC = () => {
         {/* Education, Languages & Soft Skills Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <Reveal className="lg:col-span-6 space-y-6">
-            <div className="space-y-1">
-              <p className="text-[11px] tabular-nums uppercase tracking-wider text-paper-muted dark:text-editorial-textDark">
-                04 · HỌC VẤN &amp; NGOẠI NGỮ
-              </p>
-              <h3 className="font-heading font-bold text-2xl leading-snug text-ink dark:text-paper">
-                Nền tảng đào tạo chính quy
-              </h3>
-            </div>
+            <h3 className="font-heading font-bold text-2xl leading-snug text-ink dark:text-paper">
+              Nền tảng đào tạo chính quy
+            </h3>
 
             {profileData.educations.map((edu, index) => (
               <div
@@ -456,14 +412,9 @@ export const About: React.FC = () => {
           </Reveal>
 
           <Reveal className="lg:col-span-6 space-y-6" delay={80}>
-            <div className="space-y-1">
-              <p className="text-[11px] tabular-nums uppercase tracking-wider text-paper-muted dark:text-editorial-textDark">
-                05 · PHONG CÁCH PHỐI HỢP
-              </p>
-              <h3 className="font-heading font-bold text-2xl leading-snug text-ink dark:text-paper">
-                Cách mình làm việc cùng team
-              </h3>
-            </div>
+            <h3 className="font-heading font-bold text-2xl leading-snug text-ink dark:text-paper">
+              Cách mình làm việc cùng team
+            </h3>
 
             <div className="p-6 sm:p-8 border border-paper-line dark:border-editorial-borderDark bg-paper-beige dark:bg-editorial-surfaceDark space-y-4">
               <p className="text-sm leading-relaxed text-paper-text dark:text-editorial-textDark">
@@ -491,9 +442,6 @@ export const About: React.FC = () => {
           <CmykStrip className="h-1.5" />
           <div className="px-5 sm:px-10 lg:px-14 py-10 sm:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-[11px] tabular-nums uppercase tracking-wider text-brand-300">
-                OPEN TO WORK · TP. HỒ CHÍ MINH
-              </p>
               <h2 className="font-heading font-bold text-2xl sm:text-3xl leading-[1.2] sm:leading-[1.2]">
                 Team bạn cần một designer làm nhanh nhờ AI mà vẫn giữ được gu?
               </h2>
@@ -507,13 +455,13 @@ export const About: React.FC = () => {
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-sm bg-paper text-ink font-semibold text-sm hover:bg-brand-300 transition-colors"
               >
                 <Mail className="w-4 h-4" />
-                Nhận CV qua email
+                <span>Nhận CV qua email</span>
               </a>
               <Link
                 to="/contact"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-sm border border-paper/40 text-paper font-semibold text-sm hover:border-paper transition-colors"
               >
-                Mời phỏng vấn
+                <span>Mời phỏng vấn</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

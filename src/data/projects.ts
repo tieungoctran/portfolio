@@ -1,178 +1,300 @@
+export type ProjectCategory = 'Packaging & Print' | 'E-commerce & Ads' | 'Mascot & Character';
+
+export interface GalleryPlate {
+  url: string;
+  caption: string;
+  layout: 'wide' | 'pair';
+}
+
 export interface Project {
   id: string;
+  plateNo: string;
   slug: string;
   title: string;
-  subtitle: string;
-  category: 'POD & Apparel Design' | 'Brand Visual Identity' | 'E-commerce & Email Visual';
+  shortTitle: string;
+  tagline: string;
+  category: ProjectCategory;
   year: string;
   client: string;
   role: string;
+  scope: string;
   tools: string[];
-  aiHighlights: string[];
+  ndaNote?: string;
   coverImage: string;
-  galleryImages: {
-    url: string;
-    caption: string;
-  }[];
-  overview: string;
-  challenge: string;
-  solution: string;
-  results: string[];
-  prototypeUrl?: string;
+  coverAspect: 'square' | 'landscape' | 'wide';
+  galleryImages: GalleryPlate[];
+  story: string;
+  constraints: string[];
+  aiVsHuman: {
+    aiAssisted: string;
+    humanCraft: string;
+  };
+  highlights: string[];
   behanceUrl?: string;
   featured: boolean;
 }
 
-// Case-study plates are redrawn reconstructions, never client files (NDA); pages label them so
-export const isReconstructedVisual = (url: string) => url.startsWith('/images/projects/');
-
 export const projectsData: Project[] = [
   {
-    id: "p1",
-    slug: "pod-anime-collection",
-    title: "Dự Án D2C: 3 Thương Hiệu E-commerce, Đạt ~$25,000 Lợi Nhuận Team Q4/2025",
-    subtitle: "Phụ trách toàn bộ thiết kế cho 3 thương hiệu D2C từ các dòng sản phẩm in ấn POD đến Ad Creatives cho Meta & Google Ads, banner website và email Klaviyo.",
-    category: "POD & Apparel Design",
-    year: "Q3–Q4/2025",
-    client: "Dự án D2C: 3 Thương hiệu E-commerce (US/EU)",
-    role: "Lead E-commerce Designer (Product Design, Ad Creatives, Website Banners & Mockups)",
-    tools: ["Adobe Photoshop", "Adobe Illustrator", "Bảng vẽ Wacom", "Adobe Firefly", "PS Actions & Scripts"],
-    aiHighlights: [
-      "Ứng dụng Adobe Firefly, ChatGPT Image & Gemini tạo moodboard và biến thể nhanh gấp 3 lần",
-      "Hoàn thiện thủ công 100% từng sản phẩm bằng Wacom: gu dẫn lối, AI tiếp sức, thiết kế có hồn",
-      "Sử dụng Photoshop Actions & Scripts tự động ghép mockup 2D/3D và xuất file in 300 DPI chuẩn SKU"
-    ],
-    coverImage: "/images/projects/d2c-cover.svg",
+    id: 'p1',
+    plateNo: '01',
+    slug: 'milker-bank-2027',
+    title: 'Milker Bank · Lịch Đinh Mùi 2027',
+    shortTitle: 'Milker Bank',
+    tagline:
+      'Trạm bàn làm việc gỗ sồi 3 khu vực, lịch cotton 300gsm thay ruột chuẩn ESG cho khối ngân hàng.',
+    category: 'Packaging & Print',
+    year: '2026',
+    client: 'Concept độc bản · Milker Bank (MKB)',
+    role: 'Brand, Packaging & Print Designer',
+    scope: 'Lịch để bàn ESG · Die-line · Icon SVG · Banner & EDM',
+    tools: ['Illustrator', 'Photoshop', 'CMYK 300 DPI', 'Google Flow'],
+    coverImage: '/images/projects/milker-bank-2027/cover.webp',
+    coverAspect: 'square',
     galleryImages: [
       {
-        url: "/images/projects/d2c-products.svg",
-        caption: "Một artwork triển khai đồng bộ trên áo, cốc, mũ và poster, file in 300 DPI tách lớp cho DTG và All-Over-Print."
+        url: '/images/projects/milker-bank-2027/production-sheet.webp',
+        caption: 'Bản vẽ sản xuất 6 góc nhìn trạm gỗ sồi 3 khu vực (390 × 115 × 155 mm) kèm cổng USB-C phía sau.',
+        layout: 'wide',
       },
       {
-        url: "/images/projects/d2c-ads.svg",
-        caption: "Một concept quảng cáo xuất đủ kích thước cho feed, story, Google Display và hero banner website."
-      }
+        url: '/images/projects/milker-bank-2027/macro-craft.webp',
+        caption: 'Macro vân gỗ sồi FSC, vải kỹ thuật chống thấm Deep Navy, khắc laser MKB và giấy cotton 300gsm.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/milker-bank-2027/desk-setup.webp',
+        caption: 'Ứng dụng thực tế tại bàn làm việc: lót ly, lịch A5 và đế tựa sạc không dây Qi 15W nằm gọn một khối.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/milker-bank-2027/weekly-notes.webp',
+        caption: 'Mặt sau 13 thẻ lịch là lưới Weekly Priority & Notes bám mực bút bi, không làm bẩn mặt lịch tháng.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/milker-bank-2027/status-tab.webp',
+        caption: 'Thẻ Trạng Thái Lật Deep Navy cài sau xấp lịch giúp đồng nghiệp nhận biết lúc đang họp hoặc tập trung.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/milker-bank-2027/gift-box.webp',
+        caption: 'Hộp quà cứng Deep Navy ép kim đồng nhám biểu tượng đầu mèo Milker kèm bộ bao lì xì đồng bộ.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/milker-bank-2027/esg-refill.webp',
+        caption: 'Mô hình Refillable chuẩn ESG: giữ nguyên đế gỗ sồi sang năm thứ hai, chỉ thay xấp ruột giấy phẳng.',
+        layout: 'pair',
+      },
     ],
-    overview: "Trong Q3–Q4/2025, Tiểu Ngọc được giao phụ trách toàn bộ thiết kế cho 3 thương hiệu E-commerce thuộc dự án D2C, phối hợp chặt chẽ cùng team từ khâu phát triển sản phẩm in ấn đến toàn bộ visual marketing phục vụ mùa cao điểm mua sắm cuối năm.",
-    challenge: "Phải đồng thời vận hành khối lượng thiết kế lớn cho cả 3 thương hiệu trên nhiều dòng sản phẩm (t-shirt, áo, quần, cốc, mũ, giày, poster) và đa kênh quảng cáo (banner website, header email Klaviyo, Google Ads, Facebook Ads) mà vẫn phải giữ chất lượng thẩm mỹ độc bản và chuẩn kỹ thuật in ấn.",
-    solution: "Tiểu Ngọc áp dụng quy trình 'Con người dẫn dắt, AI tăng tốc': dùng AI để khám phá ý tưởng và bố cục quảng cáo nhanh, tự tay hoàn thiện nét vẽ Wacom và Typography, sau đó dùng bộ Photoshop Actions & Scripts tự viết để tự động hóa khâu ghép mockup và xuất file in 300 DPI.",
-    results: [
-      "Đóng góp vào kết quả ~$25,000 USD lợi nhuận của team D2C trong Q4/2025",
-      "Giảm ~40% thời gian sản xuất và 99% lỗi đặt tên file theo SKU cho toàn bộ dự án",
-      "Tỷ lệ hoàn trả sản phẩm do lỗi in ấn giữ dưới 0.4% nhờ kiểm soát chặt hệ màu CMYK/RGB 300 DPI"
+    story:
+      'Mình giải quyết 5 nỗi đau quen thuộc của lịch tặng doanh nghiệp (chiếm chỗ, khó ghi chú, logo quá phô, bỏ đi sau Tết) bằng một trạm gỗ sồi FSC 3 khu vực: lót ly vải chống thấm, lịch 2 mặt 300gsm kèm thẻ trạng thái và đế tựa sạc không dây, sang năm thứ hai chỉ cần thay xấp thẻ giấy.',
+    constraints: [
+      'Giữ Subtle Branding để nhân viên và khách VIP tự nguyện đặt trên bàn suốt 365 ngày.',
+      'Chống lãng phí cuối năm bằng cấu trúc Refillable chuẩn ESG không lò xo nhựa.',
+      'Đảm bảo chuẩn in CMYK 300 DPI, bleed 3mm và chính xác lịch Dương / Âm Việt Nam 2027.',
     ],
-    behanceUrl: "https://www.behance.net/tieungoctran",
+    aiVsHuman: {
+      aiAssisted:
+        'Dùng Google Flow thử ánh sáng studio, chất gỗ sồi FSC và bối cảnh bàn làm việc ngân hàng theo bảng màu 60/30/10.',
+      humanCraft:
+        'Nghiên cứu pain points, định hình cấu trúc trạm 3 khu vực, vẽ 3 phiên bản SVG đầu mèo Milker, dựng hệ lịch 26 mặt và thông số chế bản 300 DPI.',
+    },
+    highlights: [
+      'Trạm gỗ sồi 3 khu vực kết hợp lót ly chống thấm, lịch 2 mặt và sạc không dây Qi 15W',
+      'Bộ 3 SVG icon đầu mèo Milker cùng hệ màu Deep Navy, Ivory Cotton, Champagne Brass',
+      'Đầy đủ thông số die-line hộp quà, thẻ trạng thái lật và bộ Refill Pack năm thứ 2',
+    ],
+    behanceUrl: 'https://www.behance.net/tieungoctran',
     featured: true,
   },
   {
-    id: "p2",
-    slug: "racing-apparel-line",
-    title: "Racing Apparel Line: Hệ Thống Nhận Diện & Thời Trang Đường Đua Mỹ",
-    subtitle: "Trọn bộ cẩm nang nhận diện thương hiệu ngách Motorsport kết hợp dòng thiết kế thời trang POD in tràn viền All-Over-Print sống động.",
-    category: "Brand Visual Identity",
-    year: "2024",
-    client: "Thương hiệu Racing apparel tại Mỹ (ẩn tên theo NDA)",
-    role: "Brand Identity & Apparel Designer",
-    tools: ["Adobe Illustrator", "Photoshop", "Wacom Tablet", "Banana Pro AI"],
-    aiHighlights: [
-      "Tạo sinh các mẫu hoa văn thuật toán (Generative speed patterns) thể hiện vận tốc và khói bụi đường đua",
-      "Chắt lọc typography kim loại nặng, góc cạnh mang đậm tinh thần thể thao tốc độ",
-      "Tự động hóa luồng mockup sản phẩm 3D áo khoác bomber, hoodie và nón snapback"
-    ],
-    coverImage: "/images/projects/racing-cover.svg",
+    id: 'p2',
+    plateNo: '02',
+    slug: 'miu-miu-milker',
+    title: 'Miu Miu × Milker · Packaging & Studio Ads',
+    shortTitle: 'Miu Miu',
+    tagline:
+      'Bao bì túi giấy kraft mờ và chuỗi ảnh quảng cáo conceptual lấy cảm hứng từ bé mèo bò sữa Milker thật.',
+    category: 'Packaging & Print',
+    year: '2026',
+    client: 'Concept độc bản · Muse: Milker',
+    role: 'Art Direction, Packaging & Ad Visual Designer',
+    scope: 'Bao bì · 10 Ảnh chiến dịch Studio · Social Mockups',
+    tools: ['Photoshop', 'Illustrator', 'Google Flow', 'Editorial Layout'],
+    coverImage: '/images/projects/miu-miu-milker/cover.webp',
+    coverAspect: 'square',
     galleryImages: [
       {
-        url: "/images/projects/racing-identity.svg",
-        caption: "Hệ thống nhận diện: wordmark, bảng màu, typography và cách áp lên áo, nón, cốc, poster."
+        url: '/images/projects/miu-miu-milker/master-pouch.webp',
+        caption: 'Bao bì túi giấy kraft mờ Miu Miu × Milker: sạch sẽ trên kệ và nổi bật ngay trên feed điện thoại.',
+        layout: 'pair',
       },
       {
-        url: "/images/projects/racing-aop.svg",
-        caption: "Khung lưới All-Over-Print cho thân trước, thân sau và tay áo, có vùng bleed và safe zone theo từng size."
-      }
+        url: '/images/projects/miu-miu-milker/kibble-silhouette.webp',
+        caption: 'Food-styling overhead: hạt thức ăn đổ thành dáng mèo béo với thông điệp thành phần thật.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/miu-miu-milker/sunglasses.webp',
+        caption: 'Khung macro cận mặt Milker đeo kính râm phản chiếu túi kem sữa dưới ánh đèn studio.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/miu-miu-milker/newspaper.webp',
+        caption: 'Flat-lay tờ báo giấy The Daily Milker kể câu chuyện chú mèo kén ăn bỗng đòi thêm bát.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/miu-miu-milker/spotlight.webp',
+        caption: 'Cảnh Spotlight Busted trên nền tối #141413 bắt khoảnh khắc mèo lén ôm túi lúc nửa đêm.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/miu-miu-milker/shadow-cat.webp',
+        caption: 'Ánh sáng đèn snoot chiếu ngang tạo bóng hình mèo mập sau túi kem sữa trên phông ấm.',
+        layout: 'pair',
+      },
     ],
-    overview: "Dự án xây dựng trọn gói từ hệ thống nhận diện thương hiệu cốt lõi (Logo, Brand Guidelines, Typography) đến bộ sưu tập sản phẩm thời trang POD phục vụ người hâm mộ đua xe thể thao tại Mỹ.",
-    challenge: "Khách hàng ngách thể thao tốc độ yêu cầu đồ họa phải toát lên năng lượng mạnh mẽ, gai góc và hiện đại. Việc dựng các mẫu in tràn viền 3D (All-Over-Print) yêu cầu sự chính xác tuyệt đối ở các đường may, khớp nối giữa thân áo và tay áo.",
-    solution: "Tiểu Ngọc xây dựng khung lưới (grid template) riêng cho từng kích thước áo, sử dụng Illustrator để hoàn thiện vector chính xác đến từng mi-li-mét, kết hợp kỹ thuật gradient kim loại để tạo chiều sâu thị giác khi sản phẩm hiển thị trên màn hình quảng cáo trực tuyến.",
-    results: [
-      "Bàn giao trọn bộ nhận diện và dòng sản phẩm POD đồng bộ, sẵn sàng lên chiến dịch Meta Ads",
-      "Khung lưới All-Over-Print theo từng size giúp hình in khớp đường may từ S đến 5XL",
-      "Mockup 3D áo, hoodie và nón snapback xuất tự động bằng Photoshop Actions, rút ngắn khâu chuẩn bị ảnh quảng cáo"
+    story:
+      'Lấy cảm hứng từ "giám đốc nếm thử" khó tính ở nhà là bé mèo bò sữa Milker, mình xây dựng trọn bộ nhận diện bao bì giấy kraft mờ tối giản kiểu boutique kết hợp 10 khung hình quảng cáo giàu chất kể chuyện trên phông xanh teal đồng nhất.',
+    constraints: [
+      'Giữ đồng nhất khuôn mặt và đốm lông đặc trưng của bé mèo thật xuyên suốt 10 bối cảnh.',
+      'Tách khỏi lối mòn bao bì thức ăn thú cưng nhiều màu chói, giữ tinh thần tối giản sạch sẽ.',
+      'Tối ưu khung ảnh vuông 1:1 và dọc 9:16 cho feed Instagram, Facebook và TikTok.',
     ],
-    behanceUrl: "https://www.behance.net/tieungoctran",
+    aiVsHuman: {
+      aiAssisted:
+        'Tạo 10 bối cảnh chụp studio ống kính 50mm đến 100mm giữ nhất quán diện mạo bé Milker và dáng túi kem sữa.',
+      humanCraft:
+        'Định hướng concept, mạch kể 4 hồi, thiết kế bao bì cùng hệ màu 60/30/10 (Teal, Kem sữa, Đen than, Hồng mũi mèo), viết copy và dàn trang 15 slide Behance.',
+    },
+    highlights: [
+      'Nhận diện bao bì túi kraft mờ sạch mắt, nổi bật trên kệ lẫn trên feed quảng cáo',
+      'Chuỗi 10 ảnh conceptual giàu cảm xúc từ hài hước đến chất thơ trên phông studio',
+      'Bộ ứng dụng đa kênh Social Feed (Instagram, Facebook, TikTok) đồng nhất giọng điệu',
+    ],
+    behanceUrl: 'https://www.behance.net/tieungoctran',
     featured: true,
   },
   {
-    id: "p3",
-    slug: "ecommerce-email-marketing-system",
-    title: "E-Commerce Email System: Chuỗi Giao Diện Tiếp Thị Chuyển Đổi Cao",
-    subtitle: "Thiết kế hệ thống 15+ mẫu email Klaviyo chuẩn Responsive cho thương hiệu thời trang POD, đạt tỷ lệ mở trung bình 28%.",
-    category: "E-commerce & Email Visual",
-    year: "2024",
-    client: "Các thương hiệu POD tại Vani Ecommerce (US/EU)",
-    role: "Visual Designer & Email Template Creator",
-    tools: ["Adobe Photoshop", "Canva Pro", "Klaviyo", "HTML/CSS cơ bản"],
-    aiHighlights: [
-      "Ứng dụng AI tạo sinh các banner theo mùa (Black Friday, Halloween, Father's Day), rút ngắn thời gian lên ý tưởng",
-      "Quy chuẩn hóa tỷ lệ typography và nút CTA để người dùng dễ thao tác trên màn hình điện thoại",
-      "Tối ưu dung lượng hình ảnh dưới 200KB mà vẫn sắc nét, giúp email tải tức thì và không bị rơi vào hòm thư rác (Spam)"
-    ],
-    coverImage: "/images/projects/email-cover.svg",
+    id: 'p3',
+    plateNo: '03',
+    slug: 'korean-performance-ads',
+    title: 'Korean Performance Ads System',
+    shortTitle: 'Korean Ads',
+    tagline:
+      'Chuyển thể một chiến dịch sang 11 kích thước chuẩn Meta, Google, Naver, Kakao và dựng mới Finance Key Visual.',
+    category: 'E-commerce & Ads',
+    year: '2026',
+    client: '2 Thương hiệu Hàn Quốc (NDA)',
+    role: 'Performance Ads Creative Designer',
+    scope: '15 File bàn giao · 11 Size Guide · Finance KV 1200×1200',
+    tools: ['Adobe Photoshop', 'Size Guide System', 'Hangul Typography', 'Rembg & Outpaint'],
+    ndaNote: 'Tên thương hiệu, logo và mã sản phẩm đã được ẩn danh theo thỏa thuận NDA.',
+    coverImage: '/images/projects/korean-performance-ads/cover.webp',
+    coverAspect: 'wide',
     galleryImages: [
       {
-        url: "/images/projects/email-flows.svg",
-        caption: "Ba luồng email chính: Welcome Series, Abandoned Cart và Flash Sale theo mùa."
+        url: '/images/projects/korean-performance-ads/multiformat.webp',
+        caption: 'Chuyển thể từ bản gốc 1440×1800 sang đầy đủ các khung Meta, Google Display, Naver và Kakao.',
+        layout: 'wide',
       },
       {
-        url: "/images/projects/email-modules.svg",
-        caption: "Thư viện khối mô-đun: hero, lưới sản phẩm, nút CTA, khối GIF và footer, ghép lại thành campaign mới."
-      }
+        url: '/images/projects/korean-performance-ads/extreme-ratios.webp',
+        caption: 'Xử lý 3 khung mini siêu nhỏ (260×280, 314×300, 342×228) và bản Proposal 9:16 làm thêm ngoài đề bài.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/korean-performance-ads/finance-kv.webp',
+        caption: 'Key Visual tài chính 1200×1200 tối ưu nhịp đọc 2 giây trên di động với lề an toàn 72px và chú thích pháp lý.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/korean-performance-ads/pipeline.webp',
+        caption: 'Quy trình phân tách 100% ảnh sản phẩm thật và 3 điểm dùng AI phụ trợ có kiểm soát.',
+        layout: 'wide',
+      },
     ],
-    overview: "Xây dựng hệ thống mẫu email marketing toàn diện trên nền tảng Klaviyo cho các nhãn hàng thời trang POD, từ chuỗi chào đón (Welcome Series), nhắc nhở giỏ hàng bị bỏ quên (Abandoned Cart) đến các đợt phát hành bộ sưu tập mới.",
-    challenge: "Email thời trang thường bị rơi vào tab Khuyến mãi (Promotions) hoặc Spam nếu chứa quá nhiều ảnh nặng, trong khi phần lớn khách hàng US mở email trên điện thoại với thời gian lướt qua chỉ 3-5 giây.",
-    solution: "Tiểu Ngọc thiết kế hệ thống layout dạng mô-đun (Modular blocks), kết hợp hài hòa giữa chữ và hình ảnh, giữ tỷ lệ dung lượng nhẹ tối đa và tạo điểm nhấn thị giác bằng các ảnh GIF động ngắn mô phỏng góc nhìn 360 độ của sản phẩm áo thun.",
-    results: [
-      "Đạt tỷ lệ mở trung bình (Average Open Rate) 28%, vượt trội so với mức chuẩn chung của ngành e-commerce là 21%",
-      "Hệ thống 15+ mẫu email responsive dùng lại được cho Welcome, Abandoned Cart và Flash Sale theo mùa",
-      "Dựng campaign mới bằng cách ghép khối có sẵn thay vì thiết kế lại từ đầu mỗi tuần"
+    story:
+      'Dự án thiết kế remote cho hai thương hiệu tại Hàn Quốc (thời trang thể thao và tài chính). Từ một bản master 1440×1800, mình chuyển thể trọn vẹn 11 khung hình trải dài từ Meta, Google Display đến các tỷ lệ đặc thù siêu nhỏ của Naver và Kakao, đồng thời dựng mới một Key Visual tài chính tuân thủ chặt quy tắc pháp lý.',
+    constraints: [
+      'Tuyệt đối không dùng AI vẽ lại người mẫu hay làm biến dạng chất liệu vải sản phẩm thật.',
+      'Lược bỏ toàn bộ chữ thừa ở 3 khung mini Naver/Kakao để mắt bắt thông điệp trong 1 giây.',
+      'Dùng bộ font Hangul bản quyền thương mại (Pretendard, Gmarket Sans), giữ lề an toàn 72px và 2 dòng chú thích pháp lý bắt buộc.',
     ],
-    behanceUrl: "https://www.behance.net/tieungoctran",
+    aiVsHuman: {
+      aiAssisted:
+        'Chỉ dùng AI đúng 3 chỗ có kiểm soát: tách nền cho 2 banner mini bằng rembg, tạo cụm đồng xu Won 3D và mở rộng nền tuyết cho bản Proposal 9:16.',
+      humanCraft:
+        'Giữ nguyên 100% người mẫu và ảnh cận chất liệu gốc, dàn lại bố cục từng tỷ lệ theo Size Guide, kiểm tra từng ký tự Hangul, phân lớp PSD sạch và chủ động đề xuất bản 9:16.',
+    },
+    highlights: [
+      '15 file bàn giao đầy đủ JPG, PSD phân lớp sạch và Production Note',
+      'Xử lý chuẩn xác các tỷ lệ khó trên Naver GFA, Smart Channel và Kakao Bizboard',
+      'Finance KV 1200×1200 đạt nhịp đọc 2 giây trên di động với vùng an toàn 72px',
+    ],
+    behanceUrl: 'https://www.behance.net/tieungoctran',
     featured: true,
   },
   {
-    id: "p4",
-    slug: "photoshop-automation-toolkit",
-    title: "Photoshop Automation Toolkit: Giải Pháp Tự Động Hóa Giảm ~40% Thời Gian",
-    subtitle: "Bộ kịch bản JavaScript (.jsx) & Actions (.atn) giúp tự động hóa khâu ghép mockup 2D/3D, xuất file in 300 DPI và đặt tên theo SKU cho hàng nghìn file in sản phẩm.",
-    category: "POD & Apparel Design",
-    year: "2023",
-    client: "Nội bộ Vani Ecommerce",
-    role: "Creator & Automation Specialist",
-    tools: ["Adobe Photoshop", "JavaScript", "Photoshop Actions", "Batch Processing"],
-    aiHighlights: [
-      "Tự lập trình các kịch bản JS mở rộng tính năng của Photoshop mà phần mềm gốc không hỗ trợ",
-      "Tự động canh chỉnh tỷ lệ hình in theo từng size áo từ S đến 5XL mà không cần thao tác tay",
-      "Gói chuỗi thao tác lặp lại hằng ngày vào một phím tắt, designer chỉ cần bấm một lần cho cả quy trình xuất file"
-    ],
-    coverImage: "/images/projects/automation-cover.svg",
+    id: 'p4',
+    plateNo: '04',
+    slug: 'vanibot-mascot',
+    title: 'VaniBot · Brand Mascot System',
+    shortTitle: 'VaniBot',
+    tagline:
+      'Hệ thống linh vật chibi cho đội ngũ sáng tạo: bảng tỷ lệ, turnaround đa góc, biểu cảm và bộ sticker nội bộ.',
+    category: 'Mascot & Character',
+    year: '2026',
+    client: 'Dự án cá nhân · Brand Character',
+    role: 'Character & Visual System Designer',
+    scope: 'Character Sheet · Turnaround · Emotions · Sticker Pack',
+    tools: ['Wacom Tablet', 'Adobe Illustrator', 'Photoshop', 'Character System'],
+    coverImage: '/images/projects/vanibot-mascot/cover.webp',
+    coverAspect: 'landscape',
     galleryImages: [
       {
-        url: "/images/projects/automation-script.svg",
-        caption: "Actions panel và đoạn ExtendScript rút gọn: kiểm tra 300 DPI, ghép mockup 4 góc, đặt tên theo SKU."
+        url: '/images/projects/vanibot-mascot/turnaround.webp',
+        caption: 'Character turnaround đa góc nhìn giữ nhất quán tỷ lệ chibi 2:1 và chi tiết antenna coral.',
+        layout: 'pair',
       },
       {
-        url: "/images/projects/automation-batch.svg",
-        caption: "Trước và sau khi tự động hóa: tên file theo SKU và mockup 4 góc nhìn xuất cùng một lần chạy."
-      }
+        url: '/images/projects/vanibot-mascot/stickers.webp',
+        caption: 'Bộ sticker ứng dụng thực tế cho giao tiếp nội bộ, bài viết Substack và slide thuyết trình.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/vanibot-mascot/emotions.webp',
+        caption: 'Hệ thống biểu cảm trên màn hình mặt LED đen bo cong với highlight mắt tròn đặc trưng.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/vanibot-mascot/poses.webp',
+        caption: 'Bộ tư thế hành động gắn cùng bút stylus, bảng vẽ, hộp hàng và laptop trong quy trình sáng tạo.',
+        layout: 'wide',
+      },
     ],
-    overview: "Để giải quyết áp lực tiến độ khi khối lượng file in mỗi tuần ngày càng lớn cho các chiến dịch bán hàng quốc tế, Tiểu Ngọc đã tự nghiên cứu và viết bộ kịch bản tự động hóa chuyên biệt cho Photoshop.",
-    challenge: "Các thao tác thủ công như đổi hệ màu, kiểm tra độ phân giải, tạo bóng đổ mockup, đổi tên file theo mã SKU tốn hàng giờ đồng hồ mỗi ngày và rất dễ xảy ra nhầm lẫn.",
-    solution: "Viết kịch bản tự động hóa bằng Photoshop JavaScript (ExtendScript) kết hợp Actions: Tự động phát hiện kích thước canvas, căn giữa đồ họa, ghép vào khung áo thun và xuất đa định dạng (PNG trong suốt, JPEG mockup) theo đúng cây thư mục của nhà in.",
-    results: [
-      "Cắt giảm khoảng 40% tổng thời gian chuẩn bị file sản xuất cho toàn đội ngũ thiết kế",
-      "Giảm thiểu 99% lỗi sai lệch mã SKU hoặc nhầm size file in khi gửi sang xưởng in US",
-      "Giúp Tiểu Ngọc có thêm nhiều thời gian để đầu tư vào tư duy sáng tạo và vẽ minh họa chi tiết"
+    story:
+      'Xây dựng gương mặt đại diện thân thiện cho môi trường thiết kế ứng dụng công nghệ. VaniBot kết hợp dáng tròn mềm kiểu đồ chơi sưu tầm gashapon với màn hình mắt LED biểu cảm linh hoạt, đủ sắc nét ở kích thước sticker nhỏ lẫn ấn phẩm truyền thông.',
+    constraints: [
+      'Tỷ lệ chibi 2:1 và silhouette gọn để nhận diện rõ ngay cả ở kích thước sticker chat.',
+      'Giữ nhất quán bảng màu Coral Red, Warm White và Ink Black qua mọi góc nhìn.',
+      'Mở rộng mượt từ character sheet sang biểu cảm, tư thế làm việc và bộ sticker thực tế.',
     ],
-    behanceUrl: "https://www.behance.net/tieungoctran",
-    featured: false,
-  }
+    aiVsHuman: {
+      aiAssisted:
+        'Khám phá nhanh các biến thể chất liệu nhựa mờ, ánh sáng mềm và dáng đồ chơi gashapon ở bước phác thảo hướng đi.',
+      humanCraft:
+        'Thiết lập quy chuẩn nhân vật (tỷ lệ 2:1, antenna coral, khăn quàng, mắt LED), chuẩn hóa góc xoay turnaround, bộ biểu cảm, tư thế cùng đạo cụ thiết kế.',
+    },
+    highlights: [
+      'Bộ Character Sheet và Turnaround đa góc nhìn nhất quán từng chi tiết',
+      'Hệ thống biểu cảm và tư thế gắn liền với đạo cụ của người làm thiết kế',
+      'Bộ Sticker Pack sẵn sàng ứng dụng cho truyền thông nội bộ, slide và mạng xã hội',
+    ],
+    behanceUrl: 'https://www.behance.net/tieungoctran',
+    featured: true,
+  },
 ];
