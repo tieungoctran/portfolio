@@ -78,6 +78,8 @@ export interface ProfileData {
   philosophy: string;
   aiPhilosophy: AiPhilosophy;
   location: string;
+  /** Short form for compact contact rows */
+  locationShort: string;
   phone: string;
   phoneInternational: string;
   email: string;
@@ -155,6 +157,7 @@ export const profileData: ProfileData = {
     ]
   },
   location: "Thủ Đức, TP. Hồ Chí Minh, Việt Nam",
+  locationShort: "Thủ Đức, TP. HCM, VN",
   phone: "0393 258 ###",
   phoneInternational: "+84 393 258 ###",
   email: "ngoctt.design@gmail.com",

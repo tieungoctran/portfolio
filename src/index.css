@@ -101,7 +101,7 @@
 
 .pen-stroke {
   stroke-dasharray: var(--pen-length, 900);
-  animation: pen-draw 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.15s both;
+  animation: pen-draw 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--pen-delay, 1.15s) both;
 }
 
 /*
@@ -173,8 +173,105 @@
   transform: translate(var(--crop-x, 0), var(--crop-y, 0));
 }
 
+/* Reveal for blocks with parts hanging outside the box (the contact sheet's sticker) */
+.motion-ready .reveal.reveal-wide.is-in {
+  clip-path: inset(-120px -60px -80px -48px);
+}
+
+/* A panel swapped in after an action prints in once */
+.motion-ready .print-in {
+  animation: ink-pass 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Contact desk mascot: the old sticker peels off, the new pose is stamped on */
+.mascot-sticker {
+  transform: rotate(-4deg);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mascot-sticker:hover {
+  transform: rotate(-2deg) translateY(-3px);
+}
+.mascot-sticker img {
+  filter: drop-shadow(0 2px 1.5px rgba(18, 18, 18, 0.18));
+}
+.motion-ready .mascot-sticker img.is-peel {
+  transform: translate(8px, -16px) rotate(6deg) scale(0.94);
+  opacity: 0;
+  transition: transform 0.18s cubic-bezier(0.7, 0, 0.84, 0), opacity 0.18s cubic-bezier(0.7, 0, 0.84, 0);
+}
+.motion-ready .mascot-sticker img.is-stamp {
+  animation: sticker-stamp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes sticker-stamp {
+  from { transform: scale(1.1) rotate(-5deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Form fields: a coral pen line draws under the focused field */
+.ink-field {
+  position: relative;
+}
+.ink-field::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #d34e36;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dark .ink-field::after {
+  background: #f0b4a8;
+}
+.ink-field:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* Sending: a CMYK strip runs under the button like paper through the press */
+.press-run {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  opacity: 0;
+  background: linear-gradient(90deg, #3fa7cf 0 25%, #c8467f 0 50%, #e8c547 0 75%, #d34e36 0 100%) 0 0 / 200% 100%;
+}
+.is-sending .press-run {
+  opacity: 1;
+  animation: press-run 0.9s linear infinite;
+}
+@keyframes press-run {
+  to { background-position: -200% 0; }
+}
+
+/* Send failed: the sheet shakes twice */
+.motion-ready .desk-shake {
+  animation: desk-shake 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes desk-shake {
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+}
+
+/* Paper confetti canvas over the whole viewport after a successful send */
+.paper-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .mascot-sticker, .mascot-sticker img, .ink-field::after { transition: none; }
+  .press-run { animation: none; }
   .plate-ghost { animation: none; opacity: 0; }
   .pen-stroke { animation: none; stroke-dashoffset: 0; }
   .crop-mark { transition: none; }

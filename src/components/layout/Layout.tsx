@@ -8,14 +8,14 @@ import { prefersReducedMotion } from '../../lib/motion';
 export const Layout: React.FC = () => {
   const location = useLocation();
   const [darkMode, setDarkMode] = useState<boolean>(() => {
-    // Check saved preference or system preference; storage can be blocked (private mode, embeds)
+    // Light proof is the default; only a saved choice opens the dark proof. Storage can be blocked (private mode, embeds)
     try {
       const saved = localStorage.getItem('theme');
       if (saved) return saved === 'dark';
     } catch {
-      // fall through to the system preference
+      // fall through to the light default
     }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return false;
   });
 
   useEffect(() => {
