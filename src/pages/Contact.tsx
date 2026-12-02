@@ -9,6 +9,7 @@ import { usePageMeta } from '../lib/page-meta';
 import { SocialLinks } from '../components/SocialLinks';
 import { Reveal } from '../components/motion/Reveal';
 import { launchPaperConfetti } from '../lib/paper-confetti';
+import { TurnstileField, TURNSTILE_SITE_KEY } from '../components/TurnstileField';
 
 type DeskState = 'idle' | 'typing' | 'sending' | 'handoff' | 'sent' | 'error';
 
@@ -89,6 +90,10 @@ export const Contact: React.FC = () => {
   const [shaking, setShaking] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [honeypot, setHoneypot] = useState('');
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaFailed, setCaptchaFailed] = useState(false);
+  // Turnstile tokens are single use, so every submit remounts the widget for a fresh one
+  const [captchaRound, setCaptchaRound] = useState(0);
   const doneTitleRef = useRef<HTMLHeadingElement>(null);
   const stickerAnchorRef = useRef<HTMLDivElement>(null);
 
@@ -135,9 +140,23 @@ ${form.email}`.trim()
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    setState('sending');
 
-    const result = await sendContactMessage({ ...form, website: honeypot });
+    if (TURNSTILE_SITE_KEY && !captchaToken) {
+      setErrorMsg(
+        captchaFailed
+          ? 'Bước chống spam chưa tải được. Bạn tải lại trang, hoặc email thẳng cho mình:'
+          : 'Đang xác minh chống spam, bạn đợi vài giây rồi bấm Gửi lại. Hoặc email thẳng cho mình:'
+      );
+      setShaking(true);
+      setState('error');
+      return;
+    }
+
+    setState('sending');
+    const result = await sendContactMessage({ ...form, website: honeypot, token: captchaToken });
+    setCaptchaToken('');
+    setCaptchaFailed(false);
+    setCaptchaRound((n) => n + 1);
 
     if (result === 'sent') {
       setForm({ name: '', email: '', message: '' });
@@ -151,7 +170,9 @@ ${form.email}`.trim()
       setErrorMsg(
         result === 'invalid'
           ? 'Email hoặc lời nhắn chưa hợp lệ, bạn xem lại giúp mình. Hoặc email thẳng cho mình:'
-          : 'Chưa gửi được. Bạn thử lại, hoặc email thẳng cho mình:'
+          : result === 'captcha'
+            ? 'Bước chống spam chưa qua. Bạn bấm Gửi lại, hoặc email thẳng cho mình:'
+            : 'Chưa gửi được. Bạn thử lại, hoặc email thẳng cho mình:'
       );
       setShaking(true);
       setState('error');
@@ -310,6 +331,10 @@ ${form.email}`.trim()
                         <textarea id="contact-message" required rows={4} placeholder="Vị trí, link JD hoặc brief ngắn" value={form.message} onChange={update('message')} {...fieldEvents} className={`${fieldClass} resize-none min-h-[104px] leading-relaxed`} />
                       </div>
                     </div>
+
+                    {TURNSTILE_SITE_KEY && (
+                      <TurnstileField key={captchaRound} onToken={setCaptchaToken} onError={() => setCaptchaFailed(true)} />
+                    )}
 
                     {errorMsg && (
                       <p className="px-4 py-3 border-l-2 border-brand-500 dark:border-brand-300 bg-paper-beige dark:bg-editorial-surfaceDark text-[13px] text-ink dark:text-paper">
