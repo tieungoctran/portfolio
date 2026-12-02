@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mail, Send, ArrowUpRight } from 'lucide-react';
 import { Copy, Check } from 'lucide';
 import { MorphIcon } from 'morphicons/react';
-import { isSupabaseConfigured, submitContactInquiry } from '../lib/supabase';
+import { sendContactMessage } from '../lib/contact-api';
 import { profileData } from '../data/profile';
 import { CmykStrip, PenCircle, RegistrationMark } from '../components/print/PrintMarks';
 import { usePageMeta } from '../lib/page-meta';
@@ -88,6 +88,7 @@ export const Contact: React.FC = () => {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [shaking, setShaking] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
   const doneTitleRef = useRef<HTMLHeadingElement>(null);
   const stickerAnchorRef = useRef<HTMLDivElement>(null);
 
@@ -122,7 +123,7 @@ export const Contact: React.FC = () => {
     }
   };
 
-  // Without a configured inbox the form hands the message to the visitor's mail app instead of faking a send
+  // When the mail function is unreachable the form hands the message to the visitor's mail app instead
   const mailtoHref = () =>
     `mailto:${profileData.email}?subject=${encodeURIComponent(`Liên hệ từ ${form.name || 'tieungoc.site'}`)}&body=${encodeURIComponent(
       `${form.message}
@@ -134,29 +135,24 @@ ${form.email}`.trim()
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-
-    if (!isSupabaseConfigured) {
-      window.location.href = mailtoHref();
-      setFocused(false);
-      setState('handoff');
-      return;
-    }
-
     setState('sending');
 
-    const res = await submitContactInquiry({
-      name: form.name,
-      email: form.email,
-      subject: `Liên hệ từ ${form.name}`,
-      message: form.message,
-    });
+    const result = await sendContactMessage({ ...form, website: honeypot });
 
-    if (res.success) {
+    if (result === 'sent') {
       setForm({ name: '', email: '', message: '' });
       setFocused(false);
       setState('sent');
+    } else if (result === 'unavailable') {
+      window.location.href = mailtoHref();
+      setFocused(false);
+      setState('handoff');
     } else {
-      setErrorMsg(res.error || 'Chưa gửi được. Bạn thử lại, hoặc email thẳng cho mình:');
+      setErrorMsg(
+        result === 'invalid'
+          ? 'Email hoặc lời nhắn chưa hợp lệ, bạn xem lại giúp mình. Hoặc email thẳng cho mình:'
+          : 'Chưa gửi được. Bạn thử lại, hoặc email thẳng cho mình:'
+      );
       setShaking(true);
       setState('error');
     }
@@ -289,6 +285,11 @@ ${form.email}`.trim()
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="grid gap-5 mt-6">
+                    {/* Honeypot: hidden from people and screen readers, filled only by bots */}
+                    <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                      <label htmlFor="contact-website">Website</label>
+                      <input id="contact-website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+                    </div>
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <label htmlFor="contact-name" className={labelClass}>Tên</label>
