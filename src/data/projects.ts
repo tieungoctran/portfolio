@@ -4,6 +4,13 @@ export interface GalleryPlate {
   url: string;
   caption: string;
   layout: 'wide' | 'pair';
+  beforeAfter?: {
+    beforeUrl: string;
+    afterUrl: string;
+    beforeLabel?: string;
+    afterLabel?: string;
+    initialPosition?: number;
+  };
 }
 
 export interface Project {
@@ -356,8 +363,15 @@ export const projectsData: Project[] = [
       },
       {
         url: '/images/projects/tinh-energy-soda/split-retouch.webp',
-        caption: 'Nghiên cứu đối lập 50/50 giữa nắng hắt cùng giọt ngưng tụ ướt lạnh và mảng nhãn đồ họa phẳng.',
+        caption: 'So sánh tương tác Before / After: từ nhãn đồ họa phẳng sang ảnh retouch studio với nắng hắt, giọt lạnh và tia nước.',
         layout: 'pair',
+        beforeAfter: {
+          beforeUrl: '/images/projects/tinh-energy-soda/split-retouch-before.webp',
+          afterUrl: '/images/projects/tinh-energy-soda/split-retouch-after.webp',
+          beforeLabel: 'BEFORE · FLAT COLOR',
+          afterLabel: 'AFTER · LIGHTING & SPLASH',
+          initialPosition: 50,
+        },
       },
       {
         url: '/images/projects/tinh-energy-soda/social-carousel.webp',

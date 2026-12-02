@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { projectsData } from '../data/projects';
+import { projectsData, type GalleryPlate } from '../data/projects';
 import { profileData } from '../data/profile';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Mail, Maximize2, X } from 'lucide-react';
 import { CmykStrip, CropMarks, RegistrationMark } from '../components/print/PrintMarks';
 import { usePageMeta } from '../lib/page-meta';
 import { Reveal } from '../components/motion/Reveal';
+import { BeforeAfterSlider } from '../components/motion/BeforeAfterSlider';
 
 const keepCompounds = (text: string): React.ReactNode =>
   text.split(/(E-commerce|E-Commerce|2D\/3D|Print-on-Demand)/).map((part, i) =>
@@ -37,12 +38,13 @@ export const ProjectDetail: React.FC = () => {
     setLightboxIndex(null);
   }, [slug]);
 
-  const allPlates = project
+  const allPlates: Array<{ url: string; caption: string; beforeAfter?: GalleryPlate['beforeAfter'] }> = project
     ? [
         { url: project.coverImage, caption: `${project.title} · Cover Plate` },
         ...project.galleryImages.map((g, i) => ({
           url: g.url,
           caption: `FIG ${String(i + 1).padStart(2, '0')} · ${g.caption}`,
+          beforeAfter: g.beforeAfter,
         })),
       ]
     : [];
@@ -54,8 +56,11 @@ export const ProjectDetail: React.FC = () => {
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
       if (e.key === 'Escape') {
         setLightboxIndex(null);
+      } else if (target?.closest('[role="slider"]')) {
+        return;
       } else if (e.key === 'ArrowRight') {
         setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % allPlates.length));
       } else if (e.key === 'ArrowLeft') {
@@ -256,31 +261,62 @@ export const ProjectDetail: React.FC = () => {
                 className={img.layout === 'wide' ? 'md:col-span-2' : ''}
               >
                 <figure className="relative m-2 sm:m-3">
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIndex(index + 1)}
-                    aria-label={`Phóng to hình ${index + 1}: ${img.caption}`}
-                    className="group block w-full text-left cursor-zoom-in"
-                  >
-                    <CropMarks offset={6} length={12} />
-                    <div className="overflow-hidden bg-paper-beige dark:bg-editorial-cardDark border border-paper-line dark:border-editorial-borderDark">
-                      <img
-                        src={img.url}
+                  {img.beforeAfter ? (
+                    <>
+                      <CropMarks offset={6} length={12} />
+                      <BeforeAfterSlider
+                        beforeUrl={img.beforeAfter.beforeUrl}
+                        afterUrl={img.beforeAfter.afterUrl}
+                        beforeLabel={img.beforeAfter.beforeLabel}
+                        afterLabel={img.beforeAfter.afterLabel}
                         alt={img.caption}
-                        loading="lazy"
-                        className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                        initialPosition={img.beforeAfter.initialPosition}
+                        onOpenLightbox={() => setLightboxIndex(index + 1)}
                       />
-                    </div>
-                    <figcaption className="flex items-start justify-between gap-3 pt-2.5 text-xs text-paper-text dark:text-editorial-textDark">
-                      <span className="inline-flex items-start gap-1.5">
-                        <RegistrationMark className="w-3 h-3 mt-0.5 shrink-0 text-paper-muted" />
-                        <span>
-                          FIG {String(index + 1).padStart(2, '0')} · {img.caption}
+                      <figcaption className="flex items-start justify-between gap-3 pt-2.5 text-xs text-paper-text dark:text-editorial-textDark">
+                        <span className="inline-flex items-start gap-1.5">
+                          <RegistrationMark className="w-3 h-3 mt-0.5 shrink-0 text-paper-muted" />
+                          <span>
+                            FIG {String(index + 1).padStart(2, '0')} · {img.caption}
+                          </span>
                         </span>
-                      </span>
-                      <Maximize2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-paper-muted group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors" />
-                    </figcaption>
-                  </button>
+                        <button
+                          type="button"
+                          onClick={() => setLightboxIndex(index + 1)}
+                          aria-label={`Phóng to hình ${index + 1}: ${img.caption}`}
+                          className="shrink-0 mt-0.5 text-paper-muted hover:text-brand-600 dark:hover:text-brand-300 transition-colors cursor-pointer"
+                        >
+                          <Maximize2 className="w-3.5 h-3.5" />
+                        </button>
+                      </figcaption>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(index + 1)}
+                      aria-label={`Phóng to hình ${index + 1}: ${img.caption}`}
+                      className="group block w-full text-left cursor-zoom-in"
+                    >
+                      <CropMarks offset={6} length={12} />
+                      <div className="overflow-hidden bg-paper-beige dark:bg-editorial-cardDark border border-paper-line dark:border-editorial-borderDark">
+                        <img
+                          src={img.url}
+                          alt={img.caption}
+                          loading="lazy"
+                          className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                        />
+                      </div>
+                      <figcaption className="flex items-start justify-between gap-3 pt-2.5 text-xs text-paper-text dark:text-editorial-textDark">
+                        <span className="inline-flex items-start gap-1.5">
+                          <RegistrationMark className="w-3 h-3 mt-0.5 shrink-0 text-paper-muted" />
+                          <span>
+                            FIG {String(index + 1).padStart(2, '0')} · {img.caption}
+                          </span>
+                        </span>
+                        <Maximize2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-paper-muted group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors" />
+                      </figcaption>
+                    </button>
+                  )}
                 </figure>
               </Reveal>
             ))}
@@ -431,11 +467,26 @@ export const ProjectDetail: React.FC = () => {
               </button>
             )}
 
-            <img
-              src={currentPlate.url}
-              alt={currentPlate.caption}
-              className="max-h-[80vh] max-w-[92vw] sm:max-w-[82vw] object-contain"
-            />
+            {currentPlate.beforeAfter ? (
+              <div className="w-full max-w-[min(86vw,calc(74vh*0.8))]">
+                <BeforeAfterSlider
+                  beforeUrl={currentPlate.beforeAfter.beforeUrl}
+                  afterUrl={currentPlate.beforeAfter.afterUrl}
+                  beforeLabel={currentPlate.beforeAfter.beforeLabel}
+                  afterLabel={currentPlate.beforeAfter.afterLabel}
+                  alt={currentPlate.caption}
+                  initialPosition={currentPlate.beforeAfter.initialPosition}
+                  aspectClassName="aspect-[4/5]"
+                  enableAutoDemo={false}
+                />
+              </div>
+            ) : (
+              <img
+                src={currentPlate.url}
+                alt={currentPlate.caption}
+                className="max-h-[80vh] max-w-[92vw] sm:max-w-[82vw] object-contain"
+              />
+            )}
 
             {allPlates.length > 1 && (
               <button
