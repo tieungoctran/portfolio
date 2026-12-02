@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mail, Send, ArrowUpRight } from 'lucide-react';
 import { Copy, Check } from 'lucide';
 import { MorphIcon } from 'morphicons/react';
-import { submitContactInquiry } from '../lib/supabase';
+import { isSupabaseConfigured, submitContactInquiry } from '../lib/supabase';
 import { profileData } from '../data/profile';
 import { CmykStrip, PenCircle, RegistrationMark } from '../components/print/PrintMarks';
 import { usePageMeta } from '../lib/page-meta';
@@ -10,13 +10,14 @@ import { SocialLinks } from '../components/SocialLinks';
 import { Reveal } from '../components/motion/Reveal';
 import { launchPaperConfetti } from '../lib/paper-confetti';
 
-type DeskState = 'idle' | 'typing' | 'sending' | 'sent' | 'error';
+type DeskState = 'idle' | 'typing' | 'sending' | 'handoff' | 'sent' | 'error';
 
 // The mascot sticker changes pose with the form, and the status line names the same state
 const POSES: Record<DeskState, { src: string; alt: string; status: string }> = {
   idle: { src: '/images/contact/mascot/hi.webp', alt: 'Sticker Tiểu Ngọc vẫy tay chào', status: 'Đang chờ tin của bạn' },
   typing: { src: '/images/contact/mascot/thinking.webp', alt: 'Sticker Tiểu Ngọc đang suy nghĩ', status: 'Bạn đang gõ' },
   sending: { src: '/images/contact/mascot/work.webp', alt: 'Sticker Tiểu Ngọc đang làm việc', status: 'Đang gửi' },
+  handoff: { src: '/images/contact/mascot/go.webp', alt: "Sticker Tiểu Ngọc giơ tay Let's Go", status: 'Bấm Gửi trong ứng dụng email' },
   sent: { src: '/images/contact/mascot/done.webp', alt: 'Sticker Tiểu Ngọc giơ tay ăn mừng', status: 'Đã nhận, trả lời trong 24 giờ' },
   error: { src: '/images/contact/mascot/deadline.webp', alt: 'Sticker Tiểu Ngọc hốt hoảng', status: 'Chưa gửi được' },
 };
@@ -25,6 +26,7 @@ const STATUS_DOT: Record<DeskState, string> = {
   idle: 'bg-paper-muted dark:bg-editorial-textDark',
   typing: 'bg-paper-muted dark:bg-editorial-textDark',
   sending: 'bg-ink dark:bg-paper animate-pulse',
+  handoff: 'bg-ink dark:bg-paper',
   sent: 'bg-[#3f9a6b]',
   error: 'bg-brand-500 dark:bg-brand-300',
 };
@@ -99,6 +101,7 @@ export const Contact: React.FC = () => {
   }, [focused, form]);
 
   useEffect(() => {
+    if (state === 'handoff') doneTitleRef.current?.focus({ preventScroll: true });
     if (state !== 'sent') return;
     doneTitleRef.current?.focus({ preventScroll: true });
     launchPaperConfetti([stickerAnchorRef.current?.querySelector('.mascot-sticker') ?? null, doneTitleRef.current]);
@@ -119,9 +122,26 @@ export const Contact: React.FC = () => {
     }
   };
 
+  // Without a configured inbox the form hands the message to the visitor's mail app instead of faking a send
+  const mailtoHref = () =>
+    `mailto:${profileData.email}?subject=${encodeURIComponent(`Liên hệ từ ${form.name || 'tieungoc.site'}`)}&body=${encodeURIComponent(
+      `${form.message}
+
+${form.name}
+${form.email}`.trim()
+    )}`;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+
+    if (!isSupabaseConfigured) {
+      window.location.href = mailtoHref();
+      setFocused(false);
+      setState('handoff');
+      return;
+    }
+
     setState('sending');
 
     const res = await submitContactInquiry({
@@ -199,7 +219,48 @@ export const Contact: React.FC = () => {
                   </p>
                 </div>
 
-                {state === 'sent' ? (
+                {state === 'handoff' ? (
+                  <div className="print-in grid justify-items-start gap-3 pt-4 pb-2">
+                    <h3
+                      ref={doneTitleRef}
+                      tabIndex={-1}
+                      className="font-heading font-bold text-[2rem] sm:text-[2.75rem] leading-[1.15] sm:leading-[1.15] tracking-[-0.03em] text-ink dark:text-paper outline-none"
+                    >
+                      Gần xong.
+                    </h3>
+                    <p className="text-[15px] text-paper-text dark:text-editorial-textDark">
+                      Ứng dụng email đã mở với lời nhắn điền sẵn. Bạn bấm Gửi trong đó là xong.
+                    </p>
+                    <p className="px-4 py-3 border-l-2 border-brand-500 dark:border-brand-300 bg-paper-beige dark:bg-editorial-surfaceDark text-[13px] text-ink dark:text-paper">
+                      Email không mở? Gửi thẳng tới{' '}
+                      <span className="font-semibold tabular-nums [overflow-wrap:anywhere]">{profileData.email}</span>{' '}
+                      <button
+                        type="button"
+                        onClick={copyEmail}
+                        className="inline-flex items-center gap-1 align-middle text-[11px] font-semibold text-ink dark:text-paper hover:text-brand-600 dark:hover:text-brand-300 transition-colors"
+                      >
+                        <MorphIcon icon={copiedEmail ? Check : Copy} size={12} className={copiedEmail ? 'text-[#3f9a6b]' : ''} />
+                        <span>{copiedEmail ? 'Đã chép' : 'Chép'}</span>
+                      </button>
+                    </p>
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <a
+                        href={mailtoHref()}
+                        className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-sm bg-ink text-paper dark:bg-paper dark:text-ink text-[13px] font-semibold hover:bg-brand-600 dark:hover:bg-brand-300 transition-colors"
+                      >
+                        <Mail className="w-4 h-4" />
+                        <span>Mở lại email</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setState('typing')}
+                        className="inline-flex items-center px-3.5 py-2.5 rounded-sm border border-ink dark:border-paper text-[13px] font-semibold text-ink dark:text-paper hover:bg-paper-beige dark:hover:bg-editorial-cardDark transition-colors"
+                      >
+                        Sửa lời nhắn
+                      </button>
+                    </div>
+                  </div>
+                ) : state === 'sent' ? (
                   <div className="print-in grid justify-items-start gap-3 pt-4 pb-2">
                     <h3
                       ref={doneTitleRef}
