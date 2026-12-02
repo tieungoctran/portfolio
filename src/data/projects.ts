@@ -297,4 +297,108 @@ export const projectsData: Project[] = [
     behanceUrl: 'https://www.behance.net/tieungoctran',
     featured: true,
   },
+  {
+    id: 'p5',
+    plateNo: '05',
+    slug: 'tinh-energy-soda',
+    title: 'TỈNH! · Clean Fruit Energy Soda',
+    shortTitle: 'TỈNH! Soda',
+    tagline:
+      'Bao bì lon nhôm 330ml, bảng Nutrition Facts chuẩn FDA, hộp 6 lon D2C và hệ thống hình ảnh sàn TMĐT Việt Nam.',
+    category: 'Packaging & Print',
+    year: '2026',
+    client: 'Concept độc bản · TỈNH! Beverage',
+    role: 'Packaging, Prepress & Campaign Designer',
+    scope: 'Lon 330ml 3 hương vị · Nutrition Facts · Hộp 6 lon · Key Visual & Sàn TMĐT',
+    tools: ['Photoshop', 'Illustrator', 'Figma', 'CMYK 300 DPI', 'Google Flow'],
+    coverImage: '/images/projects/tinh-energy-soda/cover.webp',
+    coverAspect: 'landscape',
+    galleryImages: [
+      {
+        url: '/images/projects/tinh-energy-soda/product-sheet.webp',
+        caption: 'Bản vẽ 6 góc nhìn lon 330ml (Chính diện, Trái 90°, Mặt lưng dinh dưỡng, Phải 90°, Nắp bật và Nghiêng 3/4).',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/can-trio-360.webp',
+        caption: 'Trải nhãn 360° lon Thanh Long Đỏ & Chanh Dây: khóa tem 0 ĐƯỜNG bên trái và nhịp nối thân trụ nhôm.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/back-of-pack.webp',
+        caption: 'Mặt sau chuẩn FDA với Calories 15, 0g Đường, 80mg Caffeine trà xanh, QR và mã vạch dựng dọc.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/nutrition-facts-spec.webp',
+        caption: 'Bảng spec chế bản Nutrition Facts, danh sách thành phần tiếng Việt/Anh và ký hiệu tái chế nhôm ALU 41.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/box-sheet.webp',
+        caption: 'Hộp xách 6 lon D2C Mix 3 vị phủ kraft mờ, đồng bộ thông số 15 kcal và mã vạch ở mặt sau.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/campaign-hero.webp',
+        caption: 'Key Visual chiến dịch 16:9 kết hợp nhân vật thưởng thức cùng thông điệp tỉnh táo từ trái cây thật.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/kv-depth-splash.webp',
+        caption: 'Poster xếp lớp typography khổng lồ sau tia nước ép bắn tung tăng chiều sâu thị giác.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/kv-genz-model.webp',
+        caption: 'Key Visual góc máy rộng 20mm đưa lon TỈNH! ra tiền cảnh kết hợp bảng badge thông số rõ nét.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/split-retouch.webp',
+        caption: 'Nghiên cứu đối lập 50/50 giữa nắng hắt cùng giọt ngưng tụ ướt lạnh và mảng nhãn đồ họa phẳng.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/social-carousel.webp',
+        caption: 'Slide bìa 4:5 giới thiệu trọn bộ 3 hương vị nhiệt đới trên nền Social Carousel.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/shopee-banner.webp',
+        caption: 'Banner gian hàng Shopee Mall 1920×720 bố trí khoảng thở sạch cho cụm tiêu đề và nút hành động.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/tiktok-shop-flow.webp',
+        caption: 'Mô phỏng 4 bước mua hàng thực tế trên TikTok Shop Mall Việt Nam từ video ngắn tới giỏ hàng.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/tinh-energy-soda/instagram-grid.webp',
+        caption: 'Hệ thống lưới bài đăng Instagram 3 cột cân bằng giữa ảnh sản phẩm, poster và spec thông số.',
+        layout: 'pair',
+      },
+    ],
+    story:
+      'Đặt ra bài toán tự chủ hoàn toàn cho một thương hiệu giải khát mới mang tên TỈNH!, mình xây dựng trọn bộ từ 3 mã hương vị nhiệt đới Việt Nam, bảng Nutrition Facts chuẩn FDA ở mặt lưng lon, hộp 6 lon D2C cho tới hệ thống banner Shopee Mall và luồng mua hàng TikTok Shop.',
+    constraints: [
+      'Khóa chặt vị trí logo TỈNH! và tem 0 ĐƯỜNG bên trái qua mọi góc xoay 360° và cả 3 hương vị.',
+      'Đạt độ đọc sắc nét cho mặt sau lon (Calories 15, thành phần dựng dọc, ALU 41, mã QR và EAN-13).',
+      'Bám sát vùng an toàn tem Xtra Freeship và thói quen lướt mua trên các sàn TMĐT Việt Nam.',
+    ],
+    aiVsHuman: {
+      aiAssisted:
+        'Dùng Google Flow thử nghiệm chất liệu giọt nước lạnh 100mm trên thân nhôm, ánh sáng studio và góc máy chiến dịch.',
+      humanCraft:
+        'Lên concept 3 hương vị, căn chuẩn 6 góc nhìn sản xuất, dàn bảng Nutrition Facts 15 kcal cho cả lon lẫn hộp 6 lon, dựng Key Visual và hệ khung sàn Shopee Mall / TikTok Shop.',
+    },
+    highlights: [
+      'Bộ 3 SKU lon 330ml đồng nhất (Thanh Long Đỏ Chanh Dây, Xoài Xanh Muối Ớt, Dưa Hấu Bạc Hà)',
+      'Bảng chế bản Nutrition Facts chuẩn FDA, mã vạch EAN-13 và hộp xách 6 lon D2C đồng bộ 15 kcal',
+      'Hệ thống Key Visual chiến dịch cùng bộ khung Shopee Mall, TikTok Shop Mall và Social Ads 1:1 / 4:5 / 9:16',
+    ],
+    behanceUrl: 'https://www.behance.net/tieungoctran',
+    featured: true,
+  },
 ];

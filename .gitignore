@@ -3,7 +3,7 @@
 Thumbs.db
 desktop.ini
 
-# Large Raw Media Files
+# Large Raw Media Files (>100MB GitHub limit)
 *.psd
 *.mp4
 
@@ -47,10 +47,8 @@ temp/
 tmp/
 *.tmp
 
-designer-docs/
-
-# Private CV sources & PDFs (contain personal contact details; shared by email only)
-resume/
+# Nested git repository (tracked separately in tieungoctran/tieungoc_cv)
+resume/deploy/
 
 # Impeccable local engine binaries (auto-downloaded on first run if missing)
 **/scripts/bin/
@@ -67,3 +65,10 @@ mcp_config.json
 .github/agents/
 .github/hooks/
 .github/skills/
+
+# Confidential client / outsource project files (NDA)
+Project-outsource/
+
+# Remotion / video render outputs (keep scripts, prompts, and storyboards)
+Video-rea/out/
+Video-rea/tieungoc-press-proof-video/out/

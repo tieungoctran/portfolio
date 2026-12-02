@@ -116,7 +116,7 @@ export const Home: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const activeProject = projectsData[activeHeroIdx] ?? projectsData[0];
-  const [p1, p2, p3, p4] = projectsData;
+  const [p1, p2, p3, p4, p5] = projectsData;
   const recentArticles = articlesData.slice(0, 3);
 
   const handleCopyEmail = async () => {
@@ -130,7 +130,7 @@ export const Home: React.FC = () => {
   };
 
   return (
-    <div>
+    <div className="overflow-x-clip">
       {/* Hero Proof Sheet: Artwork leads from the first viewport */}
       <section aria-labelledby="hero-title" className="bg-paper-beige dark:bg-editorial-dark overflow-hidden">
         <div className={`${sectionShell} pt-5 pb-14 sm:pb-20`}>
@@ -257,11 +257,11 @@ export const Home: React.FC = () => {
                       </div>
                     </Link>
 
-                    {/* 4-Plate Switcher */}
+                    {/* 5-Plate Switcher */}
                     <div
                       role="tablist"
                       aria-label="Chọn tác phẩm nổi bật trên tờ in thử"
-                      className="mt-4 mx-2 sm:mx-3 grid grid-cols-4 border-t border-paper-line dark:border-editorial-borderDark"
+                      className="mt-4 mx-2 sm:mx-3 grid grid-cols-5 border-t border-paper-line dark:border-editorial-borderDark"
                     >
                       {projectsData.map((proj, idx) => {
                         const selected = idx === activeHeroIdx;
@@ -315,7 +315,7 @@ export const Home: React.FC = () => {
         <SectionHead
           id="projects-title"
           title="Tác phẩm chọn lọc"
-          intro="Bốn dự án trọn vẹn về bao bì, quảng cáo hiệu suất và nhân vật."
+          intro="Năm dự án trọn vẹn về bao bì, quảng cáo hiệu suất và nhân vật."
           link={{ to: '/projects', label: `Tất cả dự án (0${projectsData.length})` }}
         />
 
@@ -443,6 +443,44 @@ export const Home: React.FC = () => {
                   </div>
                 </div>
               </GalleryFrame>
+            </Reveal>
+          )}
+
+          {/* Plate 05: Full-width Reversed Editorial Packaging Spread */}
+          {p5 && (
+            <Reveal>
+              <Link to={`/projects/${p5.slug}`} className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                <div className="lg:col-span-5 order-2 lg:order-1 space-y-3 px-1">
+                  <p className="inline-flex items-center gap-1.5 text-[11px] tabular-nums text-paper-muted dark:text-editorial-textDark">
+                    <RegistrationMark className="w-3 h-3" />
+                    <span>
+                      PLATE {p5.plateNo} · {p5.category} · {p5.year}
+                    </span>
+                  </p>
+                  <h3 className="font-heading font-bold text-2xl sm:text-3xl leading-snug sm:leading-snug text-ink dark:text-paper group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors">
+                    {keepCompounds(p5.title)}
+                  </h3>
+                  <p className="text-[15px] leading-relaxed text-paper-text dark:text-editorial-textDark">
+                    {p5.tagline}
+                  </p>
+                  <p className="text-xs text-paper-muted dark:text-editorial-textDark">{p5.scope}</p>
+                  <span className="inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-ink dark:text-paper">
+                    <span>Xem case study</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
+                <div className="lg:col-span-7 order-1 lg:order-2 relative m-3 sm:m-4">
+                  <CropMarks offset={6} length={12} />
+                  <div className="aspect-[4/3] overflow-hidden bg-paper-beige dark:bg-editorial-cardDark">
+                    <img
+                      src={p5.coverImage}
+                      alt={`${p5.title}: thiết kế bởi Trần Tiểu Ngọc`}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </div>
+              </Link>
             </Reveal>
           )}
         </div>

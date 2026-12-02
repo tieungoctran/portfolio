@@ -52,7 +52,7 @@ export const Projects: React.FC = () => {
   });
 
   return (
-    <div className="pb-14 sm:pb-28">
+    <div className="pb-14 sm:pb-28 overflow-x-clip">
       {/* Proof Index Header */}
       <section className="bg-paper-beige dark:bg-editorial-surfaceDark border-b border-paper-line dark:border-editorial-borderDark">
         <div className={`${sectionShell} py-12 sm:py-20`}>
@@ -69,7 +69,7 @@ export const Projects: React.FC = () => {
               {keepCompounds('Tác phẩm & Case Study')}
             </h1>
             <p className="lg:col-span-5 text-[15px] leading-relaxed text-paper-text dark:text-editorial-textDark">
-              Bốn dự án độc bản về bao bì, quảng cáo hiệu suất và nhân vật. Mỗi bản lưu tách bạch rõ phần AI hỗ trợ và phần mình trực tiếp vẽ tay, dàn trang.
+              Năm dự án độc bản về bao bì, quảng cáo hiệu suất và nhân vật. Mỗi bản lưu tách bạch rõ phần AI hỗ trợ và phần mình trực tiếp vẽ tay, dàn trang.
             </p>
           </Reveal>
 

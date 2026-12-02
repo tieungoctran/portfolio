@@ -42,7 +42,7 @@ export const ProjectDetail: React.FC = () => {
         { url: project.coverImage, caption: `${project.title} · Cover Plate` },
         ...project.galleryImages.map((g, i) => ({
           url: g.url,
-          caption: `FIG 0${i + 1} · ${g.caption}`,
+          caption: `FIG ${String(i + 1).padStart(2, '0')} · ${g.caption}`,
         })),
       ]
     : [];
@@ -89,7 +89,7 @@ export const ProjectDetail: React.FC = () => {
   const currentPlate = lightboxIndex !== null ? allPlates[lightboxIndex] : null;
 
   return (
-    <div className="pb-14 sm:pb-28">
+    <div className="pb-14 sm:pb-28 overflow-x-clip">
       {/* Editorial Proof Header */}
       <section className="bg-paper-beige dark:bg-editorial-surfaceDark border-b border-paper-line dark:border-editorial-borderDark">
         <div className={`${sectionShell} py-10 sm:py-16`}>
@@ -275,7 +275,7 @@ export const ProjectDetail: React.FC = () => {
                       <span className="inline-flex items-start gap-1.5">
                         <RegistrationMark className="w-3 h-3 mt-0.5 shrink-0 text-paper-muted" />
                         <span>
-                          FIG 0{index + 1} · {img.caption}
+                          FIG {String(index + 1).padStart(2, '0')} · {img.caption}
                         </span>
                       </span>
                       <Maximize2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-paper-muted group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors" />
