@@ -1,5 +1,29 @@
 export type ProjectCategory = 'Packaging & Print' | 'E-commerce & Ads' | 'Mascot & Character';
 
+export interface AnatomyCallout {
+  id: string;
+  side: 'left' | 'right';
+  topPct: number;
+  ax: number;
+  ay: number;
+  ex: number;
+  lx: number;
+  title: string;
+  spec: string;
+}
+
+export interface AnatomyModeConfig {
+  label: string;
+  imageUrl: string;
+  imageAlt: string;
+  callouts: AnatomyCallout[];
+}
+
+export interface AnatomyMotionConfig {
+  exploded: AnatomyModeConfig;
+  anatomy: AnatomyModeConfig;
+}
+
 export interface GalleryPlate {
   url: string;
   caption: string;
@@ -11,6 +35,7 @@ export interface GalleryPlate {
     afterLabel?: string;
     initialPosition?: number;
   };
+  anatomyMotion?: AnatomyMotionConfig;
 }
 
 export interface Project {
@@ -411,6 +436,166 @@ export const projectsData: Project[] = [
       'Bộ 3 SKU lon 330ml đồng nhất (Thanh Long Đỏ Chanh Dây, Xoài Xanh Muối Ớt, Dưa Hấu Bạc Hà)',
       'Bảng chế bản Nutrition Facts chuẩn FDA, mã vạch EAN-13 và hộp xách 6 lon D2C đồng bộ 15 kcal',
       'Hệ thống Key Visual chiến dịch cùng bộ khung Shopee Mall, TikTok Shop Mall và Social Ads 1:1 / 4:5 / 9:16',
+    ],
+    behanceUrl: 'https://www.behance.net/tieungoctran',
+    featured: true,
+  },
+  {
+    id: 'p6',
+    plateNo: '06',
+    slug: 'cu-meo-coldbrew',
+    title: 'CÚ MÈO · Cold Brew Packaging & D2C System',
+    shortTitle: 'CÚ MÈO',
+    tagline:
+      'Trọn bộ bao bì chai thủy tinh 500ml ủ lạnh 18 giờ, minh họa vẽ tay Wacom, trình diễn giải phẫu 16:9 và hệ kênh D2C & POD.',
+    category: 'Packaging & Print',
+    year: '2026',
+    client: 'Concept độc bản · CÚ MÈO Sài Gòn',
+    role: 'Packaging, Wacom Illustration & D2C Visual Designer',
+    scope: 'Chai Apothecary 500ml 3 vị · Giải phẫu Motion 16:9 · Shopee Mall, Email, Ads & POD',
+    tools: ['Wacom Tablet', 'Photoshop', 'Illustrator', 'Google Flow', '300 DPI / 45 LPI'],
+    coverImage: '/images/projects/cu-meo-coldbrew/cover.webp',
+    coverAspect: 'square',
+    galleryImages: [
+      {
+        url: '/images/projects/cu-meo-coldbrew/backlit-den-da.webp',
+        caption: 'Ảnh key visual Đen Đá 18H góc 0 độ chiếu sáng xuyên lưng làm nổi bật sắc cốt hổ phách và sáp niêm phong san hô.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/window-trio-40deg.webp',
+        caption: 'Bộ 3 chai thủy tinh apothecary 500ml bên cửa sổ nắng sớm Sài Gòn cùng sổ phác thảo chì san hô và thẻ cổ 1:3.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/sku-cam-sa.webp',
+        caption: 'SKU 01 Cam Sả Ủ Lạnh (18 kcal · 95 mg Caffeine): hiệu ứng khúc xạ ánh sáng qua ly đá phía trước nhãn.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/sku-cascara.webp',
+        caption: 'SKU 02 Cascara Bụp Giấm (22 kcal · 45 mg Caffeine): khoảnh khắc rót dòng cốt hồng ngọc hòa cùng tonic.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/exploded-view.webp',
+        caption: 'Sân khấu Giải phẫu & Motion sản phẩm 16:9: chuyển đổi tương tác giữa Exploded View 5 tầng và mặt cắt Product Anatomy.',
+        layout: 'wide',
+        anatomyMotion: {
+          exploded: {
+            label: 'Exploded View',
+            imageUrl: '/images/projects/cu-meo-coldbrew/exploded-view.webp',
+            imageAlt: 'Ảnh studio Exploded View bóc tách 5 lớp cấu kiện chai CÚ MÈO 500 ml',
+            callouts: [
+              { id: 'cap', side: 'left', topPct: 10, ax: 618, ay: 78, ex: 420, lx: 336, title: '01 · Nút Sáp Đỏ San Hô', spec: '#D34E36 Matte Seal · Chống Rò Rỉ' },
+              { id: 'tag', side: 'right', topPct: 24, ax: 738, ay: 226, ex: 845, lx: 944, title: '02 · Dây Bi Đồng & Thẻ Cổ 1:3', spec: 'Brass Chain · Thẻ Hướng Dẫn 30s' },
+              { id: 'label', side: 'left', topPct: 45, ax: 492, ay: 340, ex: 405, lx: 336, title: '03 · Nhãn Bế Tai Mèo 120gsm', spec: 'Cotton Mờ · Bền Ẩm Tủ Mát 2–6°C' },
+              { id: 'bottle', side: 'right', topPct: 56, ax: 722, ay: 415, ex: 830, lx: 944, title: '04 · Chai Apothecary 500 ml', spec: 'Thủy Tinh Dày Optical · Đọng Sương' },
+              { id: 'brew', side: 'left', topPct: 76, ax: 542, ay: 578, ex: 420, lx: 336, title: '05 · Cốt Ủ Lạnh 18H Cầu Đất', spec: 'Pha 1:3 Nước Lạnh · 0g Đường' },
+            ],
+          },
+          anatomy: {
+            label: 'Product Anatomy',
+            imageUrl: '/images/projects/cu-meo-coldbrew/product-anatomy.webp',
+            imageAlt: 'Ảnh mặt cắt kỹ thuật Product Anatomy chai CÚ MÈO 500 ml lọc mịn 18 giờ',
+            callouts: [
+              { id: 'wax', side: 'left', topPct: 12, ax: 604, ay: 108, ex: 430, lx: 336, title: '01 · Sáp Niêm Phong San Hô', spec: 'Burnt Coral Wax · Bảo Toàn Hương Khí' },
+              { id: 'cotton', side: 'left', topPct: 44, ax: 554, ay: 372, ex: 420, lx: 336, title: '02 · Nhãn Cotton 120gsm & Mực Wacom', spec: 'Cắt Bế Tai Mèo · Bền Ẩm 2–6°C' },
+              { id: 'neck', side: 'right', topPct: 13, ax: 682, ay: 108, ex: 825, lx: 944, title: '03 · Nắp Ren Kín & Vách Kính 3.5mm', spec: 'Ron Kín Khí Cold-Chain · Chặn Oxy Hóa' },
+              { id: 'core', side: 'right', topPct: 48, ax: 714, ay: 418, ex: 835, lx: 944, title: '04 · Lõi Cốt Ủ Lạnh 18H Lọc Mịn', spec: 'Thuần Cà Phê Hổ Phách · Không Cặn · 0g Đường' },
+              { id: 'punt', side: 'right', topPct: 79, ax: 726, ay: 628, ex: 835, lx: 944, title: '05 · Đáy Thủy Tinh Đúc Dày (Punt)', spec: 'Kính Dày Tán Sáng · Bền Vận Chuyển 2H' },
+            ],
+          },
+        },
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/box-sheet.webp',
+        caption: 'Hộp quà xách tay 3 chai (30 ly) bằng carton kraft mờ in 1 màu mực đen, đồng bộ khóa thông số mặt sau.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/shopee-storefront.webp',
+        caption: 'Giao diện gian hàng Shopee Mall CÚ MÈO Official cùng banner splash cả 3 chai không cắt nắp/đáy và thẻ SKU.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/email-campaign.webp',
+        caption: 'Chiến dịch Email Marketing đồng bộ giữa trình duyệt Desktop 600px và iOS Mail 320px với nút CTA rõ nét.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/kv-splash-4x5.webp',
+        caption: 'Key Visual Ad 4:5 dùng tia cà phê ủ lạnh hổ phách và nước mát thuần khiết, nhấn mạnh 18H và 0g đường tinh.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/fb-ads-sponsored.webp',
+        caption: 'Màn hình Facebook Ads định dạng Sponsored 4:5 tối ưu hook đọc 2 giây trên di động.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/ig-carousel-feed.webp',
+        caption: 'Màn hình Instagram Carousel 1:1 kèm thanh Stories đồng bộ công thức pha 1:3 với nước lạnh và đá viên.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/tiktok-shop-9x16.webp',
+        caption: 'Màn hình TikTok Shop 9:16 tuân thủ vùng an toàn cho neo giỏ hàng Combo 3 Chai và mô tả dưới.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/wacom-sketch-to-ink.webp',
+        caption: 'Quy trình vẽ tay trên bảng vẽ Wacom: từ 3 bản phác chì san hô #D34E36 tới nét mực đen hoàn chỉnh.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/back-of-pack.webp',
+        caption: 'Mặt sau nhãn chai dựng chuẩn 3x với bảng dinh dưỡng, mã vạch EAN-13, QR công thức 30 giây và ký hiệu GL 70.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/macro-craft.webp',
+        caption: 'Ảnh macro 100mm thớ giấy cotton 120gsm, ánh ép kim chữ CÚ MÈO, nút sáp san hô và giọt sương lạnh.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/prepress-spec.webp',
+        caption: 'Tờ Spec chế bản khóa cứng thông số cho cả 3 SKU (Cam Sả, Cascara, Đen Đá 18H) trước khi bình in.',
+        layout: 'wide',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/merch-tote-glass.webp',
+        caption: 'Bộ POD Merch Capsule gồm túi Tote canvas 14oz, ly thủy tinh chia vạch 1:3 và đế lót ly ép.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/merch-tee.webp',
+        caption: 'Áo thun Oversized 260gsm in lưng nét mực Wacom với thông điệp dành riêng cho dân chạy deadline.',
+        layout: 'pair',
+      },
+      {
+        url: '/images/projects/cu-meo-coldbrew/halftone-dtg-qc.webp',
+        caption: 'Tờ tách kênh in DTG 300 DPI ở 45 LPI và quy chuẩn đặt tên file ExtendScript (.jsx) giảm 99% lỗi xuất xưởng.',
+        layout: 'wide',
+      },
+    ],
+    story:
+      'Mình xây dựng trọn vẹn hệ sinh thái cho CÚ MÈO, thương hiệu cà phê ủ lạnh 18 giờ đóng chai thủy tinh 500ml dành cho người trẻ Sài Gòn làm việc khuya. Từ minh họa mực bút lông vẽ tay trên Wacom cho 3 vị đặc trưng (Cam Sả, Cascara Bụp Giấm, Đen Đá 18H), hộp kraft 30 ly, màn trình diễn Exploded View & Product Anatomy tương tác cho đến giao diện Shopee Mall, Email Campaign, Social Ads và bộ POD Merch tách tram 45 LPI.',
+    constraints: [
+      'Giữ trọn chất vẽ tay Wacom độc bản qua nét mèo tuxedo phán xét và khuôn nhãn bế tai mèo trên giấy cotton 120gsm.',
+      'Khóa đồng nhất bảng thông số chế bản 3x (18 / 22 / 10 kcal, 0g đường, tỷ lệ pha 1:3 với nước lạnh hoặc tonic) xuyên suốt chai, hộp và Spec Sheet.',
+      'Đảm bảo ảnh chiến dịch thuần tia cà phê ủ lạnh lọc mịn không sữa và đủ cả 3 chai nguyên vẹn trên banner Shopee Mall.',
+    ],
+    aiVsHuman: {
+      aiAssisted:
+        'Dùng Google Flow dựng bối cảnh studio giọt lạnh, ảnh tia nước splash thuần cà phê đen và 2 ảnh Exploded View / Product Anatomy làm nền trực quan.',
+      humanCraft:
+        'Phát triển concept CÚ MÈO Sài Gòn, vẽ tay Wacom toàn bộ linh vật 3 vị, dàn hệ chế bản 3x, lập trình sân khấu Giải phẫu & Motion 5 nhịp SVG tương tác, thiết kế 5 màn hình D2C thực tế và tách tram in DTG 45 LPI.',
+    },
+    highlights: [
+      'Bộ 3 chai apothecary 500ml + hộp quà 30 ly + bộ nhãn 3x khóa cứng thông số chế bản & QR',
+      'Sân khấu Exploded View 5 tầng & Product Anatomy tương tác với 5 nhịp vector SVG và thanh tua thời gian',
+      'Trọn bộ 5 màn hình D2C thực tế (Shopee Mall, Email Campaign, Meta Ads, IG, TikTok Shop) & POD Merch tách tram 45 LPI',
     ],
     behanceUrl: 'https://www.behance.net/tieungoctran',
     featured: true,

@@ -69,7 +69,7 @@ export const Projects: React.FC = () => {
               {keepCompounds('Tác phẩm & Case Study')}
             </h1>
             <p className="lg:col-span-5 text-[15px] leading-relaxed text-paper-text dark:text-editorial-textDark">
-              Năm dự án độc bản về bao bì, quảng cáo hiệu suất và nhân vật. Mỗi bản lưu tách bạch rõ phần AI hỗ trợ và phần mình trực tiếp vẽ tay, dàn trang.
+              Sáu dự án độc bản về bao bì, quảng cáo hiệu suất và nhân vật. Mỗi bản lưu tách bạch rõ phần AI hỗ trợ và phần mình trực tiếp vẽ tay, dàn trang.
             </p>
           </Reveal>
 

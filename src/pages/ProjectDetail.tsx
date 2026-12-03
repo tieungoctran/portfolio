@@ -7,6 +7,7 @@ import { CmykStrip, CropMarks, RegistrationMark } from '../components/print/Prin
 import { usePageMeta } from '../lib/page-meta';
 import { Reveal } from '../components/motion/Reveal';
 import { BeforeAfterSlider } from '../components/motion/BeforeAfterSlider';
+import { ProductAnatomyStage } from '../components/motion/ProductAnatomyStage';
 
 const keepCompounds = (text: string): React.ReactNode =>
   text.split(/(E-commerce|E-Commerce|2D\/3D|Print-on-Demand)/).map((part, i) =>
@@ -38,13 +39,19 @@ export const ProjectDetail: React.FC = () => {
     setLightboxIndex(null);
   }, [slug]);
 
-  const allPlates: Array<{ url: string; caption: string; beforeAfter?: GalleryPlate['beforeAfter'] }> = project
+  const allPlates: Array<{
+    url: string;
+    caption: string;
+    beforeAfter?: GalleryPlate['beforeAfter'];
+    anatomyMotion?: GalleryPlate['anatomyMotion'];
+  }> = project
     ? [
         { url: project.coverImage, caption: `${project.title} · Cover Plate` },
         ...project.galleryImages.map((g, i) => ({
           url: g.url,
           caption: `FIG ${String(i + 1).padStart(2, '0')} · ${g.caption}`,
           beforeAfter: g.beforeAfter,
+          anatomyMotion: g.anatomyMotion,
         })),
       ]
     : [];
@@ -59,7 +66,7 @@ export const ProjectDetail: React.FC = () => {
       const target = e.target as HTMLElement | null;
       if (e.key === 'Escape') {
         setLightboxIndex(null);
-      } else if (target?.closest('[role="slider"]')) {
+      } else if (target?.closest('[role="slider"]') || target?.closest('input[type="range"]')) {
         return;
       } else if (e.key === 'ArrowRight') {
         setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % allPlates.length));
@@ -261,7 +268,31 @@ export const ProjectDetail: React.FC = () => {
                 className={img.layout === 'wide' ? 'md:col-span-2' : ''}
               >
                 <figure className="relative m-2 sm:m-3">
-                  {img.beforeAfter ? (
+                  {img.anatomyMotion ? (
+                    <>
+                      <CropMarks offset={6} length={12} />
+                      <ProductAnatomyStage
+                        config={img.anatomyMotion}
+                        onOpenLightbox={() => setLightboxIndex(index + 1)}
+                      />
+                      <figcaption className="flex items-start justify-between gap-3 pt-2.5 text-xs text-paper-text dark:text-editorial-textDark">
+                        <span className="inline-flex items-start gap-1.5">
+                          <RegistrationMark className="w-3 h-3 mt-0.5 shrink-0 text-paper-muted" />
+                          <span>
+                            FIG {String(index + 1).padStart(2, '0')} · {img.caption}
+                          </span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setLightboxIndex(index + 1)}
+                          aria-label={`Phóng to hình ${index + 1}: ${img.caption}`}
+                          className="shrink-0 mt-0.5 text-paper-muted hover:text-brand-600 dark:hover:text-brand-300 transition-colors cursor-pointer"
+                        >
+                          <Maximize2 className="w-3.5 h-3.5" />
+                        </button>
+                      </figcaption>
+                    </>
+                  ) : img.beforeAfter ? (
                     <>
                       <CropMarks offset={6} length={12} />
                       <BeforeAfterSlider
@@ -467,7 +498,11 @@ export const ProjectDetail: React.FC = () => {
               </button>
             )}
 
-            {currentPlate.beforeAfter ? (
+            {currentPlate.anatomyMotion ? (
+              <div className="w-full max-w-[min(90vw,1040px)] max-h-[80vh] overflow-y-auto bg-paper dark:bg-editorial-dark p-3 sm:p-4 border border-paper-line dark:border-editorial-borderDark text-ink dark:text-paper">
+                <ProductAnatomyStage config={currentPlate.anatomyMotion} enableAutoPlay={false} />
+              </div>
+            ) : currentPlate.beforeAfter ? (
               <div className="w-full max-w-[min(86vw,calc(74vh*0.8))]">
                 <BeforeAfterSlider
                   beforeUrl={currentPlate.beforeAfter.beforeUrl}
