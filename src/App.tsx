@@ -1,30 +1,30 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Layout } from './components/layout/Layout';
-import { Home } from './pages/Home';
-import { Projects } from './pages/Projects';
-import { ProjectDetail } from './pages/ProjectDetail';
-import { About } from './pages/About';
-import { Blog } from './pages/Blog';
-import { Contact } from './pages/Contact';
-import { NotFound } from './pages/NotFound';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { CursorSpotlight } from './components/CursorSpotlight';
+import { WatercolorBackdrop } from './components/WatercolorBackdrop';
+import { ThemeProvider } from './contexts/ThemeContext';
+import { CaseStudyPage } from './pages/CaseStudyPage';
+import { GatewayPage } from './pages/GatewayPage';
+import { ReadPage } from './pages/ReadPage';
+import { StreetPage } from './pages/StreetPage';
 
-export const App: React.FC = () => {
+export function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="projects" element={<Projects />} />
-          <Route path="projects/:slug" element={<ProjectDetail />} />
-          <Route path="about" element={<About />} />
-          <Route path="blog" element={<Blog />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <ThemeProvider>
+      <WatercolorBackdrop />
+      <CursorSpotlight />
+      <div className="relative z-10">
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<GatewayPage />} />
+            <Route path="/read" element={<ReadPage />} />
+            <Route path="/street" element={<StreetPage />} />
+            <Route path="/work/:slug" element={<CaseStudyPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </div>
+    </ThemeProvider>
   );
-};
+}
 
 export default App;

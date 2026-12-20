@@ -1,30 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
   darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        // Coral scale anchored on the CV palette (resume/shared.css):
-        // 500 = coral for large type, rules, icons; 600 = coral for small text (AA);
-        // 300 = coral tint used as the accent on dark grounds.
-        brand: {
-          50: '#fdf3f0',
-          100: '#fbe4de',
-          200: '#f6c9bd',
-          300: '#f0b4a8',
-          400: '#e88a76',
-          500: '#d34e36',
-          600: '#b33d27',
-          700: '#922f1d',
-          800: '#6e2416',
-          900: '#4a180f',
-          950: '#2c0e08',
-        },
-        ink: '#121212',
         paper: {
           DEFAULT: '#fdfbf7',
           beige: '#f5f3ed',
@@ -32,35 +12,43 @@ export default {
           text: '#3a3a3a',
           muted: '#6b6b6b',
         },
-        // CMYK control-strip inks, used only for the print motif
+        ink: {
+          DEFAULT: '#121212',
+          soft: '#2b2520',
+        },
+        brand: {
+          300: '#f0b4a8',
+          500: '#d34e36',
+          600: '#b33d27',
+        },
         process: {
           cyan: '#3fa7cf',
           magenta: '#c8467f',
           yellow: '#e8c547',
         },
-        editorial: {
-          light: '#fdfbf7',
-          dark: '#121110',
-          surfaceDark: '#1a1817',
-          cardDark: '#211f1d',
-          borderDark: '#33302d',
-          textDark: '#a8a29b',
-        }
+        night: {
+          sky: '#17203a',
+          surface: '#1a1817',
+          card: '#211f1d',
+          border: '#383430',
+          lamp: '#f2c35a',
+          text: '#f3ede2',
+          muted: '#b5aea4',
+        },
       },
       fontFamily: {
-        // Body: Montserrat
-        sans: ['Montserrat', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
-        // Headings: Be Vietnam Pro
-        heading: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-        // Legacy alias: pages that still use font-serif for headings render in Be Vietnam Pro
-        serif: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-        // Quotes: Montserrat Italic (pair with the italic utility)
-        quote: ['Montserrat', 'system-ui', 'sans-serif'],
-        subtitle: ['"Be Vietnam Pro"', 'Montserrat', 'sans-serif'],
-        // Handwriting: Birthstone, short notes only
-        hand: ['Birthstone', 'cursive'],
+        heading: ['"Be Vietnam Pro"', 'sans-serif'],
+        sans: ['"Montserrat"', 'sans-serif'],
+        quote: ['"Montserrat"', 'sans-serif'],
+        hand: ['"Birthstone"', 'cursive'],
+      },
+      boxShadow: {
+        proof: '4px 4px 0 #121212',
+        'proof-lg': '6px 6px 0 #121212',
+        'proof-sm': '2px 2px 0 #121212',
+        'proof-night': '4px 4px 0 #f2c35a',
       },
     },
   },
   plugins: [],
-}
+};
