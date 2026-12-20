@@ -27,7 +27,7 @@ export const ThemeToggle: React.FC<{ compact?: boolean }> = ({ compact = false }
       type="button"
       onClick={toggleNight}
       aria-label={isNight ? 'Chuyển sang chế độ Ban Ngày' : 'Chuyển sang chế độ Ban Đêm (Deadline)'}
-      className="proof-btn inline-flex items-center gap-1.5 px-3 py-1.5 bg-paper dark:bg-night-card text-ink dark:text-night-text text-xs font-semibold cursor-pointer"
+      className="proof-btn inline-flex items-center justify-center gap-1.5 min-h-[38px] min-w-[38px] px-3 py-2 bg-paper dark:bg-night-card text-ink dark:text-night-text text-xs font-semibold cursor-pointer whitespace-nowrap"
     >
       {isNight ? (
         <>

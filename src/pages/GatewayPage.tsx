@@ -35,11 +35,11 @@ export const GatewayPage: React.FC = () => {
       <CropMarks className="z-20" />
 
       {/* Top Proof Slug Bar */}
-      <header className="relative z-20 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-6 flex items-center justify-between gap-4">
-        <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-paper/90 dark:bg-night-card/90 border border-[#4a3728]/30 dark:border-night-lamp/40 shadow-sm">
+      <header className="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-5 sm:pt-6 flex items-center justify-between gap-2.5 sm:gap-4">
+        <div className="inline-flex items-center gap-2 sm:gap-3 px-3 sm:px-3.5 py-1.5 rounded-full bg-paper/90 dark:bg-night-card/90 border border-[#4a3728]/30 dark:border-night-lamp/40 shadow-sm whitespace-nowrap">
           <CmykStrip />
-          <span className="font-heading text-xs sm:text-sm font-bold tracking-tight">
-            tieungoc.site · Proof Sheet 2026
+          <span className="font-heading text-xs sm:text-sm font-bold tracking-tight whitespace-nowrap">
+            tieungoc.site<span className="hidden sm:inline"> · Proof Sheet 2026</span>
           </span>
         </div>
         <ThemeToggle />
@@ -96,7 +96,7 @@ export const GatewayPage: React.FC = () => {
                     Chế độ Đọc Nhanh
                   </h2>
                   <p className="text-xs sm:text-sm text-paper-text dark:text-night-muted leading-relaxed">
-                    Giao diện Press Proof gọn gàng: nắm ngay kinh nghiệm, 9 dự án khung màu nước, 6 đồ nghề và bàn vẽ liên hệ trong 60 giây.
+                    Giao diện Press Proof gọn gàng: nắm ngay kinh nghiệm, kệ sách 9 dự án màu nước, 6 đồ nghề và bàn vẽ liên hệ trong 60 giây.
                   </p>
                 </div>
                 <div className="relative z-10 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-600 dark:text-night-lamp group-hover:translate-x-1 transition-transform">

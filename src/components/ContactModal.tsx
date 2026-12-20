@@ -123,7 +123,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
       role="dialog"
       aria-modal="true"
       aria-labelledby="contact-modal-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-[#0d111d]/72 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-3 py-6 sm:p-6 bg-[#0d111d]/72 backdrop-blur-md overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -156,7 +156,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
           type="button"
           onClick={onClose}
           aria-label="Đóng hộp thoại liên hệ"
-          className={`absolute -top-3 -right-3 z-40 w-9 h-9 rounded-full border inline-flex items-center justify-center shadow-lg cursor-pointer transition-transform hover:scale-105 ${
+          className={`absolute top-3 right-3 sm:-top-3 sm:-right-3 z-40 w-10 h-10 sm:w-9 sm:h-9 rounded-full border inline-flex items-center justify-center shadow-lg cursor-pointer transition-transform hover:scale-105 ${
             isNight
               ? 'bg-[#1d2236] border-[#f2c35a]/45 text-[#f5efe4] hover:text-[#f2c35a]'
               : 'bg-[#fffaf0] border-[#4a3728]/35 text-[#2b211b] hover:text-brand-600'
@@ -262,10 +262,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
             </div>
 
             {/* CV + Social Buttons */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <a
                 href={PROFILE.cvRequestUrl}
-                className={`proof-btn inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold ${
+                className={`proof-btn inline-flex items-center gap-1 px-3.5 py-2.5 text-xs font-bold whitespace-nowrap ${
                   isNight
                     ? 'bg-[#f5efe4] text-[#171c2c] hover:bg-[#f2c35a]'
                     : 'bg-brand-500 text-paper hover:bg-brand-600'
@@ -284,7 +284,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
                   rel="noreferrer"
                   aria-label={soc.label}
                   title={soc.label}
-                  className={`w-9 h-9 rounded-lg border inline-flex items-center justify-center text-xs font-extrabold transition-colors ${
+                  className={`w-9 h-9 shrink-0 rounded-lg border inline-flex items-center justify-center text-xs font-extrabold transition-colors ${
                     isNight
                       ? 'border-[#f5efe4]/20 bg-[#191f33]/70 text-[#f5efe4] hover:border-[#f2c35a] hover:text-[#f2c35a]'
                       : 'border-[#4a3728]/24 bg-[#fffaf0]/85 text-[#2b211b] hover:border-brand-500 hover:text-brand-600'
@@ -297,9 +297,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
           </div>
 
           {/* Right Column: Form Card + Waving Chibi Motion Mascot */}
-          <div className="md:col-span-7 relative pt-10 md:pt-0">
+          <div className="md:col-span-7 relative pt-24 md:pt-0">
             {/* Waving 3D Chibi Motion (`ChibiStandThreePortrait`) perched cleanly atop top-right corner */}
-            <div className="absolute -top-11 sm:-top-14 -right-1 sm:-right-4 z-30 flex items-start pointer-events-none select-none">
+            <div className="absolute top-1 md:-top-14 -right-1 sm:-right-4 z-30 flex items-start pointer-events-none select-none">
               {/* "Xin chào" Speech Bubble */}
               <div
                 className={`animate-speech-pop mr-[-16px] mt-3 px-2.5 py-1 rounded-full border text-[11px] font-bold shadow-md whitespace-nowrap ${

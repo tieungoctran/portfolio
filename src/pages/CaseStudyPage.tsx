@@ -47,7 +47,7 @@ export const CaseStudyPage: React.FC = () => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           <Link
             to={backTo}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold hover:text-brand-600 dark:hover:text-night-lamp"
+            className="inline-flex items-center gap-1.5 py-2 text-xs sm:text-sm font-extrabold hover:text-brand-600 dark:hover:text-night-lamp"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{backLabel}</span>
@@ -70,17 +70,17 @@ export const CaseStudyPage: React.FC = () => {
           aria-label="Mục lục case study"
           className="border-t border-paper-line dark:border-night-border bg-paper-beige/80 dark:bg-night-card/80"
         >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 h-10 flex items-center gap-5 overflow-x-auto text-xs font-bold whitespace-nowrap">
-            <a href="#overview" className="hover:text-brand-600 dark:hover:text-night-lamp">Tổng quan</a>
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 min-h-[42px] flex items-center gap-5 overflow-x-auto text-xs font-bold whitespace-nowrap">
+            <a href="#overview" className="py-2.5 hover:text-brand-600 dark:hover:text-night-lamp">Tổng quan</a>
             {hasInteractiveStage && (
-              <a href="#interactive" className="text-brand-600 dark:text-night-lamp underline underline-offset-4">
+              <a href="#interactive" className="py-2.5 text-brand-600 dark:text-night-lamp underline underline-offset-4">
                 Trải nghiệm tương tác
               </a>
             )}
-            <a href="#constraints" className="hover:text-brand-600 dark:hover:text-night-lamp">Bài toán & Ràng buộc</a>
-            <a href="#ai-human" className="hover:text-brand-600 dark:hover:text-night-lamp">AI vs Đôi tay</a>
-            <a href="#gallery" className="hover:text-brand-600 dark:hover:text-night-lamp">Thư viện ({project.gallery.length})</a>
-            <a href="#highlights" className="hover:text-brand-600 dark:hover:text-night-lamp">Kết quả</a>
+            <a href="#constraints" className="py-2.5 hover:text-brand-600 dark:hover:text-night-lamp">Bài toán & Ràng buộc</a>
+            <a href="#ai-human" className="py-2.5 hover:text-brand-600 dark:hover:text-night-lamp">AI vs Đôi tay</a>
+            <a href="#gallery" className="py-2.5 hover:text-brand-600 dark:hover:text-night-lamp">Thư viện ({project.gallery.length})</a>
+            <a href="#highlights" className="py-2.5 hover:text-brand-600 dark:hover:text-night-lamp">Kết quả</a>
           </div>
         </nav>
       </header>

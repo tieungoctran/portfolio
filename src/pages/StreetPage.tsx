@@ -308,7 +308,7 @@ export const StreetPage: React.FC = () => {
             style={{ transform: `translate3d(${mailboxScreenX - 68}px, 0, 0)` }}
             className="absolute bottom-[112px] left-0 w-[136px] flex flex-col items-center pointer-events-auto will-change-transform"
           >
-            <div className="proof-card bg-paper/95 dark:bg-night-card/95 px-3 py-1.5 text-center mb-2">
+            <div className="hidden sm:block proof-card bg-paper/95 dark:bg-night-card/95 px-3 py-1.5 text-center mb-2">
               <div className="text-[9px] font-bold uppercase text-brand-600 dark:text-night-lamp">
                 Vòng lặp phố in
               </div>
@@ -444,7 +444,7 @@ export const StreetPage: React.FC = () => {
         <div className="flex items-center gap-2 pointer-events-auto">
           <Link
             to="/read"
-            className="proof-btn px-3 py-1.5 bg-paper/95 dark:bg-night-card/95 text-xs font-bold inline-flex items-center gap-1.5"
+            className="proof-btn px-3 min-h-[38px] py-2 bg-paper/95 dark:bg-night-card/95 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
           >
             <BookOpen className="w-3.5 h-3.5 text-brand-500" />
             <span>Chế độ Đọc</span>
@@ -452,7 +452,7 @@ export const StreetPage: React.FC = () => {
           <Link
             to="/"
             aria-label="Về cổng vào"
-            className="proof-btn p-1.5 bg-paper/95 dark:bg-night-card/95"
+            className="proof-btn w-9 h-9 bg-paper/95 dark:bg-night-card/95 inline-flex items-center justify-center"
           >
             <Home className="w-4 h-4" />
           </Link>
@@ -470,7 +470,7 @@ export const StreetPage: React.FC = () => {
             type="button"
             onClick={() => nudgeWalk(-280)}
             aria-label="Đi sang trái"
-            className="proof-btn p-1.5 bg-paper/95 dark:bg-night-card/95 cursor-pointer"
+            className="proof-btn w-9 h-9 bg-paper/95 dark:bg-night-card/95 inline-flex items-center justify-center cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
@@ -478,7 +478,7 @@ export const StreetPage: React.FC = () => {
             type="button"
             onClick={() => nudgeWalk(280)}
             aria-label="Đi sang phải"
-            className="proof-btn p-1.5 bg-paper/95 dark:bg-night-card/95 cursor-pointer"
+            className="proof-btn w-9 h-9 bg-paper/95 dark:bg-night-card/95 inline-flex items-center justify-center cursor-pointer"
           >
             <ArrowRight className="w-4 h-4" />
           </button>
@@ -496,7 +496,7 @@ export const StreetPage: React.FC = () => {
                 key={shop.id}
                 type="button"
                 onClick={() => jumpToIndex(idx)}
-                className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-bold border transition-colors cursor-pointer ${
+                className={`shrink-0 px-3 py-2 rounded-full text-[11px] font-bold border transition-colors cursor-pointer ${
                   active
                     ? 'bg-brand-500 text-paper border-brand-600 shadow-sm'
                     : 'bg-paper-beige dark:bg-night-card text-ink dark:text-night-text border-[#4a3728]/20 dark:border-night-border hover:border-[#4a3728]/50'
@@ -512,7 +512,7 @@ export const StreetPage: React.FC = () => {
               jumpToIndex(SHOPS_DATA.length);
               setStudioOpen(true);
             }}
-            className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-bold border cursor-pointer ${
+            className={`shrink-0 px-3 py-2 rounded-full text-[11px] font-bold border cursor-pointer ${
               activeStopIndex === SHOPS_DATA.length
                 ? 'bg-brand-500 text-paper border-brand-600 shadow-sm'
                 : 'bg-paper-beige dark:bg-night-card text-ink dark:text-night-text border-[#4a3728]/20 dark:border-night-border'

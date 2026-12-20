@@ -501,7 +501,7 @@ export const HollowBookshelf: React.FC<HollowBookshelfProps> = ({ shops }) => {
               {/* Left Page: Minimalist 2-Page Cream Spread Preview */}
               <div className="lg:col-span-6">
                 <div
-                  className="relative rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 border border-[#4a3728]/25 bg-[#fdf8ee] text-[#2b2017]"
+                  className="relative rounded-xl overflow-hidden flex flex-row sm:grid sm:grid-cols-2 border border-[#4a3728]/25 bg-[#fdf8ee] text-[#2b2017]"
                   style={{
                     boxShadow: isNight
                       ? '0 22px 48px rgba(0,0,0,0.68)'
@@ -509,7 +509,7 @@ export const HollowBookshelf: React.FC<HollowBookshelfProps> = ({ shops }) => {
                   }}
                 >
                   {/* Watercolor Cover Page */}
-                  <div className="relative aspect-[2/3] sm:aspect-auto sm:min-h-[340px] bg-[#f4ece0] overflow-hidden">
+                  <div className="relative w-[122px] shrink-0 sm:w-auto min-h-[180px] sm:min-h-[340px] bg-[#f4ece0] overflow-hidden">
                     <img
                       src={getCoverSrc(activeShop)}
                       alt={activeShop.title}
@@ -525,7 +525,7 @@ export const HollowBookshelf: React.FC<HollowBookshelfProps> = ({ shops }) => {
                   </div>
 
                   {/* Facing Editorial Paper Page */}
-                  <div className="relative p-5 sm:p-6 flex flex-col justify-between bg-[#fdf8ee]">
+                  <div className="relative flex-1 min-w-0 p-3.5 sm:p-6 flex flex-col justify-between bg-[#fdf8ee]">
                     <div
                       aria-hidden="true"
                       className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-6"
@@ -534,14 +534,14 @@ export const HollowBookshelf: React.FC<HollowBookshelfProps> = ({ shops }) => {
                       }}
                     />
                     <div>
-                      <span className="text-[9px] uppercase tracking-[0.22em] text-[#7a5c44]">
+                      <span className="text-[8.5px] sm:text-[9px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#7a5c44]">
                         From the Press of · Tiểu Ngọc
                       </span>
-                      <h4 className="font-atelier text-xl font-medium leading-snug mt-2 text-[#2b2017]">
+                      <h4 className="font-atelier text-lg sm:text-xl font-medium leading-snug mt-1.5 sm:mt-2 text-[#2b2017]">
                         {activeShop.shortTitle}
                       </h4>
-                      <div className="w-8 h-[1.5px] bg-brand-500 my-3" />
-                      <p className="font-quote italic text-xs leading-relaxed text-[#4f3a2c]">
+                      <div className="w-8 h-[1.5px] bg-brand-500 my-2 sm:my-3" />
+                      <p className="font-quote italic text-[11px] sm:text-xs leading-relaxed text-[#4f3a2c] line-clamp-4 sm:line-clamp-none">
                         "{activeShop.tagline}"
                       </p>
                     </div>

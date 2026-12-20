@@ -63,11 +63,11 @@ export const ReadPage: React.FC = () => {
           </Link>
 
           <nav className="hidden md:flex items-center gap-5 text-xs font-bold uppercase tracking-wide">
-            <a href="#work" className="hover:text-brand-600 dark:hover:text-night-lamp">Dự án ({SHOPS_DATA.length})</a>
-            <a href="#about" className="hover:text-brand-600 dark:hover:text-night-lamp">Về mình</a>
-            <a href="#experience" className="hover:text-brand-600 dark:hover:text-night-lamp">Kinh nghiệm</a>
-            <a href="#notes" className="hover:text-brand-600 dark:hover:text-night-lamp">Góc viết</a>
-            <a href="#contact" className="hover:text-brand-600 dark:hover:text-night-lamp">Liên hệ</a>
+            <a href="#work" className="py-2 hover:text-brand-600 dark:hover:text-night-lamp">Dự án ({SHOPS_DATA.length})</a>
+            <a href="#about" className="py-2 hover:text-brand-600 dark:hover:text-night-lamp">Về mình</a>
+            <a href="#experience" className="py-2 hover:text-brand-600 dark:hover:text-night-lamp">Kinh nghiệm</a>
+            <a href="#notes" className="py-2 hover:text-brand-600 dark:hover:text-night-lamp">Góc viết</a>
+            <a href="#contact" className="py-2 hover:text-brand-600 dark:hover:text-night-lamp">Liên hệ</a>
           </nav>
 
           <div className="hidden md:flex items-center gap-2.5">
@@ -385,7 +385,7 @@ export const ReadPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openPillarModal(currentPillar)}
-                className="proof-btn px-4 py-1.5 bg-paper-beige dark:bg-night-surface text-xs font-bold cursor-pointer"
+                className="proof-btn px-4 py-2 min-h-[38px] bg-paper-beige dark:bg-night-surface text-xs font-bold cursor-pointer"
               >
                 Đọc chi tiết →
               </button>
