@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, DoorOpen, Home, Sparkles } from 'lucide-react';
+import { MathUtils } from 'three';
 import { CmykStrip, ThemeToggle } from '../components/PrintMarks';
 import { StreetWalkerThree } from '../components/StreetWalkerThree';
 import { StudioInteriorModal } from '../components/StudioInteriorModal';
@@ -53,27 +54,165 @@ export const StreetPage: React.FC = () => {
   const [rawScrollX, setRawScrollX] = useState<number>(initialX);
   const [facing, setFacing] = useState<'right' | 'left'>('right');
   const [isWalking, setIsWalking] = useState(false);
+  const [walkSpeed, setWalkSpeed] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [activeHoldDir, setActiveHoldDir] = useState<-1 | 0 | 1>(0);
   const [studioOpen, setStudioOpen] = useState(false);
 
-  const walkTimeoutRef = useRef<number>(0);
-  const dragStartRef = useRef<{ x: number; startScroll: number } | null>(null);
-  const touchStartRef = useRef<{ x: number; startScroll: number } | null>(null);
+  const reducedMotion = useMemo(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+    []
+  );
 
-  const nudgeWalk = useCallback((delta: number) => {
-    if (Math.abs(delta) < 0.5) return;
-    setFacing(delta >= 0 ? 'right' : 'left');
-    setIsWalking(true);
-    setRawScrollX((prev) => prev + delta);
-    if (walkTimeoutRef.current) window.clearTimeout(walkTimeoutRef.current);
-    walkTimeoutRef.current = window.setTimeout(() => setIsWalking(false), 240);
-  }, []);
+  const targetScrollXRef = useRef<number>(initialX);
+  const currentScrollXRef = useRef<number>(initialX);
+  const lastRenderedXRef = useRef<number>(initialX);
+  const holdDirRef = useRef<-1 | 0 | 1>(0);
+  const holdRampRef = useRef<number>(0);
+  const holdTimerRef = useRef<number>(0);
+  const facingRef = useRef<'right' | 'left'>('right');
+  const isWalkingRef = useRef<boolean>(false);
+  const walkSpeedRef = useRef<number>(0);
+  const studioOpenRef = useRef<boolean>(studioOpen);
+  const dragStartRef = useRef<{ x: number; startTarget: number; moved: boolean } | null>(null);
 
   useEffect(() => {
-    return () => {
-      if (walkTimeoutRef.current) window.clearTimeout(walkTimeoutRef.current);
-    };
+    studioOpenRef.current = studioOpen;
+    if (studioOpen) {
+      if (holdTimerRef.current) {
+        window.clearTimeout(holdTimerRef.current);
+        holdTimerRef.current = 0;
+      }
+      holdDirRef.current = 0;
+      setActiveHoldDir(0);
+    }
+  }, [studioOpen]);
+
+  // Keep refs synced when route query changes initialX
+  useEffect(() => {
+    targetScrollXRef.current = initialX;
+    currentScrollXRef.current = initialX;
+    lastRenderedXRef.current = initialX;
+    setRawScrollX(initialX);
+  }, [initialX]);
+
+  const setFacingSafe = useCallback((dir: 'right' | 'left') => {
+    if (facingRef.current !== dir) {
+      facingRef.current = dir;
+      setFacing(dir);
+    }
   }, []);
+
+  const startHold = useCallback(
+    (dir: -1 | 1) => {
+      if (studioOpenRef.current) return;
+      if (holdTimerRef.current) {
+        window.clearTimeout(holdTimerRef.current);
+        holdTimerRef.current = 0;
+      }
+      holdDirRef.current = dir;
+      setActiveHoldDir(dir);
+      setFacingSafe(dir > 0 ? 'right' : 'left');
+    },
+    [setFacingSafe]
+  );
+
+  const stopHold = useCallback(() => {
+    if (holdTimerRef.current) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = 0;
+    }
+    if (holdDirRef.current !== 0) {
+      holdDirRef.current = 0;
+      setActiveHoldDir(0);
+    }
+  }, []);
+
+  const nudgeWalk = useCallback(
+    (delta: number) => {
+      if (Math.abs(delta) < 0.5) return;
+      setFacingSafe(delta >= 0 ? 'right' : 'left');
+      targetScrollXRef.current += delta;
+    },
+    [setFacingSafe]
+  );
+
+  // Three.js MathUtils.damp smooth-scrolling loop (60fps, frame-rate independent)
+  useEffect(() => {
+    let rafId = 0;
+    let lastTs = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+
+      const holdDir = studioOpenRef.current ? 0 : holdDirRef.current;
+      if (holdDir !== 0) {
+        holdRampRef.current = reducedMotion ? 1 : MathUtils.damp(holdRampRef.current, 1, 6, dt);
+        targetScrollXRef.current += holdDir * (370 * holdRampRef.current) * dt;
+        setFacingSafe(holdDir > 0 ? 'right' : 'left');
+      } else {
+        holdRampRef.current = reducedMotion ? 0 : MathUtils.damp(holdRampRef.current, 0, 8, dt);
+      }
+
+      const prevCurrent = currentScrollXRef.current;
+      const target = targetScrollXRef.current;
+      let nextCurrent = reducedMotion
+        ? target
+        : MathUtils.damp(prevCurrent, target, 7.2, dt);
+
+      if (Math.abs(target - nextCurrent) < 0.08 && holdDir === 0) {
+        nextCurrent = target;
+      }
+      currentScrollXRef.current = nextCurrent;
+
+      const rawVel = Math.abs(nextCurrent - prevCurrent) / (dt * 320);
+      const clampedSpeed = holdDir !== 0 ? Math.min(1.6, Math.max(0.35, rawVel)) : Math.min(1.6, rawVel);
+      const walkingNow = holdDir !== 0 || clampedSpeed > 0.05;
+
+      if (Math.abs(nextCurrent - lastRenderedXRef.current) >= 0.08) {
+        lastRenderedXRef.current = nextCurrent;
+        setRawScrollX(nextCurrent);
+      }
+      if (walkingNow !== isWalkingRef.current) {
+        isWalkingRef.current = walkingNow;
+        setIsWalking(walkingNow);
+      }
+      const nextSpeed = walkingNow ? clampedSpeed : 0;
+      if (
+        Math.abs(nextSpeed - walkSpeedRef.current) > 0.04 ||
+        (nextSpeed === 0 && walkSpeedRef.current !== 0)
+      ) {
+        walkSpeedRef.current = nextSpeed;
+        setWalkSpeed(nextSpeed);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [reducedMotion, setFacingSafe]);
+
+  // Safety cleanup when window loses focus or touch ends outside stage
+  useEffect(() => {
+    const onRelease = () => {
+      stopHold();
+      dragStartRef.current = null;
+      setIsDragging(false);
+    };
+    window.addEventListener('blur', onRelease);
+    window.addEventListener('pointerup', onRelease);
+    window.addEventListener('pointercancel', onRelease);
+    return () => {
+      window.removeEventListener('blur', onRelease);
+      window.removeEventListener('pointerup', onRelease);
+      window.removeEventListener('pointercancel', onRelease);
+      if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
+    };
+  }, [stopHold]);
 
   // Mouse wheel -> seamless circular horizontal street stroll
   useEffect(() => {
@@ -82,7 +221,7 @@ export const StreetPage: React.FC = () => {
       const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       if (Math.abs(delta) > 0) {
         e.preventDefault();
-        nudgeWalk(delta * 0.9);
+        nudgeWalk(delta * 0.95);
       }
     };
     window.addEventListener('wheel', onWheel, { passive: false });
@@ -95,60 +234,66 @@ export const StreetPage: React.FC = () => {
       if (studioOpen) return;
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        nudgeWalk(120);
+        nudgeWalk(180);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        nudgeWalk(-120);
+        nudgeWalk(-180);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [nudgeWalk, studioOpen]);
 
-  // Pointer drag on street
+  // Unified pointer handler: mobile/touch press-and-hold (110ms) + smooth drag (> 14px)
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest('a,button')) return;
-    setIsDragging(true);
-    dragStartRef.current = { x: e.clientX, startScroll: rawScrollX };
+    if (studioOpen || (e.target as HTMLElement).closest('a,button')) return;
+    if (holdTimerRef.current) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = 0;
+    }
+    dragStartRef.current = { x: e.clientX, startTarget: targetScrollXRef.current, moved: false };
+
+    const holdDir: -1 | 1 = e.clientX >= viewportW / 2 ? 1 : -1;
+    const isTouchLike = e.pointerType !== 'mouse';
+    if (isTouchLike) {
+      holdTimerRef.current = window.setTimeout(() => {
+        holdTimerRef.current = 0;
+        if (dragStartRef.current && !dragStartRef.current.moved) {
+          startHold(holdDir);
+        }
+      }, 110);
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging || !dragStartRef.current) return;
-    const dx = dragStartRef.current.x - e.clientX;
-    setFacing(dx >= 0 ? 'right' : 'left');
-    setIsWalking(Math.abs(dx) > 3);
-    setRawScrollX(dragStartRef.current.startScroll + dx * 1.25);
+    const drag = dragStartRef.current;
+    if (!drag) return;
+    const rawDx = drag.x - e.clientX;
+    if (!drag.moved) {
+      if (Math.abs(rawDx) <= 14) return;
+      stopHold();
+      drag.moved = true;
+      drag.x = e.clientX;
+      drag.startTarget = targetScrollXRef.current;
+      setIsDragging(true);
+      return;
+    }
+    const dx = drag.x - e.clientX;
+    setFacingSafe(dx >= 0 ? 'right' : 'left');
+    targetScrollXRef.current = drag.startTarget + dx * 1.25;
   };
 
   const handlePointerUp = () => {
-    setIsDragging(false);
-    setIsWalking(false);
+    stopHold();
     dragStartRef.current = null;
-  };
-
-  // Touch swipe on mobile
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest('a,button')) return;
-    touchStartRef.current = { x: e.touches[0].clientX, startScroll: rawScrollX };
-  };
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!touchStartRef.current) return;
-    const dx = touchStartRef.current.x - e.touches[0].clientX;
-    setFacing(dx >= 0 ? 'right' : 'left');
-    setIsWalking(true);
-    setRawScrollX(touchStartRef.current.startScroll + dx * 1.15);
-  };
-  const handleTouchEnd = () => {
-    touchStartRef.current = null;
-    setIsWalking(false);
+    setIsDragging(false);
   };
 
   const jumpToIndex = (idx: number) => {
-    const delta = signedLoopDelta(idx * SHOP_STEP, rawScrollX, loopSpan);
-    setFacing(delta >= 0 ? 'right' : 'left');
-    setIsWalking(true);
-    setRawScrollX((prev) => prev + delta);
-    window.setTimeout(() => setIsWalking(false), 320);
+    stopHold();
+    const delta = signedLoopDelta(idx * SHOP_STEP, targetScrollXRef.current, loopSpan);
+    setFacingSafe(delta >= 0 ? 'right' : 'left');
+    targetScrollXRef.current += delta;
   };
 
   // Walker's horizontal anchor point on the screen
@@ -183,10 +328,7 @@ export const StreetPage: React.FC = () => {
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-      className={`relative h-[100dvh] w-full overflow-hidden select-none ${
+      className={`relative h-[100dvh] w-full overflow-hidden select-none touch-none ${
         isDragging ? 'cursor-grabbing' : 'cursor-grab'
       } ${isNight ? 'bg-night-sky text-night-text' : 'bg-[#dceef7] text-ink'}`}
     >
@@ -436,7 +578,12 @@ export const StreetPage: React.FC = () => {
             </span>
           </div>
         )}
-        <StreetWalkerThree isWalking={isWalking} facing={facing} isNight={isNight} />
+        <StreetWalkerThree
+          isWalking={isWalking}
+          facing={facing}
+          isNight={isNight}
+          walkSpeed={walkSpeed}
+        />
       </div>
 
       {/* Top HUD Bar */}
@@ -468,23 +615,129 @@ export const StreetPage: React.FC = () => {
         <div className="flex items-center gap-2 pointer-events-auto">
           <button
             type="button"
-            onClick={() => nudgeWalk(-280)}
-            aria-label="Đi sang trái"
-            className="proof-btn w-9 h-9 bg-paper/95 dark:bg-night-card/95 inline-flex items-center justify-center cursor-pointer"
+            onPointerDown={(e) => {
+              e.preventDefault();
+              nudgeWalk(-150);
+              startHold(-1);
+            }}
+            onPointerUp={stopHold}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') stopHold();
+            }}
+            onPointerCancel={stopHold}
+            onContextMenu={(e) => e.preventDefault()}
+            onClick={(e) => {
+              if (e.detail === 0) nudgeWalk(-260);
+            }}
+            aria-label="Đi hoặc nhấn giữ sang trái"
+            className={`proof-btn w-9 h-9 inline-flex items-center justify-center cursor-pointer touch-none select-none transition-colors ${
+              activeHoldDir === -1
+                ? 'bg-brand-500 text-paper border-brand-600 shadow-md scale-95'
+                : 'bg-paper/95 dark:bg-night-card/95'
+            }`}
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <button
             type="button"
-            onClick={() => nudgeWalk(280)}
-            aria-label="Đi sang phải"
-            className="proof-btn w-9 h-9 bg-paper/95 dark:bg-night-card/95 inline-flex items-center justify-center cursor-pointer"
+            onPointerDown={(e) => {
+              e.preventDefault();
+              nudgeWalk(150);
+              startHold(1);
+            }}
+            onPointerUp={stopHold}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') stopHold();
+            }}
+            onPointerCancel={stopHold}
+            onContextMenu={(e) => e.preventDefault()}
+            onClick={(e) => {
+              if (e.detail === 0) nudgeWalk(260);
+            }}
+            aria-label="Đi hoặc nhấn giữ sang phải"
+            className={`proof-btn w-9 h-9 inline-flex items-center justify-center cursor-pointer touch-none select-none transition-colors ${
+              activeHoldDir === 1
+                ? 'bg-brand-500 text-paper border-brand-600 shadow-md scale-95'
+                : 'bg-paper/95 dark:bg-night-card/95'
+            }`}
           >
             <ArrowRight className="w-4 h-4" />
           </button>
           <ThemeToggle compact />
         </div>
       </header>
+
+      {/* Mobile subtle hint pill right below header (does not block storefronts or Chibi) */}
+      <div className="sm:hidden fixed top-[58px] left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+        <div
+          className={`px-3 py-1 rounded-full text-[11px] font-bold border shadow-sm transition-opacity duration-200 whitespace-nowrap ${
+            activeHoldDir !== 0 ? 'opacity-0' : 'opacity-95'
+          } ${
+            isNight
+              ? 'bg-night-card/90 text-night-text border-night-lamp/40'
+              : 'bg-paper/90 text-ink border-[#4a3728]/30'
+          }`}
+        >
+          Nhấn giữ màn hình hoặc nút ← → để đi
+        </div>
+      </div>
+
+      {/* Mobile tactile flanking Press-and-Hold controls (clear of centered Chibi & Milk) */}
+      <div className="sm:hidden fixed bottom-[64px] left-2.5 right-2.5 z-30 flex items-center justify-between pointer-events-none">
+        <button
+          type="button"
+          onPointerDown={(e) => {
+            e.preventDefault();
+            nudgeWalk(-110);
+            startHold(-1);
+          }}
+          onPointerUp={stopHold}
+          onPointerLeave={(e) => {
+            if (e.pointerType === 'mouse') stopHold();
+          }}
+          onPointerCancel={stopHold}
+          onContextMenu={(e) => e.preventDefault()}
+          onClick={(e) => {
+            if (e.detail === 0) nudgeWalk(-240);
+          }}
+          aria-label="Nhấn giữ để đi sang trái"
+          className={`pointer-events-auto proof-btn min-h-[40px] px-3 rounded-full text-xs font-extrabold inline-flex items-center gap-1 touch-none select-none cursor-pointer transition-all shadow-md ${
+            activeHoldDir === -1
+              ? 'bg-brand-500 text-paper border-brand-600 scale-95'
+              : 'bg-paper/95 dark:bg-night-card/95 text-ink dark:text-night-text border-[#4a3728]/35 dark:border-night-lamp/45'
+          }`}
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Giữ</span>
+        </button>
+
+        <button
+          type="button"
+          onPointerDown={(e) => {
+            e.preventDefault();
+            nudgeWalk(110);
+            startHold(1);
+          }}
+          onPointerUp={stopHold}
+          onPointerLeave={(e) => {
+            if (e.pointerType === 'mouse') stopHold();
+          }}
+          onPointerCancel={stopHold}
+          onContextMenu={(e) => e.preventDefault()}
+          onClick={(e) => {
+            if (e.detail === 0) nudgeWalk(240);
+          }}
+          aria-label="Nhấn giữ để đi sang phải"
+          className={`pointer-events-auto proof-btn min-h-[40px] px-3 rounded-full text-xs font-extrabold inline-flex items-center gap-1 touch-none select-none cursor-pointer transition-all shadow-md ${
+            activeHoldDir === 1
+              ? 'bg-brand-500 text-paper border-brand-600 scale-95'
+              : 'bg-paper/95 dark:bg-night-card/95 text-ink dark:text-night-text border-[#4a3728]/35 dark:border-night-lamp/45'
+          }`}
+        >
+          <span>Giữ</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
 
       {/* Bottom Jump-to-Shop Rail & Loop Indicator */}
       <footer className="fixed bottom-0 left-0 right-0 z-30 bg-paper/95 dark:bg-night-surface/95 border-t border-[#4a3728]/25 dark:border-night-border px-3 py-2 flex items-center justify-between gap-3 backdrop-blur-sm">

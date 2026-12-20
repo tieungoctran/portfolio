@@ -11,6 +11,8 @@ export interface HollowBookshelfProps {
 // Slight organic variation in hardcover standing height & spine thickness like Hollow
 const BOOK_HEIGHTS = [272, 256, 282, 260, 276, 254, 284, 264, 270];
 const BOOK_SPINE_W = [48, 44, 52, 46, 50, 48, 52, 46, 48];
+const MOBILE_BOOK_HEIGHTS = [206, 194, 214, 198, 210, 192, 216, 200, 204];
+const MOBILE_SPINE_W = [32, 30, 34, 31, 33, 32, 34, 31, 32];
 
 const TEAR_SCRAPS = [
   { x: '48%', y: '18%', tx: '-54px', ty: '-48px', rot: '-85deg', w: 18, h: 12, delay: '0ms' },
@@ -24,6 +26,7 @@ const TEAR_SCRAPS = [
 export const HollowBookshelf: React.FC<HollowBookshelfProps> = ({ shops }) => {
   const { isNight } = useTheme();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [mobileExpandedIdx, setMobileExpandedIdx] = useState<number | null>(null);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [tearingShop, setTearingShop] = useState<ShopCaseStudy | null>(null);
   const [tearKey, setTearKey] = useState(0);
@@ -46,6 +49,7 @@ export const HollowBookshelf: React.FC<HollowBookshelfProps> = ({ shops }) => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
       setShowBagDrawer(false);
       setHoveredIdx(null);
+      setMobileExpandedIdx(null);
       setSelectedIdx(idx);
 
       if (reducedMotion) {
@@ -74,6 +78,7 @@ export const HollowBookshelf: React.FC<HollowBookshelfProps> = ({ shops }) => {
   const closeBook = useCallback(() => {
     if (timerRef.current) window.clearTimeout(timerRef.current);
     setTearingShop(null);
+    setMobileExpandedIdx(null);
     setSelectedIdx(null);
   }, []);
 
@@ -299,6 +304,17 @@ export const HollowBookshelf: React.FC<HollowBookshelfProps> = ({ shops }) => {
               N°{focusedShop.shopOrder} · {focusedShop.shortTitle} · {focusedShop.category}
             </p>
           )}
+          {!activeShop && (
+            <p
+              className={`md:hidden mt-1 text-[10.5px] font-medium ${
+                isNight ? 'text-[#f8efe4]/60' : 'text-[#6c4f38]/78'
+              }`}
+            >
+              {mobileExpandedIdx !== null
+                ? 'Chạm lần nữa vào bìa sách để xé mở nội dung'
+                : 'Chạm vào gáy sách để rút bìa ra xem'}
+            </p>
+          )}
         </div>
 
         {/* DESKTOP (md+): Standing 3D Watercolor Hardcover Books on Oak Wooden Shelf */}
@@ -414,37 +430,127 @@ export const HollowBookshelf: React.FC<HollowBookshelfProps> = ({ shops }) => {
               })}
             </div>
 
-            {/* MOBILE (< md): Clean 3x3 Watercolor Book Cover Grid */}
-            <div className="md:hidden px-4 pt-6 pb-2 grid grid-cols-3 gap-x-3 gap-y-5">
-              {shops.map((shop, idx) => (
-                <button
-                  key={shop.id}
-                  type="button"
-                  onClick={() => openBook(idx)}
-                  className="group flex flex-col items-center text-left cursor-pointer focus:outline-none"
-                >
-                  <div
-                    className="relative w-full aspect-[2/3] rounded-[4px] overflow-hidden border border-[#4a3728]/25 bg-[#fdf8ee] transition-transform duration-200 group-active:scale-95"
+            {/* MOBILE (< md): Standing 3D Watercolor Hardcover Spine Bookshelf matching Desktop */}
+            <div
+              className={`md:hidden flex items-end ${
+                mobileExpandedIdx === null ? 'justify-center' : 'justify-start'
+              } gap-1 px-3 pt-10 pb-0 overflow-x-auto no-scrollbar`}
+              style={{ perspective: '1200px' }}
+            >
+              {shops.map((shop, idx) => {
+                const isExpanded = mobileExpandedIdx === idx;
+                const h = MOBILE_BOOK_HEIGHTS[idx % MOBILE_BOOK_HEIGHTS.length];
+                const wSpine = MOBILE_SPINE_W[idx % MOBILE_SPINE_W.length];
+                const coverW = Math.round(h * 0.67);
+                const spineColor = shop.spineColor ?? '#5c4030';
+                const spineText = shop.spineText ?? '#f8efe4';
+
+                return (
+                  <button
+                    key={shop.id}
+                    type="button"
+                    data-mobile-spine={idx}
+                    onClick={(e) => {
+                      if (mobileExpandedIdx === idx) {
+                        openBook(idx);
+                      } else {
+                        setMobileExpandedIdx(idx);
+                        setHoveredIdx(idx);
+                        const btn = e.currentTarget;
+                        window.setTimeout(() => {
+                          btn.scrollIntoView({
+                            behavior: 'smooth',
+                            inline: 'center',
+                            block: 'nearest',
+                          });
+                        }, 180);
+                      }
+                    }}
+                    aria-label={
+                      isExpanded
+                        ? `Xé mở sách dự án ${shop.shortTitle}, N°${shop.shopOrder}`
+                        : `Rút bìa sách dự án ${shop.shortTitle}, N°${shop.shopOrder}`
+                    }
+                    className="group relative shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f2c35a] rounded-sm"
                     style={{
-                      boxShadow: isNight
-                        ? '0 8px 18px rgba(0,0,0,0.55), 3px 0 0 #e6dac2'
-                        : '0 6px 14px rgba(56,36,20,0.24), 3px 0 0 #efe5d1',
+                      width: `${isExpanded ? coverW : wSpine}px`,
+                      height: `${h}px`,
+                      transform: `translate3d(0, ${isExpanded ? -16 : 0}px, ${isExpanded ? 24 : 0}px)`,
+                      transition:
+                        'width 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+                      zIndex: isExpanded ? 30 : 10 + idx,
                     }}
                   >
-                    <img
-                      src={getCoverSrc(shop)}
-                      alt={shop.title}
-                      className="w-full h-full object-cover"
-                    />
-                    <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded-[3px] bg-ink/75 text-[#f8efe4] text-[9px] font-bold">
-                      {shop.shopOrder}
-                    </span>
-                  </div>
-                  <span className="mt-1.5 text-[10px] font-bold truncate w-full text-center">
-                    {shop.shortTitle}
-                  </span>
-                </button>
-              ))}
+                    {/* Standing Spine View (visible at rest) */}
+                    <div
+                      className="absolute inset-0 rounded-t-[3px] overflow-hidden flex flex-col items-center justify-between py-2.5 px-0.5 border border-black/20"
+                      style={{
+                        background: `linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.14) 22%, rgba(255,255,255,0) 55%, rgba(0,0,0,0.26) 100%), ${spineColor}`,
+                        opacity: isExpanded ? 0 : 1,
+                        transition: 'opacity 200ms ease',
+                        boxShadow: 'inset 0 2px 3px rgba(255,255,255,0.18), 0 6px 10px rgba(0,0,0,0.26)',
+                      }}
+                    >
+                      {/* Top raised gold foil band */}
+                      <div className="w-full space-y-0.5">
+                        <div className="h-[1.5px] w-full bg-[#e8cf97]/75" />
+                        <div
+                          className="text-[8px] font-atelier tracking-[0.08em] text-center opacity-90"
+                          style={{ color: spineText }}
+                        >
+                          {shop.shopOrder}
+                        </div>
+                      </div>
+
+                      {/* Vertical book title label on cream archival strip */}
+                      <div
+                        className="my-1.5 px-0.5 py-2 rounded-[2px] flex items-center justify-center shadow-inner"
+                        style={{
+                          backgroundColor: 'rgba(253, 248, 238, 0.9)',
+                          writingMode: 'vertical-rl',
+                          textOrientation: 'mixed',
+                          maxHeight: '116px',
+                        }}
+                      >
+                        <span className="font-atelier text-[9.5px] font-medium tracking-[0.04em] text-[#2b2017] whitespace-nowrap overflow-hidden text-ellipsis">
+                          {shop.shortTitle}
+                        </span>
+                      </div>
+
+                      {/* Bottom ornament band */}
+                      <div className="w-full space-y-0.5">
+                        <div className="w-1 h-1 mx-auto rotate-45 bg-[#e8cf97]/80" />
+                        <div className="h-[1.5px] w-full bg-[#e8cf97]/75" />
+                      </div>
+                    </div>
+
+                    {/* Pulled-Forward 2:3 Watercolor Storybook Front Cover (visible on first tap) */}
+                    <div
+                      className="absolute inset-0 rounded-[4px] overflow-hidden border border-[#4a3728]/30 bg-[#fdf8ee]"
+                      style={{
+                        opacity: isExpanded ? 1 : 0,
+                        transition: 'opacity 280ms ease 50ms',
+                        boxShadow: isNight
+                          ? '-4px 12px 24px rgba(0,0,0,0.68), 4px 0 0 #e9dec7, 6px 0 0 #c9bc9f'
+                          : '-4px 12px 20px rgba(56,36,20,0.34), 4px 0 0 #f1e8d6, 6px 0 0 #d5c6ac',
+                      }}
+                    >
+                      <img
+                        src={getCoverSrc(shop)}
+                        alt={shop.title}
+                        className="w-full h-full object-cover"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 left-0 w-2.5"
+                        style={{
+                          background: 'linear-gradient(90deg, rgba(0,0,0,0.22), rgba(255,255,255,0.16) 45%, transparent)',
+                        }}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Warm Painted Oak Wooden Shelf Plank (Hollow Foreground Anchor) */}

@@ -18,6 +18,8 @@ import { ChibiSitThreeStage } from '../components/ChibiSitThreeStage';
 import { ChibiStandThreePortrait } from '../components/ChibiStandThreePortrait';
 import { HollowBookshelf } from '../components/HollowBookshelf';
 import { ContactModal } from '../components/ContactModal';
+import { CollapsibleSidebar } from '../components/CollapsibleSidebar';
+import { ScrollReveal } from '../components/ScrollReveal';
 import { TwinklingStarsLayer } from '../components/TwinklingStarsLayer';
 import { useTheme } from '../contexts/ThemeContext';
 import {
@@ -94,6 +96,7 @@ export const ReadPage: React.FC = () => {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Mở menu điều hướng"
+              aria-expanded={mobileMenuOpen}
               className="proof-btn p-2 bg-paper dark:bg-night-card cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -101,33 +104,15 @@ export const ReadPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Collapsible Sidebar (#417) */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute right-4 top-16 w-60 bg-paper dark:bg-night-card proof-card p-4 space-y-2.5 z-50">
-            {[
-              { href: '#work', label: `Dự án (${SHOPS_DATA.length})` },
-              { href: '#about', label: 'Về Tiểu Ngọc' },
-              { href: '#experience', label: 'Kinh nghiệm Vani' },
-              { href: '#notes', label: 'Góc viết' },
-              { href: '#contact', label: 'Liên hệ' },
-            ].map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-1 text-sm font-bold border-b border-paper-line dark:border-night-border"
-              >
-                {item.label}
-              </a>
-            ))}
-            <div className="pt-2 flex flex-col gap-2">
-              <a href={PROFILE.cvRequestUrl} className="proof-btn px-3 py-2 text-center text-xs font-bold bg-paper-beige dark:bg-night-surface">
-                Nhận CV qua Email ↗
-              </a>
-              <Link to="/street" className="proof-btn px-3 py-2 text-center text-xs font-bold bg-brand-500 text-paper">
-                Dạo Phố Xưởng In →
-              </Link>
-            </div>
+          <div className="md:hidden fixed right-5 top-[72px] z-50">
+            <CollapsibleSidebar
+              isNight={isNight}
+              projectCount={SHOPS_DATA.length}
+              cvRequestUrl={PROFILE.cvRequestUrl}
+              onClose={() => setMobileMenuOpen(false)}
+            />
           </div>
         )}
       </header>
@@ -189,15 +174,19 @@ export const ReadPage: React.FC = () => {
 
             <div className="flex flex-wrap gap-3 pt-2">
               <a href="#work" className="proof-btn px-5 py-2.5 bg-brand-500 text-paper text-sm font-bold">
-                Xem {SHOPS_DATA.length} Case Studies
+                Xem Case Studies
               </a>
               <Link to="/street" className="proof-btn px-5 py-2.5 bg-paper dark:bg-night-card text-sm font-bold inline-flex items-center gap-2">
                 <Compass className="w-4 h-4 text-brand-500" />
                 <span>Dạo Phố Xưởng In</span>
               </Link>
-              <a href={PROFILE.cvRequestUrl} className="proof-btn px-5 py-2.5 bg-paper-beige dark:bg-night-card text-sm font-bold">
-                Nhận CV ↗
-              </a>
+              <button
+                type="button"
+                onClick={() => setContactOpen(true)}
+                className="proof-btn px-5 py-2.5 bg-paper-beige dark:bg-night-card text-sm font-bold cursor-pointer"
+              >
+                Nhận JD ↗
+              </button>
             </div>
           </div>
 
@@ -208,12 +197,15 @@ export const ReadPage: React.FC = () => {
       </section>
 
       {/* #work: Hollow Watercolor Bookshelf + Paper-Tear Motion */}
-      <HollowBookshelf shops={SHOPS_DATA} />
+      <ScrollReveal>
+        <HollowBookshelf shops={SHOPS_DATA} />
+      </ScrollReveal>
 
       {/* #about: Bio + 6 Watercolor Tools */}
       <section id="about" className="border-y border-[#4a3728]/20 dark:border-night-border bg-paper-beige/30 dark:bg-night-card/25 backdrop-blur-[1px]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <ScrollReveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 flex justify-center">
               <div className="proof-card bg-paper dark:bg-night-card p-6 max-w-sm w-full text-center relative">
                 <ChibiStandThreePortrait isNight={isNight} />
@@ -245,22 +237,27 @@ export const ReadPage: React.FC = () => {
               </div>
             </div>
           </div>
+          </ScrollReveal>
 
           <div>
-            <h3 className="font-heading text-xl font-extrabold mb-5">
-              6 Đồ Nghề Màu Nước Tại Xưởng
-            </h3>
+            <ScrollReveal>
+              <h3 className="font-heading text-xl font-extrabold mb-5">
+                6 Đồ Nghề Màu Nước Tại Xưởng
+              </h3>
+            </ScrollReveal>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-              {WATERCOLOR_TOOLS.map((tool) => (
-                <div key={tool.id} className="proof-card group bg-paper dark:bg-night-card p-3.5 text-center">
-                  <img
-                    src={tool.icon}
-                    alt={tool.name}
-                    className="w-[72px] h-[72px] mx-auto object-contain mb-3 drop-shadow-sm transition-transform duration-200 group-hover:scale-105"
-                  />
-                  <div className="font-heading text-xs font-extrabold">{tool.name}</div>
-                  <div className="text-[11px] text-paper-muted dark:text-night-muted mt-1 leading-snug">{tool.role}</div>
-                </div>
+              {WATERCOLOR_TOOLS.map((tool, idx) => (
+                <ScrollReveal key={tool.id} delayMs={idx * 55}>
+                  <div className="proof-card group bg-paper dark:bg-night-card p-3.5 text-center h-full">
+                    <img
+                      src={tool.icon}
+                      alt={tool.name}
+                      className="w-[72px] h-[72px] mx-auto object-contain mb-3 drop-shadow-sm transition-transform duration-200 group-hover:scale-105"
+                    />
+                    <div className="font-heading text-xs font-extrabold">{tool.name}</div>
+                    <div className="text-[11px] text-paper-muted dark:text-night-muted mt-1 leading-snug">{tool.role}</div>
+                  </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -269,17 +266,20 @@ export const ReadPage: React.FC = () => {
 
       {/* #experience: Vani Ecommerce Timeline */}
       <section id="experience" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8">
-        <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
-            Hành trình thực chiến
-          </span>
-          <h2 className="font-heading text-2xl sm:text-3xl font-extrabold mt-1">
-            Kinh Nghiệm & Học Vấn
-          </h2>
-        </div>
+        <ScrollReveal>
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
+              Hành trình thực chiến
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold mt-1">
+              Kinh Nghiệm & Học Vấn
+            </h2>
+          </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 proof-card bg-paper dark:bg-night-card p-6 space-y-4">
+          <ScrollReveal className="lg:col-span-8">
+            <div className="proof-card bg-paper dark:bg-night-card p-6 space-y-4 h-full">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 font-heading font-extrabold text-lg">
                 <Briefcase className="w-5 h-5 text-brand-500" />
@@ -301,8 +301,10 @@ export const ReadPage: React.FC = () => {
               ))}
             </ul>
           </div>
+          </ScrollReveal>
 
-          <div className="lg:col-span-4 proof-card bg-paper-beige dark:bg-night-card p-6 flex flex-col justify-between gap-4">
+          <ScrollReveal delayMs={100} className="lg:col-span-4">
+            <div className="proof-card bg-paper-beige dark:bg-night-card p-6 flex flex-col justify-between gap-4 h-full">
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 font-heading font-extrabold text-base">
                 <GraduationCap className="w-5 h-5 text-brand-500" />
@@ -322,11 +324,13 @@ export const ReadPage: React.FC = () => {
               </span>
             </div>
           </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* #pillars: Perched Chibi Sitting Squarely ON Top Card Border */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+        <ScrollReveal>
         <div className="flex flex-wrap items-end justify-between gap-4 mb-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
@@ -392,11 +396,13 @@ export const ReadPage: React.FC = () => {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </section>
 
       {/* #notes: 1/6 Notes Carousel */}
       <section id="notes" className="border-t border-[#4a3728]/20 dark:border-night-border bg-paper-beige/60 dark:bg-night-card/40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-6">
+          <ScrollReveal>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
@@ -452,11 +458,13 @@ export const ReadPage: React.FC = () => {
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* #contact: Interactive Wacom Desk with Light Airy Pills */}
       <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-6">
+        <ScrollReveal>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
@@ -522,6 +530,7 @@ export const ReadPage: React.FC = () => {
             </a>
           ))}
         </div>
+        </ScrollReveal>
       </section>
 
       {/* Sky Footer Inviting to Interactive Street */}
@@ -554,7 +563,8 @@ export const ReadPage: React.FC = () => {
           />
           <TwinklingStarsLayer isNight={isNight} density="sky" />
         </div>
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <ScrollReveal>
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
             <h2 className="font-heading text-xl sm:text-2xl font-extrabold">
               Muốn đi dạo trực tiếp qua từng cửa tiệm dự án?
@@ -581,6 +591,7 @@ export const ReadPage: React.FC = () => {
             </Link>
           </div>
         </div>
+        </ScrollReveal>
       </footer>
 
       {/* Accessible Native Dialog for Craft Pillar Details */}

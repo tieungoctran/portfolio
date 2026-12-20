@@ -7,6 +7,7 @@ import { LixiCollectionStage } from '../components/LixiCollectionStage';
 import { CmykStrip, ThemeToggle } from '../components/PrintMarks';
 import { ProductAnatomyStage } from '../components/ProductAnatomyStage';
 import { QuonFlavorStage } from '../components/QuonFlavorStage';
+import { ScrollReveal } from '../components/ScrollReveal';
 import { SHOPS_DATA } from '../data/shops';
 
 export const CaseStudyPage: React.FC = () => {
@@ -166,6 +167,7 @@ export const CaseStudyPage: React.FC = () => {
 
         {/* Interactive VIP Module Section */}
         {hasInteractiveStage && (
+          <ScrollReveal>
           <section id="interactive" className="space-y-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
@@ -221,9 +223,11 @@ export const CaseStudyPage: React.FC = () => {
               />
             )}
           </section>
+          </ScrollReveal>
         )}
 
         {/* Constraints */}
+        <ScrollReveal>
         <section id="constraints" className="space-y-4">
           <h2 className="font-heading text-2xl font-extrabold">Bài Toán & Ràng Buộc Kỹ Thuật</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -237,8 +241,10 @@ export const CaseStudyPage: React.FC = () => {
             ))}
           </div>
         </section>
+        </ScrollReveal>
 
         {/* AI vs Human Craft Split */}
+        <ScrollReveal>
         <section id="ai-human" className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="proof-card bg-paper-beige dark:bg-night-card p-5 space-y-2">
             <div className="inline-flex items-center gap-2 font-heading font-extrabold text-sm text-paper-muted dark:text-night-lamp">
@@ -255,20 +261,23 @@ export const CaseStudyPage: React.FC = () => {
             <p className="text-sm leading-relaxed">{project.aiVsHuman.humanCraft}</p>
           </div>
         </section>
+        </ScrollReveal>
 
         {/* Editorial Gallery */}
         <section id="gallery" className="space-y-5">
-          <h2 className="font-heading text-2xl font-extrabold">
-            Thư Viện Bản In & Thực Chiến ({project.gallery.length} khung)
-          </h2>
+          <ScrollReveal>
+            <h2 className="font-heading text-2xl font-extrabold">
+              Thư Viện Bản In & Thực Chiến ({project.gallery.length} khung)
+            </h2>
+          </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {project.gallery.map((plate, idx) => (
-              <div
+              <ScrollReveal
                 key={plate.url}
-                className={`proof-card bg-paper dark:bg-night-card overflow-hidden ${
-                  plate.layout === 'wide' ? 'md:col-span-2' : ''
-                }`}
+                delayMs={(idx % 3) * 70}
+                className={plate.layout === 'wide' ? 'md:col-span-2' : ''}
               >
+              <div className="proof-card bg-paper dark:bg-night-card overflow-hidden h-full">
                 <button
                   type="button"
                   onClick={() => {
@@ -292,11 +301,13 @@ export const CaseStudyPage: React.FC = () => {
                   {plate.caption}
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </section>
 
         {/* Highlights */}
+        <ScrollReveal>
         <section id="highlights" className="proof-card bg-paper-beige dark:bg-night-card p-6 space-y-3">
           <h2 className="font-heading text-xl font-extrabold">Kết Quả & Điểm Nhấn Bàn Giao</h2>
           <ul className="space-y-2 text-sm">
@@ -308,8 +319,10 @@ export const CaseStudyPage: React.FC = () => {
             ))}
           </ul>
         </section>
+        </ScrollReveal>
 
         {/* Bottom Prev / Next Case Study Loop */}
+        <ScrollReveal>
         <nav className="pt-6 border-t border-[#4a3728]/20 dark:border-night-border flex flex-wrap items-center justify-between gap-4">
           <Link
             to={`/work/${prevProject.slug}${fromStreet ? '?from=street' : ''}`}
@@ -326,6 +339,7 @@ export const CaseStudyPage: React.FC = () => {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </nav>
+        </ScrollReveal>
       </main>
 
       <LightboxModal

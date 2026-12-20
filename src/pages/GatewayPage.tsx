@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Compass, Sparkles } from 'lucide-react';
 import { CmykStrip, CropMarks, ThemeToggle } from '../components/PrintMarks';
 import { ChibiMilkThreeStage } from '../components/ChibiMilkThreeStage';
+import { ScrollReveal } from '../components/ScrollReveal';
 import { TwinklingStarsLayer } from '../components/TwinklingStarsLayer';
 import { useTheme } from '../contexts/ThemeContext';
 import { PROFILE } from '../data/profile';
@@ -50,8 +51,8 @@ export const GatewayPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left: Welcome & 2 Mode Cards */}
           <div className="lg:col-span-7 space-y-6 animate-fade-up">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-500 text-paper border border-[#4a3728]/30 shadow-sm text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500 text-paper border border-[#4a3728]/30 shadow-sm text-[11px] sm:text-xs font-bold uppercase tracking-wider leading-snug">
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>{PROFILE.role} · {SHOPS_DATA.length} Case Studies</span>
             </div>
 
@@ -75,7 +76,7 @@ export const GatewayPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               <Link
                 to="/read"
-                className="group relative px-7 py-6 sm:px-8 sm:py-7 flex flex-col justify-between gap-4 cursor-pointer bg-transparent border-0 shadow-none transition-transform duration-300 hover:-translate-y-1.5 min-h-[228px]"
+                className="group relative px-11 py-11 sm:px-10 sm:py-11 flex flex-col justify-between gap-3.5 cursor-pointer bg-transparent border-0 shadow-none transition-transform duration-300 hover:-translate-y-1.5 min-h-[268px] sm:min-h-[278px]"
               >
                 <img
                   src={isNight ? '/art/gateway-card-night.webp' : '/art/gateway-card-day.webp'}
@@ -84,11 +85,11 @@ export const GatewayPage: React.FC = () => {
                   className="pointer-events-none absolute inset-0 w-full h-full object-fill select-none"
                 />
                 <div className="relative z-10 space-y-2">
-                  <div className="inline-flex items-center justify-between w-full">
-                    <span className="p-2 rounded-xl bg-paper-beige/90 dark:bg-night-surface/90 border border-[#4a3728]/25 dark:border-night-lamp/35">
+                  <div className="inline-flex items-center justify-between gap-2 w-full pr-1">
+                    <span className="shrink-0 p-2 rounded-xl bg-paper-beige/90 dark:bg-night-surface/90 border border-[#4a3728]/25 dark:border-night-lamp/35">
                       <BookOpen className="w-5 h-5 text-brand-500" />
                     </span>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-night-lamp">
+                    <span className="text-[10px] font-bold uppercase tracking-wide text-brand-600 dark:text-night-lamp text-right leading-tight">
                       Xem trọn hồ sơ · 60s
                     </span>
                   </div>
@@ -101,13 +102,13 @@ export const GatewayPage: React.FC = () => {
                 </div>
                 <div className="relative z-10 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-600 dark:text-night-lamp group-hover:translate-x-1 transition-transform">
                   <span>Mở bản đọc nhanh</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </div>
               </Link>
 
               <Link
                 to="/street"
-                className="group relative px-7 py-6 sm:px-8 sm:py-7 flex flex-col justify-between gap-4 cursor-pointer bg-transparent border-0 shadow-none text-paper transition-transform duration-300 hover:-translate-y-1.5 min-h-[228px]"
+                className="group relative px-11 py-11 sm:px-10 sm:py-11 flex flex-col justify-between gap-3.5 cursor-pointer bg-transparent border-0 shadow-none text-paper transition-transform duration-300 hover:-translate-y-1.5 min-h-[268px] sm:min-h-[278px]"
               >
                 <img
                   src="/art/gateway-card-coral.webp"
@@ -116,11 +117,11 @@ export const GatewayPage: React.FC = () => {
                   className="pointer-events-none absolute inset-0 w-full h-full object-fill select-none"
                 />
                 <div className="relative z-10 space-y-2">
-                  <div className="inline-flex items-center justify-between w-full">
-                    <span className="p-2 rounded-xl bg-paper/95 text-ink border border-[#4a3728]/25">
+                  <div className="inline-flex items-center justify-between gap-2 w-full pr-1">
+                    <span className="shrink-0 p-2 rounded-xl bg-paper/95 text-ink border border-[#4a3728]/25">
                       <Compass className="w-5 h-5 text-brand-500" />
                     </span>
-                    <span className="text-[11px] font-bold uppercase tracking-wider bg-ink/80 text-paper px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold uppercase tracking-wide bg-ink/80 text-paper px-2 py-0.5 rounded-full text-right leading-tight whitespace-nowrap">
                       Interactive Motion
                     </span>
                   </div>
@@ -133,16 +134,16 @@ export const GatewayPage: React.FC = () => {
                 </div>
                 <div className="relative z-10 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider group-hover:translate-x-1 transition-transform">
                   <span>Bắt đầu dạo phố</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </div>
               </Link>
             </div>
           </div>
 
           {/* Right: Interactive Three.js 3D Orbiting Chibi + Milk Scene */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center relative pt-2 lg:pt-0">
+          <ScrollReveal delayMs={120} className="lg:col-span-5 flex flex-col items-center justify-center relative pt-2 lg:pt-0">
             <ChibiMilkThreeStage isNight={isNight} />
-          </div>
+          </ScrollReveal>
         </div>
       </main>
 

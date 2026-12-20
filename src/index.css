@@ -322,8 +322,47 @@ html.dark .proof-btn:active {
 .animate-speech-pop {
   animation: chibiSpeechPop 2.4s ease-in-out infinite;
 }
+@keyframes stickerPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.62) rotate(-4deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.07) rotate(2deg);
+  }
+  80% {
+    transform: scale(0.97) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-sticker-pop {
+  animation: stickerPopIn 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 .animate-heart-float {
   animation: heartFloat 2.6s ease-in-out infinite;
+}
+
+/* Smooth watercolor scroll-reveal ("lướt tới đâu hiện rõ dần tới đó") */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  filter: blur(4px);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    filter 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -344,12 +383,19 @@ html.dark .proof-btn:active {
   .animate-hollow-spread,
   .animate-chibi-wave,
   .animate-speech-pop,
+  .animate-sticker-pop,
   .animate-heart-float {
     animation: none !important;
   }
   .proof-card,
   .proof-btn,
   .desk-pill {
+    transition: none !important;
+  }
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
     transition: none !important;
   }
 }

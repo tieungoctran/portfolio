@@ -5,6 +5,7 @@ export interface StreetWalkerThreeProps {
   isWalking: boolean;
   facing: 'right' | 'left';
   isNight: boolean;
+  walkSpeed?: number;
 }
 
 const CHIBI_WALK_PATHS = [0, 1, 2, 3, 4].map((i) => `/art/frames/chibi-walk-${i}.webp`);
@@ -39,9 +40,10 @@ export const StreetWalkerThree: React.FC<StreetWalkerThreeProps> = ({
   isWalking,
   facing,
   isNight,
+  walkSpeed = 1,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const stateRef = useRef({ isWalking, facing, isNight });
+  const stateRef = useRef({ isWalking, facing, isNight, walkSpeed });
   const [webglFailed, setWebglFailed] = useState(false);
 
   const reducedMotion =
@@ -49,8 +51,8 @@ export const StreetWalkerThree: React.FC<StreetWalkerThreeProps> = ({
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   useEffect(() => {
-    stateRef.current = { isWalking, facing, isNight };
-  }, [isWalking, facing, isNight]);
+    stateRef.current = { isWalking, facing, isNight, walkSpeed };
+  }, [isWalking, facing, isNight, walkSpeed]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -175,43 +177,67 @@ export const StreetWalkerThree: React.FC<StreetWalkerThreeProps> = ({
     let idleSeqIdx = 0;
     let currentMilkX = 0.72;
     let currentChibiX = -0.22;
+    let currentSpeed = 0;
+    let bouncePhase = 0;
+    let lastChibiMap: THREE.Texture = chibiStandTex[0];
+    let lastMilkMap: THREE.Texture = milkIdleTex;
 
     const animate = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
       lastTs = now;
       const t = now * 0.001;
-      const { isWalking: walking, facing: dir } = stateRef.current;
+      const { isWalking: walking, facing: dir, walkSpeed: rawSpeed } = stateRef.current;
       const sign = dir === 'right' ? 1 : -1;
+      const targetSpeed = walking ? Math.min(1.6, Math.max(0.2, rawSpeed)) : 0;
+      currentSpeed = THREE.MathUtils.damp(currentSpeed, targetSpeed, 9, dt);
 
       if (walking) {
-        walkAcc += dt * 9.5;
+        const cadenceScale = Math.min(1.4, currentSpeed);
+        const chibiFps = 7.2 + cadenceScale * 4.2;
+        const milkFps = 9.5 + cadenceScale * 5.2;
+
+        walkAcc += dt * chibiFps;
         if (walkAcc >= 1) {
           const steps = Math.floor(walkAcc);
           walkAcc -= steps;
           chibiWalkIdx = (chibiWalkIdx + steps) % chibiWalkTex.length;
         }
-        milkAcc += dt * 12.5;
+        milkAcc += dt * milkFps;
         if (milkAcc >= 1) {
           const steps = Math.floor(milkAcc);
           milkAcc -= steps;
           milkWalkIdx = (milkWalkIdx + steps) % milkWalkTex.length;
         }
 
-        chibiMat.map = chibiWalkTex[chibiWalkIdx];
-        chibiMat.needsUpdate = true;
-        milkMat.map = milkWalkTex[milkWalkIdx];
-        milkMat.needsUpdate = true;
+        const nextChibiMap = chibiWalkTex[chibiWalkIdx];
+        if (nextChibiMap !== lastChibiMap) {
+          chibiMat.map = nextChibiMap;
+          chibiMat.needsUpdate = true;
+          lastChibiMap = nextChibiMap;
+        }
+        const nextMilkMap = milkWalkTex[milkWalkIdx];
+        if (nextMilkMap !== lastMilkMap) {
+          milkMat.map = nextMilkMap;
+          milkMat.needsUpdate = true;
+          lastMilkMap = nextMilkMap;
+        }
 
         chibiMesh.scale.set(sign, 1, 1);
         milkMesh.scale.set(sign, 1, 1);
 
-        // Chibi leads, Bé Milk trots right behind/beside her
+        // Chibi leads, Bé Milk trots right behind/beside her (frame-rate independent damping)
         const targetChibiX = dir === 'right' ? 0.16 : -0.16;
         const targetMilkX = dir === 'right' ? -0.78 : 0.78;
-        currentChibiX += (targetChibiX - currentChibiX) * 0.15;
-        currentMilkX += (targetMilkX - currentMilkX) * 0.15;
+        currentChibiX = THREE.MathUtils.damp(currentChibiX, targetChibiX, 8, dt);
+        currentMilkX = THREE.MathUtils.damp(currentMilkX, targetMilkX, 8, dt);
 
-        const stepBounce = Math.abs(Math.sin(t * 11)) * 0.045;
+        bouncePhase += dt * (8.2 + cadenceScale * 4.6);
+        const bounceStrength = Math.min(1, currentSpeed);
+        const stepBounce = Math.abs(Math.sin(bouncePhase)) * 0.045 * bounceStrength;
+        const targetLean = -sign * bounceStrength * 0.045;
+        chibiMesh.rotation.z = THREE.MathUtils.damp(chibiMesh.rotation.z, targetLean, 10, dt);
+        milkMesh.rotation.z = THREE.MathUtils.damp(milkMesh.rotation.z, -sign * bounceStrength * 0.025, 10, dt);
+
         chibiMesh.position.set(currentChibiX, groundY + chibiH / 2 + stepBounce, 0);
         milkMesh.position.set(currentMilkX, groundY + milkH / 2 + stepBounce * 0.75, 0.25);
       } else {
@@ -221,16 +247,25 @@ export const StreetWalkerThree: React.FC<StreetWalkerThreeProps> = ({
           idleAcc -= steps;
           idleSeqIdx = (idleSeqIdx + steps) % IDLE_WAVE_SEQ.length;
         }
-        chibiMat.map = chibiStandTex[IDLE_WAVE_SEQ[idleSeqIdx]];
-        chibiMat.needsUpdate = true;
-        milkMat.map = milkIdleTex;
-        milkMat.needsUpdate = true;
+        const nextChibiMap = chibiStandTex[IDLE_WAVE_SEQ[idleSeqIdx]];
+        if (nextChibiMap !== lastChibiMap) {
+          chibiMat.map = nextChibiMap;
+          chibiMat.needsUpdate = true;
+          lastChibiMap = nextChibiMap;
+        }
+        if (milkIdleTex !== lastMilkMap) {
+          milkMat.map = milkIdleTex;
+          milkMat.needsUpdate = true;
+          lastMilkMap = milkIdleTex;
+        }
 
         chibiMesh.scale.set(1, 1, 1);
         milkMesh.scale.set(1, 1, 1);
 
-        currentChibiX += (-0.22 - currentChibiX) * 0.12;
-        currentMilkX += (0.72 - currentMilkX) * 0.12;
+        currentChibiX = THREE.MathUtils.damp(currentChibiX, -0.22, 7, dt);
+        currentMilkX = THREE.MathUtils.damp(currentMilkX, 0.72, 7, dt);
+        chibiMesh.rotation.z = THREE.MathUtils.damp(chibiMesh.rotation.z, 0, 10, dt);
+        milkMesh.rotation.z = THREE.MathUtils.damp(milkMesh.rotation.z, 0, 10, dt);
 
         const breathe = Math.sin(t * 2.2) * 0.02;
         chibiMesh.position.set(currentChibiX, groundY + chibiH / 2 + breathe, 0);

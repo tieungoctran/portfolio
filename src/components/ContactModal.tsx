@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail, Send, X } from 'lucide-react';
 import { CmykStrip } from './PrintMarks';
 import { ChibiStandThreePortrait } from './ChibiStandThreePortrait';
+import { WatercolorFireworks } from './WatercolorFireworks';
 import { useTheme } from '../contexts/ThemeContext';
 import { PROFILE } from '../data/profile';
 
@@ -47,7 +48,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
   const [status, setStatus] = useState<'idle' | 'invalid' | 'sent' | 'fallback'>('idle');
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setStatus('idle');
+      return;
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -297,8 +301,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
           </div>
 
           {/* Right Column: Form Card + Waving Chibi Motion Mascot */}
-          <div className="md:col-span-7 relative pt-24 md:pt-0">
+          <div className={`md:col-span-7 relative ${status === 'sent' ? 'pt-0' : 'pt-24 md:pt-0'}`}>
             {/* Waving 3D Chibi Motion (`ChibiStandThreePortrait`) perched cleanly atop top-right corner */}
+            {status !== 'sent' && (
             <div className="absolute top-1 md:-top-14 -right-1 sm:-right-4 z-30 flex items-start pointer-events-none select-none">
               {/* "Xin chào" Speech Bubble */}
               <div
@@ -334,6 +339,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
                 />
               </div>
             </div>
+            )}
 
             <form
               onSubmit={handleSubmit}
@@ -353,6 +359,50 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
                 <span className="flex-1 bg-[#f0dc8c]" />
               </div>
 
+              {status === 'sent' ? (
+                <div className="relative min-h-[340px] flex flex-col items-center justify-center text-center p-6 sm:p-8 overflow-hidden">
+                  <WatercolorFireworks isNight={isNight} className="z-0" />
+                  <img
+                    src="/art/sticker-hoan-thanh.webp"
+                    alt="Hoàn thành - đã gửi lời nhắn cho Tiểu Ngọc"
+                    className="relative z-10 w-44 sm:w-52 h-auto object-contain animate-sticker-pop drop-shadow-[0_10px_18px_rgba(43,33,27,0.22)] select-none"
+                  />
+                  <h3 className="relative z-10 font-heading text-xl sm:text-2xl font-extrabold mt-3">
+                    Đã gửi lời nhắn thành công!
+                  </h3>
+                  <p
+                    className={`relative z-10 text-xs sm:text-sm max-w-sm mt-1.5 leading-relaxed ${
+                      isNight ? 'text-[#f5efe4]/80' : 'text-[#5c4636]'
+                    }`}
+                  >
+                    Cảm ơn bạn đã ghé bàn vẽ của Ngọc. Mình sẽ phản hồi qua email trong 24 giờ nhé.
+                  </p>
+                  <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 mt-5">
+                    <button
+                      type="button"
+                      onClick={() => setStatus('idle')}
+                      className={`proof-btn px-4 py-2 text-xs font-extrabold cursor-pointer ${
+                        isNight
+                          ? 'bg-[#f5efe4] text-[#171c2c] hover:bg-[#f2c35a]'
+                          : 'bg-brand-500 text-paper hover:bg-brand-600'
+                      }`}
+                    >
+                      Gửi lời nhắn khác
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className={`px-4 py-2 rounded-xl border text-xs font-bold cursor-pointer transition-colors ${
+                        isNight
+                          ? 'border-[#f5efe4]/24 hover:border-[#f2c35a]/60 hover:text-[#f2c35a]'
+                          : 'border-[#4a3728]/25 hover:border-brand-500 hover:text-brand-600'
+                      }`}
+                    >
+                      Đóng
+                    </button>
+                  </div>
+                </div>
+              ) : (
               <div className="p-5 sm:p-7 space-y-4">
                 <div className="pr-24 sm:pr-28">
                   <div className="flex items-center gap-2">
@@ -363,18 +413,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
                   </h3>
                   <p
                     className={`inline-flex items-center gap-1.5 text-[11px] mt-1 ${
-                      status === 'sent'
-                        ? 'text-emerald-500 font-semibold'
-                        : status === 'invalid'
-                        ? 'text-brand-500 font-semibold'
-                        : 'opacity-70'
+                      status === 'invalid' ? 'text-brand-500 font-semibold' : 'opacity-70'
                     }`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-current inline-block" />
                     <span>
-                      {status === 'sent'
-                        ? 'Đã gửi tới hộp thư của Tiểu Ngọc! Mình sẽ trả lời trong 24 giờ.'
-                        : status === 'fallback'
+                      {status === 'fallback'
                         ? 'Đang mở ứng dụng email để gửi lời nhắn...'
                         : status === 'invalid'
                         ? 'Vui lòng nhập đầy đủ Tên, Email hợp lệ và Lời nhắn.'
@@ -453,6 +497,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
                   </a>
                 </div>
               </div>
+              )}
             </form>
           </div>
         </div>
