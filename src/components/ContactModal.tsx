@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail, Send, X } from 'lucide-react';
 import { CmykStrip } from './PrintMarks';
 import { ChibiStandThreePortrait } from './ChibiStandThreePortrait';
 import { WatercolorFireworks } from './WatercolorFireworks';
+import { TurnstileField, TURNSTILE_SITE_KEY } from './TurnstileField';
 import { useTheme } from '../contexts/ThemeContext';
 import { PROFILE } from '../data/profile';
 
@@ -45,11 +46,19 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'invalid' | 'sent' | 'fallback'>('idle');
+  const [status, setStatus] = useState<'idle' | 'invalid' | 'error' | 'sent' | 'fallback'>('idle');
+  const [errorDetail, setErrorDetail] = useState('');
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaFailed, setCaptchaFailed] = useState(false);
+  const [captchaRound, setCaptchaRound] = useState(0);
+  const celebrationRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!open) {
       setStatus('idle');
+      setErrorDetail('');
+      setCaptchaToken('');
+      setCaptchaFailed(false);
       return;
     }
     const onKey = (e: KeyboardEvent) => {
@@ -89,27 +98,75 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
     const cleanEmail = email.trim();
     const cleanMessage = message.trim();
     if (!cleanName || !cleanMessage || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      setErrorDetail('');
       setStatus('invalid');
+      return;
+    }
+
+    if (TURNSTILE_SITE_KEY && !captchaToken) {
+      setStatus('error');
+      setErrorDetail(
+        captchaFailed
+          ? 'Không tải được xác minh chống spam. Bạn bấm "hoặc email trực tiếp" bên dưới nhé.'
+          : 'Đang xác minh chống spam, bạn chờ 1-2 giây rồi bấm gửi lại nhé.'
+      );
       return;
     }
 
     setSending(true);
     setStatus('idle');
+    setErrorDetail('');
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: cleanName, email: cleanEmail, message: cleanMessage, website: '' }),
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          message: cleanMessage,
+          website: '',
+          token: captchaToken,
+        }),
       });
+      setCaptchaToken('');
+      setCaptchaFailed(false);
+      setCaptchaRound((n) => n + 1);
+
       if (res.ok) {
         setStatus('sent');
         setName('');
         setEmail('');
         setMessage('');
         setSending(false);
+        window.setTimeout(() => {
+          celebrationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+        return;
+      }
+
+      if (res.status !== 404) {
+        let code = '';
+        try {
+          const data = (await res.json()) as { error?: string };
+          code = data.error ?? '';
+        } catch {
+          code = '';
+        }
+        setStatus('error');
+        if (code === 'captcha' || res.status === 403) {
+          setErrorDetail('Xác minh chống spam chưa hợp lệ hoặc đã hết hạn. Bạn thử bấm gửi lại nhé.');
+        } else if (code === 'invalid' || res.status === 400) {
+          setErrorDetail('Vui lòng nhập đầy đủ Tên, Email hợp lệ và Lời nhắn.');
+        } else {
+          setErrorDetail('Chưa gửi được lời nhắn lúc này. Bạn thử lại hoặc bấm "hoặc email trực tiếp" nhé.');
+        }
+        setSending(false);
         return;
       }
     } catch {
+      setCaptchaToken('');
+      setCaptchaFailed(false);
+      setCaptchaRound((n) => n + 1);
       // Fallback below when /api/contact is unavailable (e.g. local Vite dev)
     }
 
@@ -360,7 +417,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
               </div>
 
               {status === 'sent' ? (
-                <div className="relative min-h-[340px] flex flex-col items-center justify-center text-center p-6 sm:p-8 overflow-hidden">
+                <div
+                  ref={celebrationRef}
+                  className="relative min-h-[340px] flex flex-col items-center justify-center text-center p-6 sm:p-8 overflow-hidden"
+                >
                   <WatercolorFireworks isNight={isNight} className="z-0" />
                   <img
                     src="/art/sticker-hoan-thanh.webp"
@@ -413,15 +473,19 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
                   </h3>
                   <p
                     className={`inline-flex items-center gap-1.5 text-[11px] mt-1 ${
-                      status === 'invalid' ? 'text-brand-500 font-semibold' : 'opacity-70'
+                      status === 'invalid' || status === 'error'
+                        ? 'text-brand-500 font-semibold'
+                        : 'opacity-70'
                     }`}
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-current inline-block" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-current inline-block shrink-0" />
                     <span>
                       {status === 'fallback'
                         ? 'Đang mở ứng dụng email để gửi lời nhắn...'
                         : status === 'invalid'
                         ? 'Vui lòng nhập đầy đủ Tên, Email hợp lệ và Lời nhắn.'
+                        : status === 'error'
+                        ? errorDetail || 'Chưa gửi được lời nhắn. Bạn thử lại nhé.'
                         : sending
                         ? 'Đang gửi lời nhắn...'
                         : 'Đang chờ tin của bạn'}
@@ -474,6 +538,20 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
                     }`}
                   />
                 </label>
+
+                {TURNSTILE_SITE_KEY && (
+                  <TurnstileField
+                    key={captchaRound}
+                    onToken={(t) => {
+                      setCaptchaToken(t);
+                      if (t && status === 'error') {
+                        setStatus('idle');
+                        setErrorDetail('');
+                      }
+                    }}
+                    onError={() => setCaptchaFailed(true)}
+                  />
+                )}
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <button
