@@ -1,6 +1,7 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useCallback, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowRight, BookOpen, Compass, Sparkles } from 'lucide-react';
+import { ChibiLoadingOverlay } from '../components/ChibiLoadingOverlay';
 import { CmykStrip, CropMarks, ThemeToggle } from '../components/PrintMarks';
 import { ChibiMilkThreeStage } from '../components/ChibiMilkThreeStage';
 import { ScrollReveal } from '../components/ScrollReveal';
@@ -11,6 +12,18 @@ import { SHOPS_DATA } from '../data/shops';
 
 export const GatewayPage: React.FC = () => {
   const { isNight } = useTheme();
+  const navigate = useNavigate();
+  const [loadingTarget, setLoadingTarget] = useState<{ path: string; label: string } | null>(null);
+
+  const handleOpenMode = useCallback((path: string, label: string) => {
+    setLoadingTarget({ path, label });
+  }, []);
+
+  const handleLoadingComplete = useCallback(() => {
+    if (loadingTarget) {
+      navigate(loadingTarget.path);
+    }
+  }, [loadingTarget, navigate]);
 
   return (
     <div className="relative min-h-[100dvh] w-full overflow-x-hidden flex flex-col justify-between bg-transparent text-ink dark:text-night-text">
@@ -74,9 +87,10 @@ export const GatewayPage: React.FC = () => {
 
             {/* Dual-Mode Watercolor Storybook Picker Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <Link
-                to="/read"
-                className="group relative px-11 py-11 sm:px-10 sm:py-11 flex flex-col justify-between gap-3.5 cursor-pointer bg-transparent border-0 shadow-none transition-transform duration-300 hover:-translate-y-1.5 min-h-[268px] sm:min-h-[278px]"
+              <button
+                type="button"
+                onClick={() => handleOpenMode('/read', 'Đang mở bản đọc nhanh…')}
+                className="group relative text-left px-11 py-11 sm:px-10 sm:py-11 flex flex-col justify-between gap-3.5 cursor-pointer bg-transparent border-0 shadow-none transition-transform duration-300 hover:-translate-y-1.5 min-h-[268px] sm:min-h-[278px]"
               >
                 <img
                   src={isNight ? '/art/gateway-card-night.webp' : '/art/gateway-card-day.webp'}
@@ -97,18 +111,19 @@ export const GatewayPage: React.FC = () => {
                     Chế độ Đọc Nhanh
                   </h2>
                   <p className="text-xs sm:text-sm text-paper-text dark:text-night-muted leading-relaxed">
-                    Giao diện Press Proof gọn gàng: nắm ngay kinh nghiệm, kệ sách 9 dự án màu nước, 6 đồ nghề và bàn vẽ liên hệ trong 60 giây.
+                    Giao diện Press Proof gọn gàng: nắm ngay kinh nghiệm, kệ sách {SHOPS_DATA.length} dự án màu nước, 6 đồ nghề và bàn vẽ liên hệ trong 60 giây.
                   </p>
                 </div>
                 <div className="relative z-10 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-600 dark:text-night-lamp group-hover:translate-x-1 transition-transform">
                   <span>Mở bản đọc nhanh</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </div>
-              </Link>
+              </button>
 
-              <Link
-                to="/street"
-                className="group relative px-11 py-11 sm:px-10 sm:py-11 flex flex-col justify-between gap-3.5 cursor-pointer bg-transparent border-0 shadow-none text-paper transition-transform duration-300 hover:-translate-y-1.5 min-h-[268px] sm:min-h-[278px]"
+              <button
+                type="button"
+                onClick={() => handleOpenMode('/street', 'Đang mở cổng Phố Xưởng In…')}
+                className="group relative text-left px-11 py-11 sm:px-10 sm:py-11 flex flex-col justify-between gap-3.5 cursor-pointer bg-transparent border-0 shadow-none text-paper transition-transform duration-300 hover:-translate-y-1.5 min-h-[268px] sm:min-h-[278px]"
               >
                 <img
                   src="/art/gateway-card-coral.webp"
@@ -129,14 +144,14 @@ export const GatewayPage: React.FC = () => {
                     Dạo Phố Xưởng In
                   </h2>
                   <p className="text-xs sm:text-sm text-paper/95 leading-relaxed">
-                    Bước đi cùng Chibi Tiểu Ngọc & bé mèo Milk qua 9 cửa tiệm màu nước tương tác và Xưởng Wacom vòng lặp bất tận.
+                    Bước đi cùng Chibi Tiểu Ngọc & bé mèo Milk qua {SHOPS_DATA.length} cửa tiệm màu nước tương tác và Xưởng Wacom vòng lặp bất tận.
                   </p>
                 </div>
                 <div className="relative z-10 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider group-hover:translate-x-1 transition-transform">
                   <span>Bắt đầu dạo phố</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </div>
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -152,6 +167,12 @@ export const GatewayPage: React.FC = () => {
         <span>{PROFILE.location} · 4+ năm tại Vani Ecommerce</span>
         <span>Hỗ trợ chế độ Ban Ngày / Đêm Deadline & Mobile 375px+</span>
       </footer>
+
+      <ChibiLoadingOverlay
+        open={Boolean(loadingTarget)}
+        label={loadingTarget?.label ?? 'Đang tải…'}
+        onComplete={handleLoadingComplete}
+      />
     </div>
   );
 };

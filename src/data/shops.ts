@@ -1,4 +1,7 @@
-export type ShopCategory = 'Packaging & Print' | 'E-commerce & Ads' | 'Mascot & Seasonal';
+import type { AutomationSuiteConfig } from '../components/AutomationSuiteStage';
+import type { PodShowcaseConfig } from '../components/PodShowcaseStage';
+
+export type ShopCategory = 'Packaging & Print' | 'E-commerce & Ads' | 'Mascot & Seasonal' | 'Automation & Script' | 'POD Design';
 
 export interface AnatomyCallout {
   id: string;
@@ -83,7 +86,7 @@ export interface ShopCaseStudy {
   story: string;
   constraints: string[];
   aiVsHuman: {
-    aiAssisted: string;
+    aiAssisted?: string;
     humanCraft: string;
   };
   highlights: string[];
@@ -97,13 +100,704 @@ export interface ShopCaseStudy {
   anatomyMotion?: AnatomyMotionConfig;
   quonFlavors?: QuonFlavorSku[];
   lixiShowcase?: LixiShowcaseConfig;
+  automationSuite?: AutomationSuiteConfig;
+  podShowcase?: PodShowcaseConfig;
   gallery: GalleryPlate[];
 }
 
 export const SHOPS_DATA: ShopCaseStudy[] = [
   {
-    id: 's1',
+    id: 's11',
     shopOrder: '01',
+    slug: 'pod-design-system',
+    shopName: 'Xưởng POD · Apparel · 3D AOP · Multi-Niche',
+    shopBadge: '10.000+ Files · Multi-Vendor · <0.4% Defect',
+    shopArt: '/art/shop-11-pod.webp',
+    shopAccent: '#a87446',
+    title: 'POD Design · Multi-Product & Cross-Functional System',
+    shortTitle: 'POD Design',
+    tagline:
+      'Hệ thống thiết kế Print-on-Demand đa dòng sản phẩm (T-Shirt, 3D AOP, Ugly Sweater, Custom Shoes, Tumbler, Mug, Poster, Wooden Plaque) cho đa niche US/EU — phối hợp cùng Seller, CS và nhiều Vendor xưởng in để giữ đơn và hạn chế refund.',
+    category: 'POD Design',
+    year: '2026',
+    client: 'Vani Ecommerce · Multi-Channel POD',
+    role: 'Senior POD Graphic Designer',
+    scope: 'T-Shirt · 3D AOP · Ugly Sweater · Shoes · Tumbler / Mug · Poster · Wooden Plaque',
+    tools: ['Photoshop', 'Illustrator', 'Wacom Tablet', 'CMYK/RGB 300 DPI', 'Multi-Vendor Prep'],
+    coverImage: '/projects/pod-design/ayrton-senna-1987-f1-a251014001-ugly-sweater-3.webp',
+    shelfThumb: '/projects/thumbs/thumb-11.webp',
+    bookCover: '/projects/books/book-11.webp',
+    spineColor: '#a87446',
+    spineText: '#fff8ec',
+    story:
+      'Hơn 4 năm làm POD tại Vani Ecommerce không chỉ dừng ở việc vẽ đẹp mà là vận hành cả hệ sinh thái sản phẩm đa dạng: T-Shirt 2 mặt, Wash Tee Anime, 3D AOP & Ugly Sweater, Custom Shoes đồng bộ hàng loạt theo branding, Tumbler, Mug, Poster, Wooden Plaque cắt laser... etc. Mỗi thiết kế được cân đối giữa thẩm mỹ, insight bán hàng từ Seller, tốc độ hỗ trợ giữ đơn từ team CS và chuẩn kỹ thuật linh hoạt của từng Vendor xưởng in.',
+    constraints: [
+      'Làm việc linh hoạt với nhiều Vendor khác nhau: mỗi xưởng (áo 2D, 3D AOP, giày custom, ly/cốc, gỗ laser) đều có kích thước rập, vùng bleed và profile màu riêng.',
+      'Phối hợp sát với Seller để chuyển hóa đúng nhu cầu & thị hiếu khách hàng US/EU trên từng niche (Anime, Racing, Sport, Music, Family & Holiday).',
+      'Đồng hành cùng team CS xử lý nhanh các yêu cầu chỉnh sửa/cá nhân hóa và kiểm soát lỗi in (< 0.4%) giúp giữ được nhiều đơn hàng và hạn chế refund.',
+    ],
+    aiVsHuman: {
+      humanCraft:
+        'Chỉ đạo thẩm mỹ, nắm chắc quy chuẩn in ấn 300 DPI cho đa chất liệu (vải, da PU, gốm/inox, gỗ laser), trực tiếp phối hợp Seller – CS – Vendor và đồng bộ hàng loạt mẫu theo branding.',
+    },
+    highlights: [
+      'Đồng bộ hàng loạt mẫu sản phẩm theo branding thống nhất, giữ trọn cảm xúc và nhận diện trên toàn bộ gian hàng',
+      'Đa dạng 8+ dòng sản phẩm (T-Shirt, 3D AOP, Ugly Sweater, Shoes, Tumbler, Mug, Poster, Wooden Plaque) với 10.000+ file thiết kế qua 4+ năm',
+      'Phối hợp chặt chẽ cùng team Seller & CS giúp giữ đơn, hạn chế refund (< 0.4% lỗi in), làm việc linh hoạt với nhiều Vendor khác nhau',
+    ],
+    podShowcase: {
+      metrics: [
+        { value: '10.000+', label: 'Files', note: 'Artwork & mockup đa dòng POD' },
+        { value: '8+ Lines', label: 'Sản phẩm', note: 'Tee, 3D AOP, Shoes, Mug, Poster…' },
+        { value: '< 0.4%', label: 'Lỗi in ấn', note: 'Chuẩn rập đa Vendor, hạn chế refund' },
+        { value: '4+ YRS', label: 'Thực chiến', note: 'Phối hợp Seller · CS · Vendor' },
+      ],
+      platforms: ['ETSY', 'AMAZON', 'SHOPIFY', 'WOO', 'TIKTOK', 'SHOPBASE', '…'],
+      productLines: [
+        'T-Shirt / Wash Tee',
+        '3D AOP & Ugly Sweater',
+        'Custom Shoes',
+        'Tumbler & Mug',
+        'Poster & Canvas',
+        'Wooden Plaque',
+        'Ornament',
+        'Blanket',
+        'Calendar',
+        'Car Interior Accessories',
+        '…',
+      ],
+      niches: [
+        'Anime',
+        'Racing / F1',
+        'Sport',
+        'Music',
+        'Family & Gift',
+        'Holiday / Seasonal',
+        'Profession',
+        'Hobbies',
+        'Car Culture',
+        'Aesthetic',
+        'Fandom',
+        'Faith',
+        'Inspirational',
+        'Identity',
+        'Location',
+        'Occasion',
+        'Humor',
+        'Typography',
+      ],
+      collaborations: [
+        {
+          id: 'seller',
+          title: 'Kết hợp Seller',
+          badge: 'Bán hàng',
+          desc: 'Chuyển hóa insight thị trường US/EU thành sản phẩm không chỉ đẹp mắt mà đúng nhu cầu mua thực tế của khách từng niche.',
+        },
+        {
+          id: 'cs',
+          title: 'Phối hợp Team CS',
+          badge: 'Giữ đơn',
+          desc: 'Xử lý nhanh các ca cá nhân hóa tên/ảnh và hỗ trợ kỹ thuật kịp thời để giữ được nhiều đơn hàng, hạn chế tối đa refund.',
+        },
+        {
+          id: 'vendor',
+          title: 'Linh hoạt đa Vendor',
+          badge: 'Sản xuất',
+          desc: 'Thích ứng trơn tru với nhiều xưởng in khác nhau về rập AOP, kích thước 300 DPI, hệ màu RGB/CMYK và vùng bleed an toàn.',
+        },
+      ],
+      stores: [
+        { name: 'KOZMOZCYBER', url: 'https://kozmozcyber.store/' },
+        { name: 'LITTLEOWH', url: 'http://littleowh.com/' },
+        { name: 'EZCUSTOMCAR', url: 'https://ezcustomcar.com/' },
+      ],
+      spotlights: [
+        {
+          id: 'spot-2side',
+          no: '01',
+          name: '2-Sided Tee',
+          tag: 'FRONT / BACK',
+          store: '',
+          imageUrl: '/projects/pod-design/ggp260610016-front-gm-tshirt-2-side-dungeon-crawler-carl-daddy-t.webp',
+          backImageUrl: '/projects/pod-design/ggp260610016-back-gm-tshirt-2-side-dungeon-crawler-carl-daddy-ta.webp',
+          mockupType: 'wash-2side',
+          fit: 'contain',
+          palette: ['#1d1d1f', '#e8e2d6', '#d34e36', '#3fa7cf', '#e8c547'],
+        },
+        {
+          id: 'spot-ugly',
+          no: '02',
+          name: 'Ugly Sweater AOP',
+          tag: 'AOP · 5-PANEL',
+          store: '',
+          imageUrl: '/projects/pod-design/ayrton-senna-1987-f1-a251014001-ugly-sweater-3.webp',
+          fit: 'cover',
+          palette: ['#b3202a', '#1e5a3a', '#f3ead8', '#1b2a4a', '#d9a441'],
+        },
+        {
+          id: 'spot-shoes',
+          no: '03',
+          name: 'Custom Shoes',
+          tag: 'BRANDED SET',
+          store: '',
+          imageUrl: '/projects/pod-design/1-1-unified-style-v1.webp',
+          fit: 'cover',
+          palette: ['#111111', '#c7a27c', '#e8c547', '#f0e7da', '#3a3a3a'],
+        },
+        {
+          id: 'spot-wood',
+          no: '04',
+          name: 'Wooden Plaque',
+          tag: '2-LAYER · LASER',
+          store: '',
+          imageUrl: '/projects/pod-design/amelia-pumpkin-book-plaque-8.webp',
+          fit: 'cover',
+          palette: ['#8c5a32', '#d9b98c', '#4f6d5c', '#b33d27', '#f5ede0'],
+        },
+      ],
+      categories: [
+        { id: 'all', label: 'Tất cả (Đa dòng)', countLabel: '20 tiêu biểu' },
+        { id: 'tshirt', label: 'T-Shirt & 2-Sided', countLabel: '+2.500' },
+        { id: 'anime', label: 'Anime Tee', countLabel: '+3.200' },
+        { id: 'ugly', label: '3D AOP & Ugly SW', countLabel: '+1.800' },
+        { id: 'shoes', label: 'Custom Shoes', countLabel: '+800' },
+        { id: 'wooden', label: 'Wooden Plaque', countLabel: '+500' },
+      ],
+      items: [
+        { id: 'sh-01', category: 'shoes', title: 'High-Top Electric Yellow', subtitle: 'Unified Style · V1', imageUrl: '/projects/pod-design/1-1-unified-style-v1.webp', fit: 'cover' },
+        { id: 'sh-02', category: 'shoes', title: 'Custom High-Top #02', subtitle: 'Unified Style · V1', imageUrl: '/projects/pod-design/1-2-unified-style-v1.webp', fit: 'cover' },
+        { id: 'sh-03', category: 'shoes', title: 'Custom High-Top #05', subtitle: 'Unified Style · V2', imageUrl: '/projects/pod-design/1-5-unified-style-v2.webp', fit: 'cover' },
+        { id: 'sh-04', category: 'shoes', title: 'Custom High-Top #09', subtitle: 'Unified Style · V1', imageUrl: '/projects/pod-design/1-9-unified-style-v1.webp', fit: 'cover' },
+        { id: 'sh-05', category: 'shoes', title: 'Custom High-Top #13', subtitle: 'Unified Style · V2', imageUrl: '/projects/pod-design/1-13-unified-style-v2.webp', fit: 'cover' },
+        { id: 'sh-06', category: 'shoes', title: 'Canvas Parade Graphic', subtitle: 'Unified Style · V3', imageUrl: '/projects/pod-design/2-2-unified-style-v3.webp', fit: 'cover' },
+        { id: 'sh-07', category: 'shoes', title: 'Canvas Edition #03', subtitle: 'Unified Style · V3', imageUrl: '/projects/pod-design/2-3-unified-style-v3.webp', fit: 'cover' },
+        { id: 'sh-08', category: 'shoes', title: 'Canvas Edition #07', subtitle: 'Unified Style · V1', imageUrl: '/projects/pod-design/2-7-unified-style-v1.webp', fit: 'cover' },
+        { id: 'an-01', category: 'anime', title: 'Gengar Wash Tee', subtitle: 'Anime Wash Tee · 300 DPI', imageUrl: '/projects/pod-design/gnl-a250331007-vani-tshirt-pokemon-ganger.webp', teeSide: 'front', fit: 'contain' },
+        { id: 'an-02', category: 'anime', title: 'Frieren Wash Tee', subtitle: 'Anime Wash Tee · 300 DPI', imageUrl: '/projects/pod-design/gnl-a250414001-vani-wash-tshirt-frieren-beyond-journeys-end.webp', teeSide: 'front', fit: 'contain' },
+        { id: 'an-03', category: 'anime', title: 'Shangri-La Frontier', subtitle: 'Anime Wash Tee · 300 DPI', imageUrl: '/projects/pod-design/gnl-a250417000-vani-wash-tshirt-shangri-la-frontier.webp', teeSide: 'front', fit: 'contain' },
+        { id: 'an-04', category: 'anime', title: 'Kusuriya no Hitorigoto', subtitle: 'Anime Wash Tee · 300 DPI', imageUrl: '/projects/pod-design/gnl-a250417001-vani-wash-tshirt-kusuriya-no-hitorigoto.webp', teeSide: 'front', fit: 'contain' },
+        { id: 'ts-01', category: 'tshirt', title: '2-Sided Tee · Front', subtitle: 'Front / Back Pair · Wash Tee', imageUrl: '/projects/pod-design/ggp260610016-front-gm-tshirt-2-side-dungeon-crawler-carl-daddy-t.webp', teeSide: 'front', fit: 'contain' },
+        { id: 'ts-02', category: 'tshirt', title: '2-Sided Tee · Back', subtitle: 'Front / Back Pair · Wash Tee', imageUrl: '/projects/pod-design/ggp260610016-back-gm-tshirt-2-side-dungeon-crawler-carl-daddy-ta.webp', teeSide: 'back', fit: 'contain' },
+        { id: 'ts-03', category: 'tshirt', title: 'Coquette Style Tee', subtitle: 'Apparel Print · 300 DPI', imageUrl: '/projects/pod-design/a240325003-gm-tshirt-bluey-coquette-style.webp', teeSide: 'front', fit: 'contain' },
+        { id: 'ts-04', category: 'tshirt', title: 'Snack Around the World', subtitle: 'Front Print · Wash Tee', imageUrl: '/projects/pod-design/a241226005-front-gm-tshirt-snack-around-the-world-disney-epcot-s.webp', teeSide: 'front', fit: 'contain' },
+        { id: 'ug-01', category: 'ugly', title: 'Racing Legend 1987 AOP', subtitle: '5-Panel Ugly Sweater', imageUrl: '/projects/pod-design/ayrton-senna-1987-f1-a251014001-ugly-sweater-3.webp', fit: 'contain' },
+        { id: 'ug-02', category: 'ugly', title: 'Racing Xmas 1988 AOP', subtitle: '5-Panel Ugly Sweater', imageUrl: '/projects/pod-design/ayrton-senna-1988-f1-ugly-xmas-sweater-a251011001-ugly-sweater-3.webp', fit: 'contain' },
+        { id: 'ug-03', category: 'ugly', title: 'Fair Isle Holiday Sweater', subtitle: 'AOP Knit · 5000×6500', imageUrl: '/projects/pod-design/4249347976-hcm329-aa-jm-ugly-sweater.webp', fit: 'contain' },
+        { id: 'ug-04', category: 'ugly', title: 'Winter Pattern Sweater', subtitle: 'AOP Knit · 5000×6500', imageUrl: '/projects/pod-design/afz261009us-aa-jm-ugly-sweater.webp', fit: 'contain' },
+        { id: 'wd-01', category: 'wooden', title: 'Pumpkin Book Plaque', subtitle: '2-Layer Laser · Etsy', imageUrl: '/projects/pod-design/amelia-pumpkin-book-plaque-8.webp', fit: 'cover' },
+        { id: 'wd-02', category: 'wooden', title: 'Spice & Sips Plaque', subtitle: '2-Layer Laser · Etsy', imageUrl: '/projects/pod-design/brenda-s-spice-sips-wooden-plaque-4.webp', fit: 'cover' },
+        { id: 'wd-03', category: 'wooden', title: 'Sewing Studio Plaque', subtitle: '2-Layer Laser · Etsy', imageUrl: '/projects/pod-design/cici-s-sewing-studio-wooden-plaque-2.webp', fit: 'cover' },
+        { id: 'wd-04', category: 'wooden', title: 'Music Classroom Sign', subtitle: '2-Layer Laser · Etsy', imageUrl: '/projects/pod-design/harper-music-classroom-wood-sign-2.webp', fit: 'cover' },
+      ],
+    },
+    gallery: [
+      {
+        url: '/projects/pod-design/library-proof-01.webp',
+        caption: 'Thư viện file sản xuất thực tế — chỉ riêng năm 2025 đã đạt gần 5.000 items (4.812 items): đa dạng dòng T-Shirt, Wash Tee, Polo 3D, Zip Hoodie 3D, Cap và đơn cá nhân hóa Etsy theo quy chuẩn tên file đa Vendor.',
+        layout: 'wide',
+      },
+      {
+        url: '/projects/pod-design/library-proof-02.webp',
+        caption: 'Hệ thống lưu trữ thư mục theo mã SKU gọn gàng cho bộ sưu tập 3D AOP Racing / Apparel, sẵn sàng tra cứu, chỉnh sửa nhanh hỗ trợ team Seller & CS.',
+        layout: 'wide',
+      },
+    ],
+  },
+  {
+    id: 's10',
+    shopOrder: '02',
+    slug: 'photoshop-automation-suite',
+    shopName: 'Xưởng Automation · Artboard · Action · Script',
+    shopBadge: '2 Tools · -90% Mockup · -40% Prod',
+    shopArt: '/art/shop-12-automation.webp',
+    shopAccent: '#2f6f68',
+    title: 'Automation - Photoshop (Artboard · Action · Script)',
+    shortTitle: 'PS Automation',
+    tagline:
+      'Bộ đôi công cụ tự động hóa quy trình POD trong Photoshop: xuất mảnh AOP 1 phím F9 kèm 7 cổng chặn lỗi (E1–E7) và chạy mockup hàng loạt chạy ngầm (G1–G6) giúp tối ưu ~90% thời gian ghép mockup.',
+    category: 'Automation & Script',
+    year: '2026',
+    client: 'Hệ thống nội bộ · Vani Ecommerce POD',
+    role: 'Automation Designer & ExtendScript Developer',
+    scope: 'Artboard · Actions (.atn) · ExtendScript (.jsx) · PhotoCraft CLI Headless · Gates G1–G6 & E1–E7',
+    tools: ['Photoshop 2020', 'Actions (.atn)', 'ExtendScript (.jsx)', 'PhotoCraft CLI', 'Python', '300 DPI QC'],
+    coverImage: '/projects/photoshop-automation/aop-hero.png',
+    shelfThumb: '/projects/thumbs/thumb-10.webp',
+    bookCover: '/projects/books/book-10.webp',
+    spineColor: '#2f6f68',
+    spineText: '#fff8ec',
+    story:
+      'Mỗi ngày xử lý hàng chục mẫu POD lặp lại thao tác chọn mảnh, căn artboard, Save As từng tên file và mở từng PSD mockup nặng để replace Smart Object khiến designer đứt mạch sáng tạo và dễ nhầm lẫn. Mình xây dựng 2 công cụ tách bạch nhưng nối tiếp chặt chẽ nhau: (1) AOP Export & Learn Template (F9 / Shift+F9) chuẩn hóa và kiểm lỗi file in ngay trong Photoshop, và (2) POD Mockup Runner chạy ngầm hàng loạt nhiều template với 6 cổng chặn lỗi (G1–G6), tối ưu gần 90% thời gian chạy mockup.',
+    constraints: [
+      'Không tự đoán mò hoặc ghép nhầm biến thể Adult / Kid, không xuất thiếu mảnh tay áo hay nhầm hệ màu CMYK.',
+      'Chạy ngầm tốc độ cao nhưng vẫn giữ độ lệch thị giác rất thấp so với thao tác ghép tay trong Photoshop 2020 (0,07% – 0,41% với PhotoCraft CLI, 0 px với nhánh .jsx).',
+      'Thêm dòng sản phẩm/rập xưởng mới phải dễ mở rộng bằng giao diện AOP Learn Template (Shift+F9), không bắt designer sửa mã nguồn.',
+    ],
+    aiVsHuman: {
+      humanCraft:
+        'Gọi đúng nỗi đau thực tế tại xưởng in POD, thiết kế bộ luật 7 lỗi chặn cứng (E1–E7) + 6 cổng Harness Gates (G1–G6), chuẩn hóa quy ước đặt tên SKU và đo kiểm thực tế từng template.',
+    },
+    highlights: [
+      'AOP Export (F9) rút thao tác xuất 5 mảnh từ 3–5 phút xuống < 30 giây, thời gian mở hộp thoại từ ~50 giây xuống 0,1 giây',
+      'POD Mockup Runner giảm ~90% thời gian chạy mockup hàng loạt, độ lệch thực tế 0,07% – 0,41% (0 px trên nhánh Photoshop .jsx)',
+      'Hệ thống chặn lỗi tự động E1–E7 và G1–G6 giữ nguyên file print gốc, chặn ngay sai lệch trước khi render hoặc gửi xưởng',
+    ],
+    automationSuite: {
+      aopExport: {
+        title: 'AOP Export & Learn Template (Artboard · Action F9 / Shift+F9)',
+        subtitle:
+          'Xuất trọn bộ mảnh in All-Over-Print trong 1 lần bấm phím F9, tự kiểm tra 7 lỗi chặn cứng (E1–E7) & 6 cảnh báo (W1–W6) ngay bên trong Photoshop.',
+        stats: [
+          {
+            value: '< 30 giây',
+            label: 'Xuất trọn một mẫu 5 mảnh',
+            sub: 'Trước đây lưu tay mất khoảng 3 đến 5 phút mỗi mẫu.',
+            accent: 'pass',
+            tag: 'ƯỚC LƯỢNG · BATCH F9',
+          },
+          {
+            value: '1 lần bấm',
+            label: 'Thay cho ~25 thao tác lặp lại',
+            sub: 'Không còn chọn mảnh, cắt khung, Save As và gõ tay từng tên file.',
+            accent: 'neutral',
+            tag: 'SHORTCUT · F9',
+          },
+          {
+            value: '7 lỗi chặn',
+            label: 'Bị giữ lại ngay trong Photoshop',
+            sub: 'Chặn thiếu mảnh, sai tỉ lệ, CMYK hay vùng trong suốt trước khi xuất.',
+            accent: 'accent',
+            tag: 'HARD PREFLIGHT',
+          },
+          {
+            value: '0,1 giây',
+            label: 'Thời gian mở hộp thoại xuất',
+            sub: 'Bản đầu mất khoảng 50 giây, tối ưu xuống 0,1 giây vào ngày 09/11.',
+            accent: 'pass',
+            tag: 'ĐÃ ĐO THỰC TẾ',
+          },
+        ],
+        painCards: [
+          {
+            id: 'name',
+            code: 'PAIN 01',
+            title: 'Đặt tên file sai một chữ',
+            desc: 'Gõ nhầm tên mảnh hoặc mã SKU ở bước lưu tay, tới lúc chạy mockup hoặc gửi xưởng mới phát hiện.',
+          },
+          {
+            id: 'missing',
+            code: 'PAIN 02',
+            title: 'Thiếu hoặc lẫn mảnh',
+            desc: 'Quên xuất một mảnh, hoặc đặt nhầm tay trái với tay phải khi xử lý liên tiếp nhiều mẫu AOP.',
+          },
+          {
+            id: 'crop',
+            code: 'PAIN 03',
+            title: 'Sai khung, hở nền trong suốt',
+            desc: 'Lệch tỉ lệ hoặc còn sót vùng trong suốt rất mảnh mà mắt thường khó soi hết trên màn hình.',
+          },
+          {
+            id: 'flow',
+            code: 'PAIN 04',
+            title: 'Đứt mạch sáng tạo mỗi mẫu',
+            desc: 'Việc không khó nhưng lặp đi lặp lại 25 thao tác ở từng thiết kế, khiến designer mệt vì việc máy làm được.',
+          },
+        ],
+        actionTools: [
+          {
+            id: 'export',
+            shortcut: 'F9',
+            badge: 'ACTION 01 · XUẤT MẢNH',
+            title: 'AOP Export',
+            subtitle: 'Quét, kiểm lỗi và xuất toàn bộ mảnh in trong 1 lần bấm',
+            img: '/projects/photoshop-automation/aop-export-dialog.png',
+            alt: 'Hộp thoại AOP Export với danh sách mảnh tìm thấy',
+            caption: 'Giao diện thực tế hộp thoại AOP Export khi đọc xong danh sách mảnh trong file Photoshop.',
+            bullets: [
+              'Tự nhận diện từng mảnh theo tên layer / artboard',
+              'Tự đặt tên chuẩn <SKU> <Mảnh> <Sản phẩm>.jpg khớp bước chạy mockup',
+              'Tự gom đúng thư mục SKU, không ghi đè và không làm hỏng file gốc',
+            ],
+          },
+          {
+            id: 'learn',
+            shortcut: 'Shift + F9',
+            badge: 'ACTION 02 · HỌC RẬP MỚI',
+            title: 'AOP Learn Template',
+            subtitle: 'Mở rập của xưởng để công cụ tự đọc kích thước từng mảnh',
+            img: '/projects/photoshop-automation/aop-learn-dialog.png',
+            alt: 'Hộp thoại AOP Learn Template với kích thước mảnh đọc được',
+            caption: 'Giao diện thực tế AOP Learn Template khi đọc thông số rập mới mà không cần sửa code.',
+            bullets: [
+              'Mở file rập PSD của xưởng, script tự đọc kích thước in chuẩn từng mảnh',
+              'Lưu thành cấu hình mới dùng lại cho cả các mẫu về sau',
+              'Thêm dòng sản phẩm mới mà không cần mở trình sửa mã nguồn',
+            ],
+          },
+        ],
+        blockingErrors: [
+          { id: 'E1', name: 'Thiếu mảnh bắt buộc', detail: 'Chưa đủ số mảnh tối thiểu mà sản phẩm yêu cầu.' },
+          { id: 'E2', name: 'Trùng mảnh', detail: 'Hai layer/artboard cùng mang tên một mảnh in.' },
+          { id: 'E3', name: 'Mảnh rỗng', detail: 'Layer tồn tại nhưng không có điểm ảnh nào bên trong.' },
+          { id: 'E4', name: 'Sai tỉ lệ khung', detail: 'Tỉ lệ mảnh lệch khỏi kích thước rập đã học.' },
+          { id: 'E5', name: 'Không phải RGB', detail: 'File đang ở CMYK hoặc hệ màu sai quy chuẩn đầu ra.' },
+          { id: 'E6', name: 'Không phải 8-bit', detail: 'Chế độ 16-bit/32-bit khiến dung lượng nặng và sai JPEG.' },
+          { id: 'E7', name: 'Còn vùng trong suốt', detail: 'Hở nền alpha hoặc mép cắt chưa phủ kín full-bleed.' },
+        ],
+        warningItems: [
+          { id: 'W1', name: 'Chưa có kích thước in cho mảnh' },
+          { id: 'W2', name: 'Nhỏ hơn kích thước in, sẽ phóng to' },
+          { id: 'W3', name: 'DPI khác 300' },
+          { id: 'W4', name: 'Profile màu khác sRGB' },
+          { id: 'W5', name: 'Thư mục đã có bản xuất cũ' },
+          { id: 'W6', name: 'Sản phẩm chưa có template mockup' },
+        ],
+        scenarios: [
+          {
+            id: 'ok',
+            label: 'Hợp lệ (5/5 mảnh)',
+            status: 'READY · EXPORT',
+            statusType: 'pass',
+            blockedIds: [],
+            warnIds: [],
+            summary: 'Toàn bộ 5 mảnh đúng tên, đúng tỉ lệ, RGB 8-bit và kín nền. Xuất thẳng ra thư mục SKU.',
+            logs: [
+              'SCAN  document.psd · detected 5/5 AOP panels',
+              'CHECK E1..E7 blocking rules passed',
+              'CHECK W1..W6 warnings: none',
+              'DONE  5 JPEG files exported in < 30s -> ready for mockup runner',
+            ],
+          },
+          {
+            id: 'missing',
+            label: 'Thiếu mảnh bắt buộc',
+            status: 'BLOCKED · E1',
+            statusType: 'blocked',
+            blockedIds: ['E1'],
+            warnIds: [],
+            summary: 'Người thiết kế quên bật hoặc đặt nhầm tên mảnh lưng. Hệ thống chặn xuất trước khi sai dây chuyền.',
+            logs: [
+              'SCAN  document.psd · detected 4/5 panels',
+              'FAIL  E1 Thiếu mảnh bắt buộc: Back not found',
+              'STOP  Export aborted inside Photoshop. Fix layer name and press F9.',
+            ],
+          },
+          {
+            id: 'alpha',
+            label: 'Hở nền trong suốt',
+            status: 'BLOCKED · E7',
+            statusType: 'blocked',
+            blockedIds: ['E7'],
+            warnIds: [],
+            summary: 'Mép mảnh có dải pixel trong suốt rất nhỏ mắt thường khó thấy. Chặn ngay để không in ra viền trắng.',
+            logs: [
+              'SCAN  LeftSleeve · checking alpha coverage...',
+              'FAIL  E7 Còn vùng trong suốt phát hiện tại mép cắt',
+              'STOP  Fill background / expand bleed before exporting JPEG.',
+            ],
+          },
+          {
+            id: 'cmyk',
+            label: 'Nhầm hệ màu CMYK',
+            status: 'BLOCKED · E5',
+            statusType: 'blocked',
+            blockedIds: ['E5'],
+            warnIds: ['W4'],
+            summary: 'File đang ở CMYK thay vì RGB. Chặn ngay để tránh lệch màu khi đưa sang bước mockup & xưởng in.',
+            logs: [
+              'CHECK color mode: CMYK (expected RGB)',
+              'FAIL  E5 Hệ màu không phải RGB',
+              'WARN  W4 Profile màu khác sRGB',
+              'STOP  Convert document to RGB 8-bit sRGB and press F9.',
+            ],
+          },
+          {
+            id: 'warn-dpi',
+            label: 'DPI khác 300 (Vẫn xuất)',
+            status: 'WARN · EXPORTABLE',
+            statusType: 'warn',
+            blockedIds: [],
+            warnIds: ['W2', 'W3'],
+            summary: 'Không phạm lỗi cứng nhưng script nhắc rõ mảnh nhỏ hơn rập hoặc DPI khác 300 để Ngọc tự quyết định.',
+            logs: [
+              'CHECK E1..E7 blocking rules passed',
+              'WARN  W2 Nhỏ hơn kích thước in, sẽ phóng to khi xuất',
+              'WARN  W3 DPI hiện tại khác 300 DPI',
+              'OK    User notified · export remains available with caution.',
+            ],
+          },
+        ],
+        timeline: [
+          {
+            date: '07/11',
+            tag: 'V1.0',
+            title: 'Bản đầu chạy được trong một ngày',
+            desc: 'Xuất mảnh AOP, kiểm tra lỗi cơ bản và khớp cấu trúc tên file với bước chạy mockup phía sau.',
+          },
+          {
+            date: '09/11',
+            tag: 'SPEED',
+            title: 'Từ ~50 giây còn 0,1 giây mở hộp thoại',
+            desc: 'Tối ưu tốc độ quét layer, gắn phím tắt F9 và bỏ hết những câu hỏi thừa làm chậm tay.',
+          },
+          {
+            date: '10/11',
+            tag: 'TEMPLATE',
+            title: 'Thêm nút AOP Learn Template (Shift+F9)',
+            desc: 'Tự đọc kích thước mảnh từ file rập của xưởng để thêm sản phẩm mới không cần sửa code.',
+          },
+          {
+            date: '17/11',
+            tag: 'FLEXIBLE',
+            title: 'Hỗ trợ tay trái / tay phải & artboard',
+            desc: 'Nhận tách riêng LeftSleeve + RightSleeve thay cho một mảnh tay chung và đọc được file dùng artboard.',
+          },
+          {
+            date: '01/12',
+            tag: 'EXPAND',
+            title: 'Mở rộng thêm mảnh cho bộ jumpsuit',
+            desc: 'Chứng minh cấu trúc dễ mở rộng khi phát sinh dòng sản phẩm mới nhiều mảnh hơn.',
+          },
+        ],
+        takeaways: [
+          {
+            num: '01',
+            title: 'Tối ưu bắt đầu từ việc gọi tên đúng chỗ hay sai',
+            desc: 'Không phải viết công cụ thật phức tạp, mà là cắt đúng những thao tác tay dễ nhầm nhất mỗi ngày.',
+          },
+          {
+            num: '02',
+            title: 'Chuẩn in nằm trong đầu thì phải viết ra thành luật',
+            desc: '7 lỗi chặn cứng và 6 điểm nhắc giúp chất lượng đồng đều kể cả những ngày cao điểm chạy gấp.',
+          },
+          {
+            num: '03',
+            title: 'Công cụ tốt là công cụ không hỏi thừa',
+            desc: 'Bỏ câu hỏi rườm rà và rút thời gian mở hộp thoại từ 50 giây xuống 0,1 giây mới thật sự dùng được hàng ngày.',
+          },
+        ],
+      },
+      mockupRunner: {
+        title: 'POD Mockup Runner (Batch Headless · Harness Gates G1–G6)',
+        subtitle:
+          'Chạy mockup hàng loạt nhiều template, nhiều sản phẩm mà không cần mở từng file Photoshop, mở từng layer hay lưu tay từng bản. Bảo vệ đầu vào bằng 6 cổng kiểm lỗi tự động.',
+        repoUrl: 'https://github.com/tieungoctran/pod-mockup-runer',
+        stats: [
+          {
+            value: '~90%',
+            label: 'Thời gian chạy mockup được rút ngắn',
+            sub: 'Script 2: Chạy ngầm hàng loạt nhiều template, không mở từng file PSD.',
+            accent: 'pass',
+            tag: 'SCRIPT 02 · BATCH',
+          },
+          {
+            value: '~40%',
+            label: 'Thời gian sản xuất tổng thể',
+            sub: 'Script 1: Chuẩn hóa template và quy tắc đặt tên file in từ đầu.',
+            accent: 'neutral',
+            tag: 'SCRIPT 01 · PREP',
+          },
+          {
+            value: '0,07% – 0,41%',
+            label: 'Độ lệch so với ghép tay',
+            sub: 'Đo kiểm thực tế trên template Jumpsuit, Hoodie và Hawaiian Shirt.',
+            accent: 'pass',
+            tag: 'VERIFIED DIFF',
+          },
+          {
+            value: '6 Gates',
+            label: 'Cổng chặn lỗi tự động (G1–G6)',
+            sub: 'Chặn nhầm Adult/Kid, thiếu mảnh tay áo, lệch tỷ lệ trước khi render.',
+            accent: 'accent',
+            tag: 'ZERO GUESSING',
+          },
+        ],
+        pipeline: [
+          {
+            id: 'stage-1',
+            badge: 'KHÂU 01 · SCRIPT CŨ',
+            title: 'Chuẩn hóa Template & Tên file',
+            subtitle: 'Photoshop Actions (.atn) & ExtendScript (.jsx)',
+            metric: 'Giảm ~40% thời gian sản xuất tổng thể',
+            painSolved:
+              'Trước đây mỗi lần làm mẫu mới đều phải tự căn lề, đặt lại Smart Object và gõ tay tên từng file in dễ sai ký tự. Khâu 1 gom gọn việc dựng template và khóa quy chuẩn đặt tên ngay từ gốc.',
+            outputs: [
+              'Smart Object đặt tên đúng cấu trúc sản phẩm',
+              'File in xuất chuẩn 300 DPI theo kích thước xưởng',
+              'Giảm gần hết lỗi đặt sai tên mảnh trước khi chạy mockup',
+            ],
+          },
+          {
+            id: 'bridge',
+            badge: 'CẦU NỐI CHUẨN HÓA',
+            title: 'Quy ước danh tính đầu vào',
+            subtitle: '<SKU> <Mảnh> <Vendor> <Variant> <Product>',
+            metric: 'Không đoán mò, không ghép nhầm dòng sản phẩm',
+            painSolved:
+              'Chỉ cần nhìn đuôi tên file print là máy đọc chính xác vendor, loại áo và biến thể Adult hay Kid. Nếu sai quy tắc, hệ thống chủ động báo SKIP thay vì cố ghép thử.',
+            outputs: [
+              'Ánh xạ tự động qua slot-aliases.json (Front, Back, Sleeve, Pocket)',
+              'Đọc template 1 slot không cần tách tên mảnh',
+              'Mỗi folder SKU giữ nguyên file gốc, chỉ thêm ảnh mockup',
+            ],
+          },
+          {
+            id: 'stage-2',
+            badge: 'KHÂU 02 · POD-MOCKUP-RUNNER',
+            title: 'Chạy Mockup hàng loạt chạy ngầm',
+            subtitle: 'PhotoCraft CLI (headless) hoặc Photoshop .jsx',
+            metric: 'Tối ưu gần 90% thời gian khâu chạy mockup',
+            painSolved:
+              'Không còn cảnh mở từng file Photoshop nặng, dò từng layer ẩn, replace Smart Object rồi bấm Save lặp đi lặp lại hàng chục lần mỗi ngày. Một lệnh duy nhất xử lý trọn lô hàng.',
+            outputs: [
+              'Chạy ngầm headless qua PhotoCraft CLI, không cần mở UI Photoshop',
+              'Tùy chọn xuất job .jsx nếu cần render trực tiếp trên Photoshop 2020',
+              'Ghi báo cáo JSON, ảnh mockup xuất thẳng vào đúng folder SKU',
+            ],
+          },
+        ],
+        gates: [
+          {
+            id: 'G1',
+            name: 'Identity',
+            rule: 'Khớp vendor, sản phẩm và biến thể (Adult/Kid)',
+            detail: 'Design Kid không bao giờ được ghép thử vào PSD Adult hay nhầm sang dòng áo khác.',
+          },
+          {
+            id: 'G2',
+            name: 'Stale',
+            rule: 'Kiểm tra PSD có bị sửa sau khi register không',
+            detail: 'File PSD đổi kích thước hoặc thời gian sửa so với sidecar sẽ bắt buộc đăng ký lại.',
+          },
+          {
+            id: 'G3',
+            name: 'Slots',
+            rule: 'Đủ toàn bộ mảnh in mà template yêu cầu',
+            detail: 'Thiếu tay áo hoặc dùng nhầm 1 ảnh lẻ cho template nhiều mảnh sẽ bị dừng ngay.',
+          },
+          {
+            id: 'G4',
+            name: 'Geometry',
+            rule: 'Sai lệch tỷ lệ khung hình <= 0,5%',
+            detail: 'Bắt sớm các file print bị gắn nhầm nhãn hoặc crop sai tỷ lệ trước khi đặt vào Smart Object.',
+          },
+          {
+            id: 'G5',
+            name: 'Target',
+            rule: 'Khóa đúng layer_id / đường dẫn Smart Object',
+            detail: 'Tránh lỗi nhầm giữa Group và Smart Object trùng tên (ví dụ cả hai đều tên "front").',
+          },
+          {
+            id: 'G6',
+            name: 'Output',
+            rule: 'Kiểm kích thước xuất và đối chiếu tham chiếu',
+            detail: 'Đảm bảo ảnh xuất giữ đúng độ phân giải PSD và báo cảnh báo nếu sai khác > 5%.',
+          },
+        ],
+        scenarios: [
+          {
+            id: 'happy-path',
+            label: 'Hợp lệ (Happy Path)',
+            command: 'mockup_runner.py batch --input batch_aop_01',
+            summary: 'Tất cả 7 mảnh in khớp hoàn toàn với template đã đăng ký. Render ngầm thành công.',
+            status: 'OK · RENDERED',
+            statusType: 'pass',
+            blockedGates: [],
+            logLines: [
+              'PLAN  sample_aop_01 -> Hoodie AOP Adult (7/7 slots matched)',
+              'CHECK G1..G6 passed · ratio diff 0.12%',
+              'RUN   photocraft-cli headless batch...',
+              'DONE  sample_aop_01_mockup.jpg saved (0.12% diff vs Photoshop 2020)',
+            ],
+          },
+          {
+            id: 'kid-adult-mix',
+            label: 'Nhầm Kid vào PSD Adult',
+            command: 'mockup_runner.py batch --input sample_kid_label_adult',
+            summary: 'File thiết kế size Kid nhưng bị gắn nhầm nhãn Adult. Hệ thống chặn trước khi render.',
+            status: 'BLOCKED · G1 & G4',
+            statusType: 'blocked',
+            blockedGates: ['G1', 'G4'],
+            logLines: [
+              'SCAN  sample_kid_label_adult -> target: Jumpsuit Adult',
+              'FAIL  G1 Identity: variant mismatch detected (Kid panel vs Adult spec)',
+              'FAIL  G4 Geometry: aspect ratio delta 3.8% > tolerance 0.5%',
+              'SKIP  Stopped before render. Original print files untouched.',
+            ],
+          },
+          {
+            id: 'missing-sleeve',
+            label: 'Thiếu mảnh tay áo trái',
+            command: 'mockup_runner.py batch --input sample_missing_sleeve',
+            summary: 'Folder in chỉ có 6/7 mảnh vì quên xuất LeftSleeve. Không âm thầm tạo mockup lỗi.',
+            status: 'SKIP · G3',
+            statusType: 'blocked',
+            blockedGates: ['G3'],
+            logLines: [
+              'SCAN  sample_missing_sleeve -> template requires 7 slots',
+              'FAIL  G3 Slots: missing required panel SLEEVE_L (LeftSleeve)',
+              'SKIP  Waiting for missing file. No partial mockup exported.',
+            ],
+          },
+          {
+            id: 'stale-template',
+            label: 'PSD vừa sửa chưa register',
+            command: 'mockup_runner.py batch --input batch_hawaiian',
+            summary: 'Ai đó vừa chỉnh lại layer trong file PSD nhưng quên cập nhật sidecar metadata.',
+            status: 'SKIP · G2',
+            statusType: 'blocked',
+            blockedGates: ['G2'],
+            logLines: [
+              'CHECK template Hawaiian Shirt Mockup.psd',
+              'FAIL  G2 Stale: file size/mtime changed since last register',
+              'HINT  Run: mockup_runner.py register "<template.psd>" before batch.',
+            ],
+          },
+        ],
+        benchmarks: [
+          {
+            product: 'Jumpsuit Pajamas (Adult)',
+            panels: '7 mảnh',
+            engine: 'PhotoCraft CLI (headless)',
+            diff: '0,41%',
+            note: 'Đạt chuẩn so với ảnh tham chiếu gốc.',
+          },
+          {
+            product: 'Jumpsuit Pajamas (Kid)',
+            panels: '6 mảnh',
+            engine: 'PhotoCraft CLI (headless)',
+            diff: '0,07%',
+            note: 'Khớp gần như tuyệt đối; chặn nhầm Adult/Kid qua G1 & G4.',
+          },
+          {
+            product: 'Hoodie Plus Size',
+            panels: 'Đa mảnh + warp',
+            engine: 'PhotoCraft CLI (có Warp Fix)',
+            diff: '0,12%',
+            note: 'Đã tự xử lý lệch lưới warp bằng đối chiếu UV-map với Photoshop 2020.',
+          },
+          {
+            product: 'Hawaiian Shirt',
+            panels: 'Đa mảnh + Placket',
+            engine: 'PhotoCraft CLI (headless)',
+            diff: '0,17%',
+            note: 'Nhận diện chính xác cả slot nẹp áo (PLACKET).',
+          },
+          {
+            product: 'Nhánh Photoshop JSX',
+            panels: 'Toàn bộ template',
+            engine: 'ExtendScript (.jsx) · PS 2020',
+            diff: '0 px',
+            note: '0 pixel lệch so với thao tác ghép tay trong Photoshop 2020.',
+          },
+        ],
+      },
+    },
+    gallery: [],
+  },
+  {
+    id: 's1',
+    shopOrder: '03',
     slug: 'tinh-energy-soda',
     shopName: 'Quầy Giải Khát TỈNH!',
     shopBadge: 'Before / After 60fps',
@@ -165,7 +859,7 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
   },
   {
     id: 's2',
-    shopOrder: '02',
+    shopOrder: '04',
     slug: 'quon-milk-tea',
     shopName: 'Tiệm Matcha QUỠN',
     shopBadge: 'Đổi 7 vị tương tác',
@@ -296,7 +990,7 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
   },
   {
     id: 's3',
-    shopOrder: '03',
+    shopOrder: '05',
     slug: 'cu-meo-coldbrew',
     shopName: 'Tiệm Cà Phê CÚ MÈO',
     shopBadge: 'Exploded View 5 lớp',
@@ -382,7 +1076,7 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
   },
   {
     id: 's4',
-    shopOrder: '04',
+    shopOrder: '06',
     slug: 'hoi-hand-care',
     shopName: 'Tiệm Hương & Quà HỒI',
     shopBadge: '6 Tầng Hương Luxury',
@@ -438,7 +1132,7 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
   },
   {
     id: 's5',
-    shopOrder: '05',
+    shopOrder: '07',
     slug: 'miu-miu-milker',
     shopName: 'Tiệm Thú Cưng Miu Miu',
     shopBadge: '10 Khung Kể Chuyện',
@@ -488,7 +1182,7 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
   },
   {
     id: 's6',
-    shopOrder: '06',
+    shopOrder: '08',
     slug: 'milker-bank-2027',
     shopName: 'Quầy Lịch Milker Bank',
     shopBadge: 'Trạm Gỗ Sồi ESG',
@@ -539,7 +1233,7 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
   },
   {
     id: 's7',
-    shopOrder: '07',
+    shopOrder: '09',
     slug: 'vani-lixi-2027',
     shopName: 'Quầy Lì Xì Tết 2027',
     shopBadge: '20 Mẫu Doodle & Bé Dê',
@@ -609,8 +1303,7 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
       ],
     },
     gallery: [
-      { url: '/projects/vani-lixi-2027/logo-doodle-l2.webp', caption: 'Logo biến tấu VANI ECOM Hướng L2 phong cách vẽ tay nét mộc gắn mascot Bé Dê.', layout: 'pair' },
-      { url: '/projects/vani-lixi-2027/mascot-de-vani.webp', caption: 'Linh vật Bé Dê Đinh Mùi 2027 "Hapi Hapi" chuẩn nét cọ nâu đen ấm (#2E241F).', layout: 'pair' },
+      { url: '/projects/vani-lixi-2027/logo-doodle-l2.webp', caption: 'Logo biến tấu VANI ECOM Hướng L2 phong cách vẽ tay nét mộc.', layout: 'wide' },
       { url: '/projects/vani-lixi-2027/poster-option-a-vani-mixed.webp', caption: 'Poster tổng hợp Bộ A: Vani Công Sở Doodle (VN01-VN10).', layout: 'pair' },
       { url: '/projects/vani-lixi-2027/poster-option-b-genz-meme.webp', caption: 'Poster tổng hợp Bộ B: 100% Gen Z Meme Doodle (GZ01-GZ10).', layout: 'pair' },
       { url: '/projects/vani-lixi-2027/poster-back-personalization.webp', caption: 'Hệ 6 mặt sau cá nhân hóa theo 3 nhóm màu (Đỏ San Hô, Vàng Kem, Xanh Trời) có ô tick tay & dán QR.', layout: 'wide' },
@@ -618,7 +1311,7 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
   },
   {
     id: 's8',
-    shopOrder: '08',
+    shopOrder: '10',
     slug: 'korean-performance-ads',
     shopName: 'Trạm Billboard Hàn Quốc',
     shopBadge: '11 Size Naver & Kakao',
@@ -667,7 +1360,7 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
   },
   {
     id: 's9',
-    shopOrder: '09',
+    shopOrder: '11',
     slug: 'vanibot-mascot',
     shopName: 'Tiệm Gashapon VaniBot',
     shopBadge: 'Character & Stickers',
@@ -716,7 +1409,7 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
 ];
 
 export const STUDIO_BUILDING = {
-  order: '10',
+  order: '12',
   slug: 'xuong-wacom',
   name: 'Xưởng Wacom Tiểu Ngọc',
   badge: 'About · Kinh nghiệm · Bàn vẽ',

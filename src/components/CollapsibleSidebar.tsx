@@ -8,6 +8,7 @@ export interface CollapsibleSidebarProps {
   projectCount: number;
   cvRequestUrl: string;
   onClose: () => void;
+  onOpenStreet?: () => void;
   className?: string;
 }
 
@@ -26,6 +27,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
   projectCount,
   cvRequestUrl,
   onClose,
+  onOpenStreet,
   className = '',
 }) => {
   const sidebarId = useId();
@@ -230,7 +232,14 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
               className="u417-it u417-it-accent"
               to="/street"
               title="Dạo Phố Xưởng In"
-              onClick={() => onClose()}
+              onClick={(e) => {
+                if (onOpenStreet) {
+                  e.preventDefault();
+                  onOpenStreet();
+                } else {
+                  onClose();
+                }
+              }}
               onKeyDown={(e) => handleKeyDown(e, totalActionIndexBase + 1)}
             >
               <svg viewBox="0 0 18 18" aria-hidden="true">

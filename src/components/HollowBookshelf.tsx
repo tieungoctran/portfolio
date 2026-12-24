@@ -9,10 +9,10 @@ export interface HollowBookshelfProps {
 }
 
 // Slight organic variation in hardcover standing height & spine thickness like Hollow
-const BOOK_HEIGHTS = [272, 256, 282, 260, 276, 254, 284, 264, 270];
-const BOOK_SPINE_W = [48, 44, 52, 46, 50, 48, 52, 46, 48];
-const MOBILE_BOOK_HEIGHTS = [206, 194, 214, 198, 210, 192, 216, 200, 204];
-const MOBILE_SPINE_W = [32, 30, 34, 31, 33, 32, 34, 31, 32];
+const BOOK_HEIGHTS = [272, 256, 282, 260, 276, 254, 284, 264, 270, 278, 262];
+const BOOK_SPINE_W = [48, 44, 52, 46, 50, 48, 52, 46, 48, 50, 48];
+const MOBILE_BOOK_HEIGHTS = [206, 194, 214, 198, 210, 192, 216, 200, 204, 210, 198];
+const MOBILE_SPINE_W = [32, 30, 34, 31, 33, 32, 34, 31, 32, 33, 32];
 
 const TEAR_SCRAPS = [
   { x: '48%', y: '18%', tx: '-54px', ty: '-48px', rot: '-85deg', w: 18, h: 12, delay: '0ms' },
@@ -130,17 +130,17 @@ export const HollowBookshelf: React.FC<HollowBookshelfProps> = ({ shops }) => {
   return (
     <section
       id="work"
-      aria-label="Kệ sách 9 dự án thực chiến màu nước"
+      aria-label={`Kệ sách ${shops.length} dự án thực chiến màu nước`}
       className="relative max-w-[1320px] mx-auto px-3 sm:px-6 py-12 sm:py-16 space-y-5"
     >
       {/* Top Section Header (transparent directly over WatercolorBackdrop) */}
       <div className="px-1 flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
-            Hollow Watercolor Bookshelf · 01 đến 0{shops.length}
+            Hollow Watercolor Bookshelf · 01 đến {String(shops.length).padStart(2, '0')}
           </span>
           <h2 className="font-heading text-2xl sm:text-4xl font-extrabold mt-1">
-            9 Dự Án Thực Chiến & Tương Tác
+            Dự Án Thực Chiến & Tương Tác
           </h2>
         </div>
 

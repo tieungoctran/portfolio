@@ -2,12 +2,14 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, DoorOpen, Home, Sparkles } from 'lucide-react';
 import { MathUtils } from 'three';
+import { ChibiLoadingOverlay } from '../components/ChibiLoadingOverlay';
+import { ChibiWalkIntoShopThree } from '../components/ChibiWalkIntoShopThree';
 import { CmykStrip, ThemeToggle } from '../components/PrintMarks';
 import { StreetWalkerThree } from '../components/StreetWalkerThree';
 import { StudioInteriorModal } from '../components/StudioInteriorModal';
 import { TwinklingStarsLayer } from '../components/TwinklingStarsLayer';
 import { useTheme } from '../contexts/ThemeContext';
-import { SHOPS_DATA, STUDIO_BUILDING } from '../data/shops';
+import { SHOPS_DATA, STUDIO_BUILDING, type ShopCaseStudy } from '../data/shops';
 
 const SHOP_STEP = 460;
 const PROP_STEP = 480;
@@ -26,6 +28,21 @@ export const StreetPage: React.FC = () => {
   const { isNight } = useTheme();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const [entering, setEntering] = useState<{ shop: ShopCaseStudy; phase: 'walk' | 'loading' } | null>(null);
+
+  const handleEnterShop = useCallback((shop: ShopCaseStudy) => {
+    setEntering({ shop, phase: 'walk' });
+  }, []);
+
+  const handleWalkArrived = useCallback(() => {
+    setEntering((prev) => (prev ? { ...prev, phase: 'loading' } : null));
+  }, []);
+
+  const handleEnterComplete = useCallback(() => {
+    if (entering) {
+      navigate(`/work/${entering.shop.slug}?from=street`);
+    }
+  }, [entering, navigate]);
 
   const [viewportW, setViewportW] = useState<number>(() =>
     typeof window !== 'undefined' ? window.innerWidth : 1440
@@ -475,9 +492,10 @@ export const StreetPage: React.FC = () => {
               style={{ transform: `translate3d(${screenX}px, 0, 0)` }}
               className="absolute bottom-[104px] left-0 w-[320px] sm:w-[350px] flex flex-col items-center group pointer-events-auto will-change-transform"
             >
-              <Link
-                to={`/work/${shop.slug}?from=street`}
-                className={`mb-2 px-4 py-1.5 rounded-2xl border transition-all text-center ${
+              <button
+                type="button"
+                onClick={() => handleEnterShop(shop)}
+                className={`mb-2 px-4 py-1.5 rounded-2xl border transition-all text-center cursor-pointer ${
                   isNear
                     ? 'bg-brand-500 text-paper border-brand-600 shadow-lg -translate-y-1'
                     : 'bg-paper/95 dark:bg-night-card/95 text-ink dark:text-night-text border-[#4a3728]/30 dark:border-night-border shadow-sm hover:-translate-y-1'
@@ -490,11 +508,13 @@ export const StreetPage: React.FC = () => {
                   <span>{shop.shopName}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
-              </Link>
+              </button>
 
-              <Link
-                to={`/work/${shop.slug}?from=street`}
-                className="relative block cursor-pointer transition-transform duration-200 group-hover:-translate-y-1.5"
+              <button
+                type="button"
+                onClick={() => handleEnterShop(shop)}
+                aria-label={`Vào ${shop.shopName}`}
+                className="relative block cursor-pointer transition-transform duration-200 group-hover:-translate-y-1.5 bg-transparent border-0 p-0"
               >
                 {isNight && (
                   <div
@@ -507,7 +527,10 @@ export const StreetPage: React.FC = () => {
                   alt={shop.shopName}
                   className="relative z-10 w-72 sm:w-80 h-auto object-contain drop-shadow-[0_8px_12px_rgba(74,55,40,0.18)]"
                 />
-              </Link>
+                {entering?.phase === 'walk' && entering.shop.id === shop.id && (
+                  <ChibiWalkIntoShopThree onArrived={handleWalkArrived} />
+                )}
+              </button>
             </div>
           );
         })}
@@ -566,8 +589,12 @@ export const StreetPage: React.FC = () => {
         })()}
       </div>
 
-      {/* LAYER 3: Three.js Animated Walking Chibi Tiểu Ngọc + 10-Frame Bé Milk */}
-      <div className="pointer-events-none fixed bottom-[16px] sm:bottom-[14px] left-1/2 -translate-x-1/2 sm:left-[22%] sm:translate-x-0 z-20 flex flex-col items-center">
+      {/* LAYER 3: Three.js Animated Walking Chibi Tiểu Ngọc + 10-Frame Bé Milk (hides seamlessly while entering a shop so there is never a duplicate!) */}
+      <div
+        className={`pointer-events-none fixed bottom-[16px] sm:bottom-[14px] left-1/2 -translate-x-1/2 sm:left-[22%] sm:translate-x-0 z-20 flex flex-col items-center transition-opacity duration-150 ${
+          entering ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
         {!isWalking && (
           <div className="hidden sm:flex items-center gap-1.5 -mb-2 bg-paper/95 dark:bg-night-card/95 text-ink dark:text-night-text border border-[#4a3728]/35 dark:border-night-lamp/50 shadow-sm px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap z-10">
             <Sparkles className="w-3 h-3 text-brand-500" />
@@ -779,7 +806,7 @@ export const StreetPage: React.FC = () => {
           {activeShop ? (
             <button
               type="button"
-              onClick={() => navigate(`/work/${activeShop.slug}?from=street`)}
+              onClick={() => handleEnterShop(activeShop)}
               className="hidden sm:inline-flex items-center gap-1 px-3 py-1 bg-brand-500 text-paper rounded-full border border-brand-600 shadow-sm cursor-pointer"
             >
               <span>Vào tiệm</span>
@@ -804,6 +831,12 @@ export const StreetPage: React.FC = () => {
       </footer>
 
       <StudioInteriorModal open={studioOpen} onClose={() => setStudioOpen(false)} />
+
+      <ChibiLoadingOverlay
+        open={entering?.phase === 'loading'}
+        label={entering ? `Đang mở ${entering.shop.shortTitle}…` : 'Đang tải…'}
+        onComplete={handleEnterComplete}
+      />
     </div>
   );
 };

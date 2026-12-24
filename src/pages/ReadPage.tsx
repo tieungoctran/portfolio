@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useCallback, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { CmykStrip, CropMarks, ThemeToggle } from '../components/PrintMarks';
+import { ChibiLoadingOverlay } from '../components/ChibiLoadingOverlay';
 import { ChibiMilkThreeStage } from '../components/ChibiMilkThreeStage';
 import { ChibiSitThreeStage } from '../components/ChibiSitThreeStage';
 import { ChibiStandThreePortrait } from '../components/ChibiStandThreePortrait';
@@ -34,6 +35,15 @@ import { SHOPS_DATA } from '../data/shops';
 
 export const ReadPage: React.FC = () => {
   const { isNight } = useTheme();
+  const navigate = useNavigate();
+  const [streetLoading, setStreetLoading] = useState(false);
+  const openStreet = useCallback(() => {
+    setMobileMenuOpen(false);
+    setStreetLoading(true);
+  }, []);
+  const handleStreetReady = useCallback(() => {
+    navigate('/street');
+  }, [navigate]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pillarIdx, setPillarIdx] = useState(0);
   const [noteIdx, setNoteIdx] = useState(0);
@@ -65,7 +75,7 @@ export const ReadPage: React.FC = () => {
           </Link>
 
           <nav className="hidden md:flex items-center gap-5 text-xs font-bold uppercase tracking-wide">
-            <a href="#work" className="py-2 hover:text-brand-600 dark:hover:text-night-lamp">Dự án ({SHOPS_DATA.length})</a>
+            <a href="#work" className="py-2 whitespace-nowrap hover:text-brand-600 dark:hover:text-night-lamp">Dự án</a>
             <a href="#about" className="py-2 hover:text-brand-600 dark:hover:text-night-lamp">Về mình</a>
             <a href="#experience" className="py-2 hover:text-brand-600 dark:hover:text-night-lamp">Kinh nghiệm</a>
             <a href="#notes" className="py-2 hover:text-brand-600 dark:hover:text-night-lamp">Góc viết</a>
@@ -81,13 +91,14 @@ export const ReadPage: React.FC = () => {
               <span>Nhận CV</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
-            <Link
-              to="/street"
-              className="proof-btn px-3.5 py-1.5 bg-brand-500 text-paper text-xs font-bold inline-flex items-center gap-1.5"
+            <button
+              type="button"
+              onClick={openStreet}
+              className="proof-btn px-3.5 py-1.5 bg-brand-500 text-paper text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Compass className="w-3.5 h-3.5" />
               <span>Dạo Phố</span>
-            </Link>
+            </button>
           </div>
 
           <div className="flex md:hidden items-center gap-2">
@@ -112,6 +123,7 @@ export const ReadPage: React.FC = () => {
               projectCount={SHOPS_DATA.length}
               cvRequestUrl={PROFILE.cvRequestUrl}
               onClose={() => setMobileMenuOpen(false)}
+              onOpenStreet={openStreet}
             />
           </div>
         )}
@@ -176,10 +188,14 @@ export const ReadPage: React.FC = () => {
               <a href="#work" className="proof-btn px-5 py-2.5 bg-brand-500 text-paper text-sm font-bold">
                 Xem Case Studies
               </a>
-              <Link to="/street" className="proof-btn px-5 py-2.5 bg-paper dark:bg-night-card text-sm font-bold inline-flex items-center gap-2">
+              <button
+                type="button"
+                onClick={openStreet}
+                className="proof-btn px-5 py-2.5 bg-paper dark:bg-night-card text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+              >
                 <Compass className="w-4 h-4 text-brand-500" />
                 <span>Dạo Phố Xưởng In</span>
-              </Link>
+              </button>
               <button
                 type="button"
                 onClick={() => setContactOpen(true)}
@@ -582,13 +598,14 @@ export const ReadPage: React.FC = () => {
               <Mail className="w-4 h-4" />
               <span>Nhắn Ngọc ngay</span>
             </button>
-            <Link
-              to="/street"
-              className="proof-btn px-5 py-2.5 bg-brand-500 text-paper text-xs sm:text-sm font-extrabold inline-flex items-center gap-2"
+            <button
+              type="button"
+              onClick={openStreet}
+              className="proof-btn px-5 py-2.5 bg-brand-500 text-paper text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
             >
               <Compass className="w-4 h-4" />
               <span>Dạo Phố Xưởng In →</span>
-            </Link>
+            </button>
           </div>
         </div>
         </ScrollReveal>
@@ -628,6 +645,12 @@ export const ReadPage: React.FC = () => {
 
       {/* Contact Popup Modal with Waving Chibi Motion */}
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
+
+      <ChibiLoadingOverlay
+        open={streetLoading}
+        label="Đang mở cổng Phố Xưởng In…"
+        onComplete={handleStreetReady}
+      />
     </div>
   );
 };

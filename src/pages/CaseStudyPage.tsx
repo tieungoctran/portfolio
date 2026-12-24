@@ -1,9 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Compass, Cpu, Hand, Maximize2, ShieldAlert } from 'lucide-react';
+import { AutomationSuiteStage } from '../components/AutomationSuiteStage';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { LightboxModal, type LightboxImage } from '../components/LightboxModal';
 import { LixiCollectionStage } from '../components/LixiCollectionStage';
+import { PodShowcaseStage } from '../components/PodShowcaseStage';
+import { PodWorkflowBanner } from '../components/PodWorkflowBanner';
 import { CmykStrip, ThemeToggle } from '../components/PrintMarks';
 import { ProductAnatomyStage } from '../components/ProductAnatomyStage';
 import { QuonFlavorStage } from '../components/QuonFlavorStage';
@@ -21,7 +24,12 @@ export const CaseStudyPage: React.FC = () => {
   const nextProject = SHOPS_DATA[(Math.max(0, currentIdx) + 1) % SHOPS_DATA.length];
 
   const hasInteractiveStage = Boolean(
-    project.beforeAfter || project.anatomyMotion || project.quonFlavors || project.lixiShowcase
+    project.beforeAfter ||
+      project.anatomyMotion ||
+      project.quonFlavors ||
+      project.lixiShowcase ||
+      project.automationSuite ||
+      project.podShowcase
   );
 
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
@@ -79,8 +87,12 @@ export const CaseStudyPage: React.FC = () => {
               </a>
             )}
             <a href="#constraints" className="py-2.5 hover:text-brand-600 dark:hover:text-night-lamp">Bài toán & Ràng buộc</a>
-            <a href="#ai-human" className="py-2.5 hover:text-brand-600 dark:hover:text-night-lamp">AI vs Đôi tay</a>
-            <a href="#gallery" className="py-2.5 hover:text-brand-600 dark:hover:text-night-lamp">Thư viện ({project.gallery.length})</a>
+            <a href="#ai-human" className="py-2.5 hover:text-brand-600 dark:hover:text-night-lamp">
+              {project.aiVsHuman.aiAssisted ? 'AI vs Đôi tay' : 'Đôi tay Designer'}
+            </a>
+            {project.gallery.length > 0 && (
+              <a href="#gallery" className="py-2.5 hover:text-brand-600 dark:hover:text-night-lamp">Thư viện ({project.gallery.length})</a>
+            )}
             <a href="#highlights" className="py-2.5 hover:text-brand-600 dark:hover:text-night-lamp">Kết quả</a>
           </div>
         </nav>
@@ -130,39 +142,74 @@ export const CaseStudyPage: React.FC = () => {
           )}
 
           {/* Hero Cover + Story */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-7">
-              <button
-                type="button"
-                onClick={() => {
-                  setExtraZoom(null);
-                  setLightboxIdx(0);
-                }}
-                className="proof-card group relative w-full overflow-hidden bg-paper-beige dark:bg-night-card block cursor-pointer"
-              >
-                <img
-                  src={project.coverImage}
-                  alt={project.title}
-                  className="w-full h-auto max-h-[460px] object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                />
-                <span className="absolute bottom-3 right-3 p-2 rounded-sm bg-ink/85 text-paper">
-                  <Maximize2 className="w-4 h-4" />
-                </span>
-              </button>
-            </div>
-            <div className="lg:col-span-5 space-y-4">
-              <div className="flex items-center gap-2">
-                <img src={project.shopArt} alt={project.shopName} className="w-14 h-14 object-contain" />
-                <div>
-                  <div className="text-[11px] uppercase font-bold text-brand-600 dark:text-night-lamp">Câu chuyện dự án</div>
-                  <div className="font-heading font-extrabold text-base">{project.shopName}</div>
+          {project.podShowcase ? (
+            <div className="space-y-6">
+              <PodWorkflowBanner onZoomImage={(url, caption) => setExtraZoom({ url, caption })} />
+              <div className="proof-card bg-paper-beige dark:bg-night-card p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <img src={project.shopArt} alt={project.shopName} className="w-16 h-16 object-contain shrink-0" />
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] uppercase font-bold text-brand-600 dark:text-night-lamp">
+                      Câu chuyện dự án
+                    </span>
+                    <span className="font-heading font-extrabold text-sm sm:text-base">· {project.shopName}</span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-paper-text dark:text-night-muted">
+                    {project.story}
+                  </p>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed text-paper-text dark:text-night-muted">
-                {project.story}
-              </p>
             </div>
-          </div>
+          ) : project.automationSuite ? (
+            <div className="proof-card bg-paper-beige dark:bg-night-card p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <img src={project.shopArt} alt={project.shopName} className="w-16 h-16 object-contain shrink-0" />
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] uppercase font-bold text-brand-600 dark:text-night-lamp">
+                    Câu chuyện dự án
+                  </span>
+                  <span className="font-heading font-extrabold text-sm sm:text-base">· {project.shopName}</span>
+                </div>
+                <p className="text-sm leading-relaxed text-paper-text dark:text-night-muted">
+                  {project.story}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-7">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setExtraZoom(null);
+                    setLightboxIdx(0);
+                  }}
+                  className="proof-card group relative w-full overflow-hidden bg-paper-beige dark:bg-night-surface block cursor-pointer"
+                >
+                  <img
+                    src={project.coverImage}
+                    alt={project.title}
+                    className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+                  <span className="absolute bottom-3 right-3 p-2 rounded-sm bg-ink/85 text-paper">
+                    <Maximize2 className="w-4 h-4" />
+                  </span>
+                </button>
+              </div>
+              <div className="lg:col-span-5 space-y-4">
+                <div className="flex items-center gap-2">
+                  <img src={project.shopArt} alt={project.shopName} className="w-14 h-14 object-contain" />
+                  <div>
+                    <div className="text-[11px] uppercase font-bold text-brand-600 dark:text-night-lamp">Câu chuyện dự án</div>
+                    <div className="font-heading font-extrabold text-base">{project.shopName}</div>
+                  </div>
+                </div>
+                <p className="text-sm leading-relaxed text-paper-text dark:text-night-muted">
+                  {project.story}
+                </p>
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Interactive VIP Module Section */}
@@ -222,6 +269,20 @@ export const CaseStudyPage: React.FC = () => {
                 onZoomImage={(url, caption) => setExtraZoom({ url, caption })}
               />
             )}
+
+            {project.automationSuite && (
+              <AutomationSuiteStage
+                config={project.automationSuite}
+                onZoomImage={(url, caption) => setExtraZoom({ url, caption })}
+              />
+            )}
+
+            {project.podShowcase && (
+              <PodShowcaseStage
+                config={project.podShowcase}
+                onZoomImage={(url, caption) => setExtraZoom({ url, caption })}
+              />
+            )}
           </section>
           </ScrollReveal>
         )}
@@ -245,14 +306,23 @@ export const CaseStudyPage: React.FC = () => {
 
         {/* AI vs Human Craft Split */}
         <ScrollReveal>
-        <section id="ai-human" className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="proof-card bg-paper-beige dark:bg-night-card p-5 space-y-2">
-            <div className="inline-flex items-center gap-2 font-heading font-extrabold text-sm text-paper-muted dark:text-night-lamp">
-              <Cpu className="w-4 h-4" />
-              <span>AI hỗ trợ</span>
+        <section
+          id="ai-human"
+          className={
+            project.aiVsHuman.aiAssisted
+              ? 'grid grid-cols-1 md:grid-cols-2 gap-5'
+              : 'grid grid-cols-1 gap-5'
+          }
+        >
+          {project.aiVsHuman.aiAssisted && (
+            <div className="proof-card bg-paper-beige dark:bg-night-card p-5 space-y-2">
+              <div className="inline-flex items-center gap-2 font-heading font-extrabold text-sm text-paper-muted dark:text-night-lamp">
+                <Cpu className="w-4 h-4" />
+                <span>AI hỗ trợ</span>
+              </div>
+              <p className="text-sm leading-relaxed">{project.aiVsHuman.aiAssisted}</p>
             </div>
-            <p className="text-sm leading-relaxed">{project.aiVsHuman.aiAssisted}</p>
-          </div>
+          )}
           <div className="proof-card bg-paper dark:bg-night-card p-5 space-y-2">
             <div className="inline-flex items-center gap-2 font-heading font-extrabold text-sm text-brand-600 dark:text-brand-300">
               <Hand className="w-4 h-4" />
@@ -264,6 +334,7 @@ export const CaseStudyPage: React.FC = () => {
         </ScrollReveal>
 
         {/* Editorial Gallery */}
+        {project.gallery.length > 0 && (
         <section id="gallery" className="space-y-5">
           <ScrollReveal>
             <h2 className="font-heading text-2xl font-extrabold">
@@ -277,7 +348,7 @@ export const CaseStudyPage: React.FC = () => {
                 delayMs={(idx % 3) * 70}
                 className={plate.layout === 'wide' ? 'md:col-span-2' : ''}
               >
-              <div className="proof-card bg-paper dark:bg-night-card overflow-hidden h-full">
+              <div className="proof-card bg-paper dark:bg-night-card overflow-hidden">
                 <button
                   type="button"
                   onClick={() => {
@@ -289,9 +360,7 @@ export const CaseStudyPage: React.FC = () => {
                   <img
                     src={plate.url}
                     alt={plate.caption}
-                    className={`w-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ${
-                      plate.layout === 'wide' ? 'max-h-[540px]' : 'aspect-[4/3]'
-                    }`}
+                    className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-300"
                   />
                   <span className="absolute top-2.5 right-2.5 p-1.5 rounded-sm bg-ink/80 text-paper opacity-0 group-hover:opacity-100 transition-opacity">
                     <Maximize2 className="w-4 h-4" />
@@ -305,6 +374,7 @@ export const CaseStudyPage: React.FC = () => {
             ))}
           </div>
         </section>
+        )}
 
         {/* Highlights */}
         <ScrollReveal>
