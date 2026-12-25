@@ -104,27 +104,27 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   const clipTransition = isSnapping && !isDragging ? 'transition-[clip-path,left] duration-200' : 'transition-none';
 
   return (
-    <div className="proof-card bg-paper-beige dark:bg-night-card overflow-hidden">
+    <div className="proof-card bg-paper-beige dark:bg-night-card overflow-hidden max-w-[540px] mx-auto w-full">
       <div
         ref={stageRef}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="relative w-full aspect-[4/5] max-h-[620px] overflow-hidden touch-pan-y select-none cursor-ew-resize bg-paper-beige dark:bg-night-surface"
+        className="relative w-full aspect-[4/5] overflow-hidden touch-pan-y select-none cursor-ew-resize bg-paper-beige dark:bg-night-surface"
       >
         <img
           src={beforeUrl}
           alt={`${alt} (${beforeLabel})`}
           draggable={false}
-          className="w-full h-full object-cover select-none pointer-events-none block"
+          className="w-full h-full object-contain select-none pointer-events-none block"
         />
         <img
           src={afterUrl}
           alt={`${alt} (${afterLabel})`}
           draggable={false}
           style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
-          className={`absolute inset-0 w-full h-full object-cover select-none pointer-events-none block ${clipTransition}`}
+          className={`absolute inset-0 w-full h-full object-contain select-none pointer-events-none block ${clipTransition}`}
         />
 
         <div

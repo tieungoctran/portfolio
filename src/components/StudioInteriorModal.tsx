@@ -42,7 +42,7 @@ export const StudioInteriorModal: React.FC<StudioInteriorModalProps> = ({ open, 
             />
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
-                Xưởng Wacom Tiểu Ngọc · Số 10 Cuối Phố
+                Xưởng Wacom Tiểu Ngọc · Số 12 Cuối Phố
               </span>
               <h2 className="font-heading text-xl sm:text-2xl font-extrabold">
                 {PROFILE.name} · {PROFILE.role}

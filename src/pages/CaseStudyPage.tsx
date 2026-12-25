@@ -176,8 +176,8 @@ export const CaseStudyPage: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-7">
+            <div className="space-y-5">
+              <div className="max-w-[780px] mx-auto w-full">
                 <button
                   type="button"
                   onClick={() => {
@@ -196,17 +196,19 @@ export const CaseStudyPage: React.FC = () => {
                   </span>
                 </button>
               </div>
-              <div className="lg:col-span-5 space-y-4">
-                <div className="flex items-center gap-2">
-                  <img src={project.shopArt} alt={project.shopName} className="w-14 h-14 object-contain" />
-                  <div>
-                    <div className="text-[11px] uppercase font-bold text-brand-600 dark:text-night-lamp">Câu chuyện dự án</div>
-                    <div className="font-heading font-extrabold text-base">{project.shopName}</div>
+              <div className="proof-card bg-paper-beige dark:bg-night-card p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <img src={project.shopArt} alt={project.shopName} className="w-16 h-16 object-contain shrink-0" />
+                <div className="space-y-1.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] uppercase font-bold text-brand-600 dark:text-night-lamp">
+                      Câu chuyện dự án
+                    </span>
+                    <span className="font-heading font-extrabold text-sm sm:text-base">· {project.shopName}</span>
                   </div>
+                  <p className="text-sm leading-relaxed text-paper-text dark:text-night-muted">
+                    {project.story}
+                  </p>
                 </div>
-                <p className="text-sm leading-relaxed text-paper-text dark:text-night-muted">
-                  {project.story}
-                </p>
               </div>
             </div>
           )}
@@ -333,7 +335,7 @@ export const CaseStudyPage: React.FC = () => {
         </section>
         </ScrollReveal>
 
-        {/* Editorial Gallery */}
+        {/* Editorial Gallery (aspect-ratio-matched row rhythm: wide / pair / trio / quad) */}
         {project.gallery.length > 0 && (
         <section id="gallery" className="space-y-5">
           <ScrollReveal>
@@ -341,37 +343,63 @@ export const CaseStudyPage: React.FC = () => {
               Thư Viện Bản In & Thực Chiến ({project.gallery.length} khung)
             </h2>
           </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {project.gallery.map((plate, idx) => (
-              <ScrollReveal
-                key={plate.url}
-                delayMs={(idx % 3) * 70}
-                className={plate.layout === 'wide' ? 'md:col-span-2' : ''}
-              >
-              <div className="proof-card bg-paper dark:bg-night-card overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setExtraZoom(null);
-                    setLightboxIdx(idx + 1);
-                  }}
-                  className="group relative w-full block overflow-hidden bg-paper-beige dark:bg-night-surface cursor-pointer"
-                >
-                  <img
-                    src={plate.url}
-                    alt={plate.caption}
-                    className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-300"
-                  />
-                  <span className="absolute top-2.5 right-2.5 p-1.5 rounded-sm bg-ink/80 text-paper opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Maximize2 className="w-4 h-4" />
-                  </span>
-                </button>
-                <div className="p-3 border-t border-paper-line dark:border-night-border text-xs font-medium text-paper-text dark:text-night-muted">
-                  {plate.caption}
-                </div>
-              </div>
-              </ScrollReveal>
-            ))}
+          <div className="space-y-5">
+            {project.gallery
+              .reduce<{ layout: 'wide' | 'pair' | 'trio' | 'quad'; items: { plate: typeof project.gallery[number]; idx: number }[] }[]>((rows, plate, idx) => {
+                const maxPerRow =
+                  plate.layout === 'wide' ? 1 : plate.layout === 'pair' ? 2 : plate.layout === 'trio' ? 3 : 4;
+                const last = rows[rows.length - 1];
+                if (last && last.layout === plate.layout && last.items.length < maxPerRow) {
+                  last.items.push({ plate, idx });
+                } else {
+                  rows.push({ layout: plate.layout, items: [{ plate, idx }] });
+                }
+                return rows;
+              }, [])
+              .map((row, rowIdx) => {
+                const gridClass =
+                  row.layout === 'wide'
+                    ? 'grid-cols-1'
+                    : row.layout === 'pair'
+                    ? 'grid-cols-1 md:grid-cols-2'
+                    : row.layout === 'trio'
+                    ? 'grid-cols-1 sm:grid-cols-3'
+                    : 'grid-cols-2 md:grid-cols-4';
+                return (
+                  <div key={`row-${rowIdx}-${row.layout}`} className={`grid ${gridClass} gap-4 sm:gap-5 items-stretch`}>
+                    {row.items.map(({ plate, idx }, colIdx) => (
+                      <ScrollReveal key={plate.url} delayMs={(colIdx % 4) * 55} className="h-full">
+                        <div className="proof-card bg-paper dark:bg-night-card overflow-hidden h-full flex flex-col">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setExtraZoom(null);
+                              setLightboxIdx(idx + 1);
+                            }}
+                            className={`group relative w-full block overflow-hidden bg-paper-beige dark:bg-night-surface cursor-pointer ${
+                              row.layout === 'wide' ? '' : 'flex-1'
+                            }`}
+                          >
+                            <img
+                              src={plate.url}
+                              alt={plate.caption}
+                              className={`w-full block group-hover:scale-[1.02] transition-transform duration-300 ${
+                                row.layout === 'wide' ? 'h-auto' : 'h-full object-cover'
+                              }`}
+                            />
+                            <span className="absolute top-2.5 right-2.5 p-1.5 rounded-sm bg-ink/80 text-paper opacity-0 group-hover:opacity-100 transition-opacity">
+                              <Maximize2 className="w-4 h-4" />
+                            </span>
+                          </button>
+                          <div className="p-3 border-t border-paper-line dark:border-night-border text-xs font-medium text-paper-text dark:text-night-muted leading-snug">
+                            {plate.caption}
+                          </div>
+                        </div>
+                      </ScrollReveal>
+                    ))}
+                  </div>
+                );
+              })}
           </div>
         </section>
         )}

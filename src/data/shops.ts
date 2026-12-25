@@ -57,7 +57,7 @@ export interface LixiShowcaseConfig {
 export interface GalleryPlate {
   url: string;
   caption: string;
-  layout: 'wide' | 'pair';
+  layout: 'wide' | 'pair' | 'trio' | 'quad';
 }
 
 export interface ShopCaseStudy {
@@ -978,14 +978,15 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
       },
     ],
     gallery: [
-      { url: '/projects/quon-milk-tea/01-hero-stack-matcha.webp', caption: 'Cụm ly Hero kết cấu tầng trà sữa Matcha dưới nắng sớm.', layout: 'pair' },
-      { url: '/projects/quon-milk-tea/02-product-sheet-6-angles.webp', caption: 'Bản vẽ sản xuất 6 góc nhìn ly PET 500ml và tem nhiệt mặt lưng.', layout: 'pair' },
       { url: '/projects/quon-milk-tea/10-hero-trio-16x9.webp', caption: 'Banner chiến dịch 16:9 bộ ba hương vị chủ lực.', layout: 'wide' },
-      { url: '/projects/quon-milk-tea/11-macro-screenprint-condensation-4x5.webp', caption: 'Macro lớp mực in lụa kem sữa ấm cùng sương lạnh đọng trên thành ly.', layout: 'pair' },
-      { url: '/projects/quon-milk-tea/12-carrier-box-2cup-4x5.webp', caption: 'Khay hộp xách mang đi 2 ly tối ưu cho đơn giao hàng TMĐT.', layout: 'pair' },
-      { url: '/projects/quon-milk-tea/13-lifestyle-saigon-chill-4x5.webp', caption: 'Ảnh đời sống khóa màu trang phục linen kem & đạo cụ gỗ ấm tại Sài Gòn.', layout: 'pair' },
-      { url: '/projects/quon-milk-tea/14-kv-poster-matcha-pour-3x4.webp', caption: 'Poster Key Visual rót dòng matcha hòa vân sữa tươi.', layout: 'pair' },
-      { url: '/projects/quon-milk-tea/17-kv-milker-peeking-3x4.webp', caption: 'Poster đặc biệt có bé mèo Milker ló mặt tò mò bên ly QUỠN.', layout: 'wide' },
+      { url: '/projects/quon-milk-tea/01-hero-stack-matcha.webp', caption: 'Cụm ly Hero kết cấu tầng trà sữa Matcha dưới nắng sớm.', layout: 'trio' },
+      { url: '/projects/quon-milk-tea/11-macro-screenprint-condensation-4x5.webp', caption: 'Macro lớp mực in lụa kem sữa ấm cùng sương lạnh đọng trên thành ly.', layout: 'trio' },
+      { url: '/projects/quon-milk-tea/12-carrier-box-2cup-4x5.webp', caption: 'Khay hộp xách mang đi 2 ly tối ưu cho đơn giao hàng TMĐT.', layout: 'trio' },
+      { url: '/projects/quon-milk-tea/02-product-sheet-6-angles.webp', caption: 'Bản vẽ sản xuất 6 góc nhìn ly PET 500ml và tem nhiệt mặt lưng.', layout: 'wide' },
+      { url: '/projects/quon-milk-tea/13-lifestyle-saigon-chill-4x5.webp', caption: 'Ảnh đời sống khóa màu trang phục linen kem & đạo cụ gỗ ấm tại Sài Gòn.', layout: 'quad' },
+      { url: '/projects/quon-milk-tea/14-kv-poster-matcha-pour-3x4.webp', caption: 'Poster Key Visual rót dòng matcha hòa vân sữa tươi.', layout: 'quad' },
+      { url: '/projects/quon-milk-tea/17-kv-milker-peeking-3x4.webp', caption: 'Poster đặc biệt có bé mèo Milker ló mặt tò mò bên ly QUỠN.', layout: 'quad' },
+      { url: '/projects/quon-milk-tea/18-kv-special-drinks-4hands-3x4.webp', caption: 'Poster Special Drinks · 7 vị Matcha Sài Gòn — Rảnh là lên ly.', layout: 'quad' },
     ],
   },
   {
@@ -1056,21 +1057,22 @@ export const SHOPS_DATA: ShopCaseStudy[] = [
       },
     },
     gallery: [
-      { url: '/projects/cu-meo-coldbrew/backlit-den-da.webp', caption: 'Chai Đen Đá 18H chiếu sáng xuyên lưng nổi bật sắc hổ phách và sáp san hô.', layout: 'pair' },
-      { url: '/projects/cu-meo-coldbrew/window-trio-40deg.webp', caption: 'Bộ 3 chai apothecary 500ml bên cửa sổ nắng sớm cùng sổ phác thảo Wacom.', layout: 'pair' },
-      { url: '/projects/cu-meo-coldbrew/sku-cam-sa.webp', caption: 'SKU 01 Cam Sả Ủ Lạnh với hiệu ứng khúc xạ ánh sáng qua ly đá.', layout: 'pair' },
-      { url: '/projects/cu-meo-coldbrew/sku-cascara.webp', caption: 'SKU 02 Cascara Bụp Giấm rót dòng cốt hồng ngọc hòa cùng tonic.', layout: 'pair' },
+      { url: '/projects/cu-meo-coldbrew/backlit-den-da.webp', caption: 'Chai Đen Đá 18H chiếu sáng xuyên lưng nổi bật sắc hổ phách và sáp san hô.', layout: 'trio' },
+      { url: '/projects/cu-meo-coldbrew/sku-cam-sa.webp', caption: 'SKU 01 Cam Sả Ủ Lạnh với hiệu ứng khúc xạ ánh sáng qua ly đá.', layout: 'trio' },
+      { url: '/projects/cu-meo-coldbrew/sku-cascara.webp', caption: 'SKU 02 Cascara Bụp Giấm rót dòng cốt hồng ngọc hòa cùng tonic.', layout: 'trio' },
       { url: '/projects/cu-meo-coldbrew/box-sheet.webp', caption: 'Hộp quà xách tay 3 chai (30 ly) bằng carton kraft in 1 màu mực đen.', layout: 'wide' },
       { url: '/projects/cu-meo-coldbrew/shopee-storefront.webp', caption: 'Giao diện gian hàng Shopee Mall CÚ MÈO Official đủ 3 chai nguyên vẹn.', layout: 'wide' },
       { url: '/projects/cu-meo-coldbrew/email-campaign.webp', caption: 'Email Marketing đồng bộ Desktop 600px và iOS Mail 320px.', layout: 'wide' },
-      { url: '/projects/cu-meo-coldbrew/fb-ads-sponsored.webp', caption: 'Màn hình Facebook Ads 4:5 tối ưu điểm dừng đọc trong 2 giây.', layout: 'pair' },
-      { url: '/projects/cu-meo-coldbrew/ig-carousel-feed.webp', caption: 'Instagram Carousel hướng dẫn công thức pha 1:3 với nước lạnh.', layout: 'pair' },
-      { url: '/projects/cu-meo-coldbrew/tiktok-shop-9x16.webp', caption: 'Màn hình TikTok Shop 9:16 chừa sạch vùng neo giỏ hàng.', layout: 'pair' },
+      { url: '/projects/cu-meo-coldbrew/fb-ads-sponsored.webp', caption: 'Màn hình Facebook Ads 4:5 tối ưu điểm dừng đọc trong 2 giây.', layout: 'trio' },
+      { url: '/projects/cu-meo-coldbrew/ig-carousel-feed.webp', caption: 'Instagram Carousel hướng dẫn công thức pha 1:3 với nước lạnh.', layout: 'trio' },
+      { url: '/projects/cu-meo-coldbrew/tiktok-shop-9x16.webp', caption: 'Màn hình TikTok Shop 9:16 chừa sạch vùng neo giỏ hàng.', layout: 'trio' },
       { url: '/projects/cu-meo-coldbrew/wacom-sketch-to-ink.webp', caption: 'Quy trình vẽ tay Wacom từ 3 bản phác chì san hô tới nét mực hoàn chỉnh.', layout: 'wide' },
       { url: '/projects/cu-meo-coldbrew/back-of-pack.webp', caption: 'Mặt sau nhãn chai dựng chuẩn 3x với mã vạch EAN-13, QR và ký hiệu GL 70.', layout: 'pair' },
       { url: '/projects/cu-meo-coldbrew/macro-craft.webp', caption: 'Macro thớ giấy cotton 120gsm, ép kim chữ CÚ MÈO và sáp san hô.', layout: 'pair' },
+      { url: '/projects/cu-meo-coldbrew/window-trio-40deg.webp', caption: 'Bộ 3 chai apothecary 500ml bên cửa sổ nắng sớm cùng sổ phác thảo Wacom.', layout: 'pair' },
       { url: '/projects/cu-meo-coldbrew/merch-tote-glass.webp', caption: 'Bộ POD Merch gồm túi Tote canvas 14oz và ly thủy tinh chia vạch 1:3.', layout: 'pair' },
       { url: '/projects/cu-meo-coldbrew/merch-tee.webp', caption: 'Áo thun Oversized 260gsm in lưng nét mực Wacom cho dân chạy deadline.', layout: 'pair' },
+      { url: '/projects/cu-meo-coldbrew/kv-splash-4x5.webp', caption: 'Key Visual splash cà phê ủ lạnh 18H · Đen Đá pha gọn 30 giây.', layout: 'pair' },
       { url: '/projects/cu-meo-coldbrew/halftone-dtg-qc.webp', caption: 'Tờ tách kênh DTG 300 DPI ở 45 LPI và quy chuẩn đặt tên file ExtendScript.', layout: 'wide' },
     ],
   },

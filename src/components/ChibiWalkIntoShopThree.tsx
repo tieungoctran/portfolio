@@ -16,6 +16,7 @@ const WALK_FRAMES = [
 
 interface ChibiWalkIntoShopThreeProps {
   onArrived: () => void;
+  renderScale?: number;
 }
 
 /**
@@ -25,6 +26,7 @@ interface ChibiWalkIntoShopThreeProps {
  */
 export const ChibiWalkIntoShopThree: React.FC<ChibiWalkIntoShopThreeProps> = ({
   onArrived,
+  renderScale = 1,
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const arrivedRef = useRef(onArrived);
@@ -53,7 +55,7 @@ export const ChibiWalkIntoShopThree: React.FC<ChibiWalkIntoShopThreeProps> = ({
       alpha: true,
       premultipliedAlpha: false,
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min((window.devicePixelRatio || 1) * renderScale, 4));
     renderer.setSize(w, h);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -152,7 +154,8 @@ export const ChibiWalkIntoShopThree: React.FC<ChibiWalkIntoShopThreeProps> = ({
       textures.forEach((t) => t.dispose());
       renderer.dispose();
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [renderScale]);
 
   return (
     <div

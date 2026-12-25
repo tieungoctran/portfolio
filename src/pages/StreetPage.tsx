@@ -44,15 +44,25 @@ export const StreetPage: React.FC = () => {
     }
   }, [entering, navigate]);
 
-  const [viewportW, setViewportW] = useState<number>(() =>
-    typeof window !== 'undefined' ? window.innerWidth : 1440
+  const [rawViewport, setRawViewport] = useState<{ w: number; h: number }>(() =>
+    typeof window !== 'undefined'
+      ? { w: window.innerWidth, h: window.innerHeight }
+      : { w: 1440, h: 900 }
   );
 
   useEffect(() => {
-    const onResize = () => setViewportW(window.innerWidth);
+    const onResize = () => setRawViewport({ w: window.innerWidth, h: window.innerHeight });
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  // Lock desktop scene proportions to the cozy ~980×610 reference ratio regardless of window size
+  const isDesktop = rawViewport.w >= 768;
+  const sceneScale = isDesktop
+    ? Math.max(0.88, Math.min(2.1, Math.min(rawViewport.w / 980, rawViewport.h / 610)))
+    : 1;
+  const viewportW = isDesktop ? rawViewport.w / sceneScale : rawViewport.w;
+  const viewportH = isDesktop ? rawViewport.h / sceneScale : rawViewport.h;
 
   const totalStops = SHOPS_DATA.length + 1; // 9 shops + 1 studio = 10 circular stops
   const loopSpan = totalStops * SHOP_STEP;
@@ -270,7 +280,7 @@ export const StreetPage: React.FC = () => {
     }
     dragStartRef.current = { x: e.clientX, startTarget: targetScrollXRef.current, moved: false };
 
-    const holdDir: -1 | 1 = e.clientX >= viewportW / 2 ? 1 : -1;
+    const holdDir: -1 | 1 = e.clientX >= rawViewport.w / 2 ? 1 : -1;
     const isTouchLike = e.pointerType !== 'mouse';
     if (isTouchLike) {
       holdTimerRef.current = window.setTimeout(() => {
@@ -313,8 +323,8 @@ export const StreetPage: React.FC = () => {
     targetScrollXRef.current += delta;
   };
 
-  // Walker's horizontal anchor point on the screen
-  const walkerCenterX = viewportW >= 640 ? viewportW * 0.22 + 137 : viewportW * 0.5;
+  // Walker's horizontal anchor point on the screen (centered so active shop sits cleanly between moon & Pisces at any width)
+  const walkerCenterX = viewportW * 0.5;
 
   const activeStopIndex = useMemo(() => {
     let best = 0;
@@ -404,6 +414,15 @@ export const StreetPage: React.FC = () => {
       {/* Overhead Twinkling Starfield / Sunlit Dust Layer */}
       <TwinklingStarsLayer isNight={isNight} density="sky" className="z-[1]" />
 
+      {/* Proportional Scaled Desktop World (keeps exact ~980×610 storybook ratio on every desktop size) */}
+      <div
+        className="absolute top-0 left-0 origin-top-left pointer-events-none z-[2]"
+        style={{
+          width: `${viewportW}px`,
+          height: `${viewportH}px`,
+          transform: sceneScale === 1 ? undefined : `scale(${sceneScale})`,
+        }}
+      >
       {/* LAYER 1: Midground Saigon Street Props (0.52x infinite loop speed) */}
       <div className="absolute bottom-[98px] inset-x-0 h-64 pointer-events-none z-[2]">
         {Array.from({ length: PROP_COUNT }).map((_, i) => {
@@ -444,7 +463,7 @@ export const StreetPage: React.FC = () => {
       {/* Continuous Full-Viewport Sidewalk & Brick Curb */}
       <div
         aria-hidden="true"
-        className={`fixed bottom-0 left-0 right-0 h-[112px] border-t-2 z-[3] ${
+        className={`absolute bottom-0 left-0 right-0 h-[112px] border-t-2 z-[3] ${
           isNight
             ? 'bg-[#211e1b] border-night-lamp/40'
             : 'bg-[#eadfcd] border-[#4a3728]/45'
@@ -472,7 +491,7 @@ export const StreetPage: React.FC = () => {
                 Vòng lặp phố in
               </div>
               <div className="font-heading text-[11px] font-extrabold leading-tight">
-                10 ↔ 01 bất tận →
+                {STUDIO_BUILDING.order} ↔ 01 bất tận →
               </div>
             </div>
             <img src="/art/prop-mailbox.webp" alt="Hòm thư đỏ đầu phố" className="h-24 w-auto object-contain" />
@@ -528,7 +547,7 @@ export const StreetPage: React.FC = () => {
                   className="relative z-10 w-72 sm:w-80 h-auto object-contain drop-shadow-[0_8px_12px_rgba(74,55,40,0.18)]"
                 />
                 {entering?.phase === 'walk' && entering.shop.id === shop.id && (
-                  <ChibiWalkIntoShopThree onArrived={handleWalkArrived} />
+                  <ChibiWalkIntoShopThree onArrived={handleWalkArrived} renderScale={sceneScale} />
                 )}
               </button>
             </div>
@@ -591,7 +610,7 @@ export const StreetPage: React.FC = () => {
 
       {/* LAYER 3: Three.js Animated Walking Chibi Tiểu Ngọc + 10-Frame Bé Milk (hides seamlessly while entering a shop so there is never a duplicate!) */}
       <div
-        className={`pointer-events-none fixed bottom-[16px] sm:bottom-[14px] left-1/2 -translate-x-1/2 sm:left-[22%] sm:translate-x-0 z-20 flex flex-col items-center transition-opacity duration-150 ${
+        className={`pointer-events-none absolute bottom-[16px] sm:bottom-[14px] left-1/2 -translate-x-1/2 sm:left-[22%] sm:translate-x-0 z-20 flex flex-col items-center transition-opacity duration-150 ${
           entering ? 'opacity-0' : 'opacity-100'
         }`}
       >
@@ -610,7 +629,9 @@ export const StreetPage: React.FC = () => {
           facing={facing}
           isNight={isNight}
           walkSpeed={walkSpeed}
+          renderScale={sceneScale}
         />
+      </div>
       </div>
 
       {/* Top HUD Bar */}
@@ -635,7 +656,7 @@ export const StreetPage: React.FC = () => {
         <div className="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-paper/90 dark:bg-night-card/90 border border-[#4a3728]/30 dark:border-night-lamp/40 shadow-sm pointer-events-auto">
           <CmykStrip />
           <span className="text-xs font-bold">
-            Phố Xưởng In Sài Gòn · Dạo vòng lặp 10 trạm không điểm dừng
+            Phố Xưởng In Sài Gòn · Dạo vòng lặp {totalStops} trạm không điểm dừng
           </span>
         </div>
 
@@ -798,7 +819,7 @@ export const StreetPage: React.FC = () => {
                 : 'bg-paper-beige dark:bg-night-card text-ink dark:text-night-text border-[#4a3728]/20 dark:border-night-border'
             }`}
           >
-            10 · Xưởng Wacom
+            {STUDIO_BUILDING.order} · Xưởng Wacom
           </button>
         </div>
 
@@ -822,7 +843,7 @@ export const StreetPage: React.FC = () => {
             </button>
           )}
           <span
-            title="Phố lặp vòng vô tận 10 ↔ 01"
+            title={`Phố lặp vòng vô tận ${STUDIO_BUILDING.order} ↔ 01`}
             className="px-2.5 py-0.5 bg-paper-beige dark:bg-night-card border border-[#4a3728]/25 rounded-full"
           >
             ∞ {String(activeStopIndex + 1).padStart(2, '0')}/{totalStops}

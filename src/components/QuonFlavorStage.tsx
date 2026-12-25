@@ -19,7 +19,7 @@ export const QuonFlavorStage: React.FC<QuonFlavorStageProps> = ({ flavors, onZoo
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-6 flex justify-center">
-            <div className="relative w-full max-w-[340px] aspect-square rounded-sm overflow-hidden border-2 border-paper/40 bg-[#F4F0E8] shadow-xl group">
+            <div className="relative w-full max-w-[340px] aspect-square rounded-tl-[36px] rounded-br-[36px] rounded-tr-md rounded-bl-md overflow-hidden border-2 border-paper/40 bg-[#F4F0E8] shadow-xl group">
               <img
                 src={active.imageUrl}
                 alt={`${active.name} · QUỠN Matcha`}

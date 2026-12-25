@@ -6,6 +6,7 @@ export interface StreetWalkerThreeProps {
   facing: 'right' | 'left';
   isNight: boolean;
   walkSpeed?: number;
+  renderScale?: number;
 }
 
 const CHIBI_WALK_PATHS = [0, 1, 2, 3, 4].map((i) => `/art/frames/chibi-walk-${i}.webp`);
@@ -41,9 +42,12 @@ export const StreetWalkerThree: React.FC<StreetWalkerThreeProps> = ({
   facing,
   isNight,
   walkSpeed = 1,
+  renderScale = 1,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stateRef = useRef({ isWalking, facing, isNight, walkSpeed });
+  const renderScaleRef = useRef(renderScale);
+  const updateSizeRef = useRef<(() => void) | null>(null);
   const [webglFailed, setWebglFailed] = useState(false);
 
   const reducedMotion =
@@ -53,6 +57,11 @@ export const StreetWalkerThree: React.FC<StreetWalkerThreeProps> = ({
   useEffect(() => {
     stateRef.current = { isWalking, facing, isNight, walkSpeed };
   }, [isWalking, facing, isNight, walkSpeed]);
+
+  useEffect(() => {
+    renderScaleRef.current = renderScale;
+    updateSizeRef.current?.();
+  }, [renderScale]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -67,7 +76,7 @@ export const StreetWalkerThree: React.FC<StreetWalkerThreeProps> = ({
     }
 
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min((window.devicePixelRatio || 1) * renderScaleRef.current, 4));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
@@ -85,9 +94,14 @@ export const StreetWalkerThree: React.FC<StreetWalkerThreeProps> = ({
 
     const loader = new THREE.TextureLoader();
     const texturesToDispose: THREE.Texture[] = [];
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
     const loadTex = (url: string) => {
       const t = loader.load(url);
       t.colorSpace = THREE.SRGBColorSpace;
+      t.minFilter = THREE.LinearFilter;
+      t.magFilter = THREE.LinearFilter;
+      t.generateMipmaps = false;
+      t.anisotropy = maxAniso;
       texturesToDispose.push(t);
       return t;
     };
@@ -161,8 +175,10 @@ export const StreetWalkerThree: React.FC<StreetWalkerThreeProps> = ({
       const h = Math.max(180, container.clientHeight);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min((window.devicePixelRatio || 1) * renderScaleRef.current, 4));
       renderer.setSize(w, h, false);
     };
+    updateSizeRef.current = updateSize;
     updateSize();
     const ro = new ResizeObserver(updateSize);
     ro.observe(container);
@@ -282,6 +298,7 @@ export const StreetWalkerThree: React.FC<StreetWalkerThreeProps> = ({
     rafId = requestAnimationFrame(animate);
 
     return () => {
+      updateSizeRef.current = null;
       cancelAnimationFrame(rafId);
       ro.disconnect();
       cShadGeo.dispose();
